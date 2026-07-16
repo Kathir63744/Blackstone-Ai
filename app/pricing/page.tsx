@@ -56,7 +56,7 @@ interface PricingPlan {
 }
 
 // ============================================
-// PRICING DATA
+// PRICING DATA - Updated with maroon theme
 // ============================================
 
 const pricingData = {
@@ -75,7 +75,7 @@ const pricingData = {
         "Channel Manager",
         "Email Support",
       ],
-      color: "#64748B",
+      color: "#741917",
     },
     {
       title: "Professional",
@@ -93,7 +93,7 @@ const pricingData = {
         "Guest CRM",
         "Priority Support",
       ],
-      color: "#F28C28",
+      color: "#741917",
     },
     {
       title: "Enterprise",
@@ -109,7 +109,7 @@ const pricingData = {
         "Performance Benchmarking",
         "24/7 Premium Support",
       ],
-      color: "#7C3AED",
+      color: "#741917",
     },
   ],
   "Essential": [
@@ -127,7 +127,7 @@ const pricingData = {
         "Email Support",
         "Mobile App Access",
       ],
-      color: "#10B981",
+      color: "#741917",
     },
     {
       title: "Standard",
@@ -144,7 +144,7 @@ const pricingData = {
         "Guest CRM",
         "Priority Support",
       ],
-      color: "#6366F1",
+      color: "#741917",
     },
     {
       title: "Premium",
@@ -160,7 +160,7 @@ const pricingData = {
         "Restaurant Integration",
         "24/7 Support",
       ],
-      color: "#7C3AED",
+      color: "#741917",
     },
   ],
 };
@@ -174,16 +174,15 @@ export default function PricingPage() {
   const sectionRef = useRef<HTMLDivElement>(null);
   const isInView = useInView(sectionRef, { once: true, amount: 0.1 });
 
-  // Get current plans based on active tab
   const currentPlans = pricingData[activeTab as keyof typeof pricingData] || [];
 
   return (
     <main className="min-h-screen bg-[#FDF8F3]">
-      {/* Hero Section */}
+      {/* Hero Section - Updated with maroon theme */}
       <section className="relative overflow-hidden bg-[#FDF8F3] pt-16 pb-8 lg:pt-24 lg:pb-12">
-        <div className="absolute inset-0 bg-gradient-to-br from-orange-50 via-white to-amber-50" />
-        <div className="absolute left-20 top-20 w-80 h-80 rounded-full bg-orange-300/20 blur-[120px]" />
-        <div className="absolute right-20 bottom-10 w-80 h-80 rounded-full bg-orange-200/20 blur-[120px]" />
+        <div className="absolute inset-0 bg-gradient-to-br from-[#FDF8F3] via-white to-[#F5EFE9]" />
+        <div className="absolute left-20 top-20 w-80 h-80 rounded-full bg-[#741917]/10 blur-[120px]" />
+        <div className="absolute right-20 bottom-10 w-80 h-80 rounded-full bg-[#741917]/5 blur-[120px]" />
 
         <div className="relative max-w-4xl mx-auto px-4 sm:px-6 text-center">
           <motion.div
@@ -191,23 +190,23 @@ export default function PricingPage() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
           >
-      <div className="inline-block mb-4 sm:mb-6 md:mb-8 relative">
-          <span className="inline-block text-[10px] sm:text-[8px] md:text-[10px] font-bold tracking-[0.2em] sm:tracking-[0.2em] uppercase text-white px-4 sm:px-4 md:px-6 py-1.5 sm:py-1.5 md:py-2 bg-gradient-to-r from-amber-500 to-amber-500 rounded-lg shadow-lg shadow-indigo-500/25 relative">
-            Pricing
-            <span className="absolute -top-1 -right-1 w-3 h-3 sm:w-3 sm:h-3 md:w-4 md:h-4 bg-white/20 backdrop-blur-sm rounded-tr-lg rounded-bl-lg" />
-            <span className="absolute -bottom-1 -left-1 w-3 h-3 sm:w-3 sm:h-3 md:w-4 md:h-4 bg-white/20 backdrop-blur-sm rounded-bl-lg rounded-tr-lg" />
-          </span>
-        </div>
+            <div className="inline-block mb-4 sm:mb-6 md:mb-8 relative">
+              <span className="inline-block text-[10px] sm:text-[8px] md:text-[10px] font-bold tracking-[0.2em] uppercase text-white px-4 sm:px-4 md:px-6 py-1.5 sm:py-1.5 md:py-2 bg-[#741917] rounded-lg shadow-lg shadow-[#741917]/25 relative">
+                Pricing
+                <span className="absolute -top-1 -right-1 w-3 h-3 sm:w-3 sm:h-3 md:w-4 md:h-4 bg-white/20 backdrop-blur-sm rounded-tr-lg rounded-bl-lg" />
+                <span className="absolute -bottom-1 -left-1 w-3 h-3 sm:w-3 sm:h-3 md:w-4 md:h-4 bg-white/20 backdrop-blur-sm rounded-bl-lg rounded-tr-lg" />
+              </span>
+            </div>
             
-            <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-slate-900 leading-[1.1] tracking-[-0.02em] mb-4">
+            <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-[#2D241D] leading-[1.1] tracking-[-0.02em] mb-4">
               Choose the setup that
               <br />
-              <span className="bg-gradient-to-r from-orange-500 to-amber-500 bg-clip-text text-transparent">
+              <span className="text-[#741917]">
                 fits your property.
               </span>
             </h1>
             
-            <p className="text-sm md:text-base text-slate-500 max-w-2xl mx-auto">
+            <p className="text-sm md:text-base text-[#8C8178] max-w-2xl mx-auto">
               Built for boutique hotels, resorts, vacation rentals and hospitality groups.
               Start free, scale as you grow.
             </p>
@@ -215,23 +214,23 @@ export default function PricingPage() {
         </div>
       </section>
 
-      {/* Pricing Cards Section */}
+      {/* Pricing Cards Section - Updated with maroon theme */}
       <div ref={sectionRef}>
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6, delay: 0.1 }}
         >
-          <section className=" bg-[#FDF8F3] overflow-hidden">
+          <section className="bg-[#FDF8F3] overflow-hidden">
             <div className="max-w-7xl mx-auto px-4 sm:px-6">
               <div className="relative rounded-[24px] sm:rounded-[32px] lg:rounded-[40px] border border-[#F2E8DE] bg-[#FFFDFB] p-4 sm:p-6 md:p-8 lg:p-14 overflow-hidden">
 
-                {/* Background Effects */}
-                <div className="absolute -left-20 sm:-left-32 top-10 w-[200px] sm:w-[300px] h-[200px] sm:h-[300px] rounded-full bg-[#F7E8D8] blur-[80px] sm:blur-[120px] opacity-60" />
-                <div className="absolute -right-20 sm:-right-32 bottom-0 w-[220px] sm:w-[320px] h-[220px] sm:h-[320px] rounded-full bg-[#FFF0E1] blur-[80px] sm:blur-[120px] opacity-60" />
+                {/* Background Effects - Maroon tones */}
+                <div className="absolute -left-20 sm:-left-32 top-10 w-[200px] sm:w-[300px] h-[200px] sm:h-[300px] rounded-full bg-[#741917]/10 blur-[80px] sm:blur-[120px] opacity-60" />
+                <div className="absolute -right-20 sm:-right-32 bottom-0 w-[220px] sm:w-[320px] h-[220px] sm:h-[320px] rounded-full bg-[#741917]/5 blur-[80px] sm:blur-[120px] opacity-60" />
 
                 <div className="relative z-10">
-                  {/* Tabs */}
+                  {/* Tabs - Updated with maroon */}
                   <div className="flex justify-center mt-2 sm:mt-4">
                     <div className="bg-[#F5EFE9] rounded-full p-1.5 flex flex-wrap gap-1 max-w-full overflow-x-auto">
                       {Object.keys(pricingData).map((tab) => (
@@ -248,8 +247,8 @@ export default function PricingPage() {
                             whitespace-nowrap
                             ${
                               activeTab === tab
-                                ? "bg-white text-[#F28C28] shadow-sm"
-                                : "text-[#7B7269] hover:text-[#2D241D]"
+                                ? "bg-[#741917] text-white shadow-sm"
+                                : "text-[#7B7269] hover:text-[#741917]"
                             }
                           `}
                         >
@@ -284,34 +283,34 @@ export default function PricingPage() {
                             border
                             ${
                               plan.featured
-                                ? "border-[#F28C28] shadow-[0_20px_50px_rgba(242,140,40,0.15)] sm:shadow-[0_25px_60px_rgba(242,140,40,0.18)]"
-                                : "border-[#EFE7DF] hover:border-[#F28C28]/30 hover:shadow-lg"
+                                ? "border-[#741917] shadow-[0_20px_50px_rgba(116,25,23,0.15)] sm:shadow-[0_25px_60px_rgba(116,25,23,0.18)]"
+                                : "border-[#EFE7DF] hover:border-[#741917]/30 hover:shadow-lg"
                             }
                           `}
                         >
-                          {/* Popular Ribbon */}
+                          {/* Popular Ribbon - Maroon */}
                           {plan.popular && (
-                            <div className="absolute top-0 right-0 bg-[#F28C28] text-white text-[8px] sm:text-xs font-semibold px-3 sm:px-5 py-1.5 sm:py-2 rounded-bl-2xl rounded-tr-[20px] sm:rounded-tr-[24px] lg:rounded-tr-[30px]">
-                              Most Popular
+                            <div className="absolute top-0 right-0 bg-[#741917] text-white text-[8px] sm:text-xs font-semibold px-3 sm:px-5 py-1.5 sm:py-2 rounded-bl-2xl rounded-tr-[20px] sm:rounded-tr-[24px] lg:rounded-tr-[30px] shadow-md">
+                              ⭐ Most Popular
                             </div>
                           )}
 
-                          {/* Featured Ribbon */}
+                          {/* Featured Ribbon - Maroon */}
                           {plan.featured && !plan.popular && (
-                            <div className="absolute top-0 right-0 bg-gradient-to-r from-orange-400 to-amber-400 text-white text-[8px] sm:text-xs font-semibold px-3 sm:px-5 py-1.5 sm:py-2 rounded-bl-2xl rounded-tr-[20px] sm:rounded-tr-[24px] lg:rounded-tr-[30px]">
+                            <div className="absolute top-0 right-0 bg-[#741917] text-white text-[8px] sm:text-xs font-semibold px-3 sm:px-5 py-1.5 sm:py-2 rounded-bl-2xl rounded-tr-[20px] sm:rounded-tr-[24px] lg:rounded-tr-[30px] shadow-md">
                               Recommended
                             </div>
                           )}
 
-                          {/* Icon */}
+                          {/* Icon - Maroon */}
                           <div 
                             className="w-10 h-10 sm:w-12 sm:h-12 rounded-full flex items-center justify-center"
-                            style={{ background: `${plan.color || '#F28C28'}15` }}
+                            style={{ background: '#74191715' }}
                           >
                             <Icon 
                               size={18} 
                               className="sm:text-[22px]"
-                              style={{ color: plan.color || '#F28C28' }}
+                              style={{ color: '#741917' }}
                             />
                           </div>
 
@@ -329,7 +328,7 @@ export default function PricingPage() {
                             {plan.description}
                           </p>
 
-                          {/* Features */}
+                          {/* Features - Maroon dots */}
                           <ul className="mt-6 sm:mt-8 space-y-3 sm:space-y-4">
                             {plan.features.map((feature: string, idx: number) => (
                               <li
@@ -338,7 +337,7 @@ export default function PricingPage() {
                               >
                                 <div 
                                   className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full flex-shrink-0"
-                                  style={{ background: plan.color || '#F28C28' }}
+                                  style={{ background: '#741917' }}
                                 />
                                 <span className="text-xs sm:text-sm">
                                   {feature}
@@ -364,7 +363,7 @@ export default function PricingPage() {
                             </div>
                           </div>
 
-                          {/* CTA */}
+                          {/* CTA - Maroon */}
                           <button
                             className={`
                               w-full
@@ -375,21 +374,52 @@ export default function PricingPage() {
                               text-sm sm:text-base
                               transition-all
                               duration-300
+                              relative
+                              overflow-hidden
                               ${
                                 plan.featured
-                                  ? "bg-[#F28C28] text-white hover:bg-[#e67e16] hover:scale-105"
-                                  : "border border-[#F28C28] text-[#F28C28] hover:bg-[#FFF6ED] hover:scale-102"
+                                  ? "bg-[#741917] text-white hover:bg-[#5f1412] shadow-lg shadow-[#741917]/25 hover:scale-105"
+                                  : "border-2 border-[#741917] text-[#741917] hover:bg-[#741917] hover:text-white hover:scale-102"
                               }
                             `}
                           >
-                            Get Pricing
+                            <span className="relative z-10">Get Pricing</span>
+                            {plan.featured && (
+                              <span className="absolute inset-0 bg-gradient-to-r from-[#741917] to-[#5f1412] opacity-0 hover:opacity-100 transition-opacity duration-300" />
+                            )}
                           </button>
+
+                          {/* Decorative corner */}
+                          <div className="absolute bottom-0 right-0 w-16 h-16 sm:w-20 sm:h-20 bg-gradient-to-tl from-[#741917]/5 to-transparent [clip-path:polygon(100%_100%,0_100%,100%_0)]" />
+
                         </motion.div>
                       );
                     })}
                   </div>
 
-                  {/* Trust Badges */}
+                  {/* Bottom Note - Maroon */}
+                  <div className="text-center mt-8 sm:mt-10">
+                    <p className="text-xs sm:text-sm text-[#8C8178]">
+                      All plans include 24/7 support · Free migration · No hidden fees
+                    </p>
+                    <div className="flex items-center justify-center gap-3 mt-3">
+                      <div className="flex items-center gap-1.5">
+                        <svg className="w-3 h-3 text-[#741917]" fill="currentColor" viewBox="0 0 20 20">
+                          <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
+                        </svg>
+                        <span className="text-[10px] sm:text-xs text-[#5A5048]">No credit card required</span>
+                      </div>
+                      <span className="w-px h-4 bg-[#EFE7DF]" />
+                      <div className="flex items-center gap-1.5">
+                        <svg className="w-3 h-3 text-[#741917]" fill="currentColor" viewBox="0 0 20 20">
+                          <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
+                        </svg>
+                        <span className="text-[10px] sm:text-xs text-[#5A5048]">Cancel anytime</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Trust Badges - Maroon */}
                   <div className="mt-10 sm:mt-14 flex flex-wrap justify-center gap-6 sm:gap-10">
                     {[
                       { icon: Shield, label: "99.9% Uptime" },
@@ -406,7 +436,7 @@ export default function PricingPage() {
                           transition={{ duration: 0.4, delay: 0.6 + index * 0.1 }}
                           className="flex items-center gap-2"
                         >
-                          <Icon size={16} className="text-[#F28C28]" />
+                          <Icon size={16} className="text-[#741917]" />
                           <span className="text-xs sm:text-sm text-[#5A5048] font-medium">
                             {item.label}
                           </span>
@@ -421,153 +451,147 @@ export default function PricingPage() {
         </motion.div>
       </div>
 
-       {/* FAQ Section - Advanced Orange Theme */}
-<div ref={useRef<HTMLDivElement>(null)}>
-  <motion.div
-    initial={{ opacity: 0, y: 30 }}
-    whileInView={{ opacity: 1, y: 0 }}
-    transition={{ duration: 0.6, delay: 0.2 }}
-    viewport={{ once: true, amount: 0.1 }}
-  >
-    <section className="py-16 sm:py-20 lg:py-24 bg-gradient-to-b from-white via-orange-50/30 to-white relative overflow-hidden">
-      {/* Background Decorations */}
-      <div className="absolute inset-0">
-        {/* Large blurred circles */}
-        <div className="absolute -top-40 -right-40 w-80 h-80 rounded-full bg-orange-200/30 blur-[120px]" />
-        <div className="absolute -bottom-40 -left-40 w-80 h-80 rounded-full bg-amber-200/20 blur-[120px]" />
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 rounded-full bg-orange-100/10 blur-[100px]" />
-        
-        {/* Dot Pattern */}
-        <div className="absolute inset-0 bg-[radial-gradient(#F97316_1px,transparent_1px)] [background-size:24px_24px] opacity-5" />
-      </div>
-
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 relative z-10">
-        {/* Header with Orange Accent */}
-        <motion.div 
-          className="text-center mb-12 sm:mb-16"
-          initial={{ opacity: 0, y: 20 }}
+      {/* FAQ Section - Maroon Theme */}
+      <div ref={useRef<HTMLDivElement>(null)}>
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.1 }}
-          viewport={{ once: true }}
+          transition={{ duration: 0.6, delay: 0.2 }}
+          viewport={{ once: true, amount: 0.1 }}
         >
-          {/* Decorative Orange Line */}
-          <div className="inline-block mb-4 sm:mb-6 md:mb-8 relative">
-          <span className="inline-block text-[10px] sm:text-[8px] md:text-[10px] font-bold tracking-[0.2em] sm:tracking-[0.2em] uppercase text-white px-4 sm:px-4 md:px-6 py-1.5 sm:py-1.5 md:py-2 bg-gradient-to-r from-amber-500 to-amber-500 rounded-lg shadow-lg shadow-indigo-500/25 relative">
-            FAQ  
-            <span className="absolute -top-1 -right-1 w-3 h-3 sm:w-3 sm:h-3 md:w-4 md:h-4 bg-white/20 backdrop-blur-sm rounded-tr-lg rounded-bl-lg" />
-            <span className="absolute -bottom-1 -left-1 w-3 h-3 sm:w-3 sm:h-3 md:w-4 md:h-4 bg-white/20 backdrop-blur-sm rounded-bl-lg rounded-tr-lg" />
-          </span>
-        </div>
+          <section className="py-16 sm:py-20 lg:py-24 bg-gradient-to-b from-white via-[#FDF8F3] to-white relative overflow-hidden">
+            {/* Background Decorations - Maroon */}
+            <div className="absolute inset-0">
+              <div className="absolute -top-40 -right-40 w-80 h-80 rounded-full bg-[#741917]/10 blur-[120px]" />
+              <div className="absolute -bottom-40 -left-40 w-80 h-80 rounded-full bg-[#741917]/5 blur-[120px]" />
+              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 rounded-full bg-[#741917]/5 blur-[100px]" />
+              <div className="absolute inset-0 bg-[radial-gradient(#741917_1px,transparent_1px)] [background-size:24px_24px] opacity-5" />
+            </div>
 
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#2D241D] leading-tight">
-            Frequently Asked
-            <br />
-            <span className="bg-gradient-to-r from-amber-500 to-amber-500 bg-clip-text text-transparent">
-              Questions
-            </span>
-          </h2>
-          
-          <p className="mt-3 text-[#8C8178] text-md sm:text-lg max-w-2xl mx-auto">
-            Everything you need to know about our pricing and plans
-          </p>
+            <div className="max-w-4xl mx-auto px-4 sm:px-6 relative z-10">
+              {/* Header with Maroon Accent */}
+              <motion.div 
+                className="text-center mb-12 sm:mb-16"
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: 0.1 }}
+                viewport={{ once: true }}
+              >
+                <div className="inline-block mb-4 sm:mb-6 md:mb-8 relative">
+                  <span className="inline-block text-[10px] sm:text-[8px] md:text-[10px] font-bold tracking-[0.2em] uppercase text-white px-4 sm:px-4 md:px-6 py-1.5 sm:py-1.5 md:py-2 bg-[#741917] rounded-lg shadow-lg shadow-[#741917]/25 relative">
+                    FAQ
+                    <span className="absolute -top-1 -right-1 w-3 h-3 sm:w-3 sm:h-3 md:w-4 md:h-4 bg-white/20 backdrop-blur-sm rounded-tr-lg rounded-bl-lg" />
+                    <span className="absolute -bottom-1 -left-1 w-3 h-3 sm:w-3 sm:h-3 md:w-4 md:h-4 bg-white/20 backdrop-blur-sm rounded-bl-lg rounded-tr-lg" />
+                  </span>
+                </div>
 
-          {/* Decorative Orange Underline */}
-          <div className="mt-4 flex justify-center">
-            <div className="w-16 h-1 rounded-full bg-gradient-to-r from-orange-400 to-amber-400" />
-          </div>
+                <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#2D241D] leading-tight">
+                  Frequently Asked
+                  <br />
+                  <span className="text-[#741917]">
+                    Questions
+                  </span>
+                </h2>
+                
+                <p className="mt-3 text-[#8C8178] text-md sm:text-lg max-w-2xl mx-auto">
+                  Everything you need to know about our pricing and plans
+                </p>
+
+                {/* Decorative Maroon Underline */}
+                <div className="mt-4 flex justify-center">
+                  <div className="w-16 h-1 rounded-full bg-[#741917]" />
+                </div>
+              </motion.div>
+
+              {/* FAQ Grid with Maroon Theme */}
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
+                {[
+                  {
+                    q: "Can I switch plans later?",
+                    a: "Yes, you can upgrade or downgrade your plan at any time. Changes take effect at the start of your next billing cycle.",
+                    icon: "🔄"
+                  },
+                  {
+                    q: "Is there a free trial?",
+                    a: "Yes, all plans include a 14-day free trial. No credit card required to get started.",
+                    icon: "🎁"
+                  },
+                  {
+                    q: "Do you offer custom pricing?",
+                    a: "For enterprise-level needs and custom requirements, we offer tailored pricing solutions.",
+                    icon: "⚡"
+                  },
+                  {
+                    q: "What payment methods do you accept?",
+                    a: "We accept all major credit cards, debit cards, and bank transfers for annual plans.",
+                    icon: "💳"
+                  },
+                  {
+                    q: "Is there a setup fee?",
+                    a: "No setup fees. All plans include free onboarding and migration support.",
+                    icon: "🚀"
+                  },
+                  {
+                    q: "Can I cancel anytime?",
+                    a: "Yes, you can cancel your subscription at any time with no penalties or hidden fees.",
+                    icon: "✅"
+                  },
+                ].map((faq, index) => (
+                  <motion.div
+                    key={index}
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.4, delay: 0.2 + index * 0.08 }}
+                    whileHover={{
+                      y: -4,
+                      scale: 1.02,
+                      transition: { duration: 0.2 }
+                    }}
+                    className="group relative p-5 sm:p-7 rounded-2xl bg-white border border-[#F2E8DE] shadow-sm hover:shadow-xl hover:border-[#741917]/30 transition-all duration-300 cursor-pointer"
+                  >
+                    {/* Maroon Accent Gradient Background */}
+                    <div className="absolute inset-0 rounded-2xl bg-gradient-to-br from-[#741917]/0 via-[#741917]/0 to-[#741917]/0 group-hover:from-[#741917]/5 group-hover:via-[#741917]/5 group-hover:to-[#741917]/10 transition-all duration-500" />
+                    
+                    {/* Maroon Corner Accent */}
+                    <div className="absolute -top-0.5 -right-0.5 w-12 h-12 rounded-tr-2xl overflow-hidden opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                      <div className="absolute top-0 right-0 w-8 h-8 bg-[#741917] rounded-bl-2xl" />
+                    </div>
+
+                    <div className="relative flex items-start gap-4">
+                      {/* Icon with Maroon Circle */}
+                      <div className="flex-shrink-0">
+                        <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-[#741917]/10 flex items-center justify-center text-lg sm:text-xl group-hover:scale-110 group-hover:rotate-6 transition-all duration-300 shadow-sm group-hover:shadow-md">
+                          <span className="text-[#741917]">{faq.icon}</span>
+                        </div>
+                      </div>
+
+                      <div className="flex-1 min-w-0">
+                        {/* Question with Maroon Hover */}
+                        <h3 className="text-sm sm:text-base font-semibold text-[#2D241D] group-hover:text-[#741917] transition-colors duration-300 flex items-center gap-2">
+                          {faq.q}
+                          <span className="text-[#741917] opacity-0 group-hover:opacity-100 transition-all duration-300 transform translate-x-2 group-hover:translate-x-0">
+                            <ArrowRight size={14} />
+                          </span>
+                        </h3>
+                        
+                        {/* Answer */}
+                        <p className="mt-1.5 text-xs sm:text-sm text-[#8C8178] leading-relaxed group-hover:text-[#5A5048] transition-colors duration-300">
+                          {faq.a}
+                        </p>
+
+                        {/* Maroon Progress Bar on Hover */}
+                        <div className="mt-3 h-0.5 w-0 bg-[#741917] rounded-full transition-all duration-500 group-hover:w-full" />
+                      </div>
+                    </div>
+                  </motion.div>
+                ))}
+              </div>
+            </div>
+          </section>
         </motion.div>
-
-        {/* FAQ Grid with Orange Theme */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
-          {[
-            {
-              q: "Can I switch plans later?",
-              a: "Yes, you can upgrade or downgrade your plan at any time. Changes take effect at the start of your next billing cycle.",
-              icon: "🔄"
-            },
-            {
-              q: "Is there a free trial?",
-              a: "Yes, all plans include a 14-day free trial. No credit card required to get started.",
-              icon: "🎁"
-            },
-            {
-              q: "Do you offer custom pricing?",
-              a: "For enterprise-level needs and custom requirements, we offer tailored pricing solutions.",
-              icon: "⚡"
-            },
-            {
-              q: "What payment methods do you accept?",
-              a: "We accept all major credit cards, debit cards, and bank transfers for annual plans.",
-              icon: "💳"
-            },
-            {
-              q: "Is there a setup fee?",
-              a: "No setup fees. All plans include free onboarding and migration support.",
-              icon: "🚀"
-            },
-            {
-              q: "Can I cancel anytime?",
-              a: "Yes, you can cancel your subscription at any time with no penalties or hidden fees.",
-              icon: "✅"
-            },
-          ].map((faq, index) => (
-            <motion.div
-              key={index}
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.4, delay: 0.2 + index * 0.08 }}
-              whileHover={{
-                y: -4,
-                scale: 1.02,
-                transition: { duration: 0.2 }
-              }}
-              className="group relative p-5 sm:p-7 rounded-2xl bg-white border border-orange-100/50 shadow-sm hover:shadow-xl hover:border-orange-300/70 transition-all duration-300 cursor-pointer"
-            >
-              {/* Orange Accent Gradient Background */}
-              <div className="absolute inset-0 rounded-2xl bg-gradient-to-br from-orange-50/0 via-orange-50/0 to-orange-100/0 group-hover:from-orange-50/30 group-hover:via-orange-50/20 group-hover:to-orange-100/20 transition-all duration-500" />
-              
-              {/* Orange Corner Accent */}
-              <div className="absolute -top-0.5 -right-0.5 w-12 h-12 rounded-tr-2xl overflow-hidden opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                <div className="absolute top-0 right-0 w-8 h-8 bg-gradient-to-br from-orange-400 to-amber-400 rounded-bl-2xl" />
-              </div>
-
-              <div className="relative flex items-start gap-4">
-                {/* Icon with Orange Circle */}
-                <div className="flex-shrink-0">
-                  <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-gradient-to-br from-orange-100 to-amber-100 flex items-center justify-center text-lg sm:text-xl group-hover:scale-110 group-hover:rotate-6 transition-all duration-300 shadow-sm group-hover:shadow-md">
-                    <span className="text-orange-600">{faq.icon}</span>
-                  </div>
-                </div>
-
-                <div className="flex-1 min-w-0">
-                  {/* Question with Orange Hover */}
-                  <h3 className="text-sm sm:text-base font-semibold text-[#2D241D] group-hover:text-orange-600 transition-colors duration-300 flex items-center gap-2">
-                    {faq.q}
-                    <span className="text-orange-400 opacity-0 group-hover:opacity-100 transition-all duration-300 transform translate-x-2 group-hover:translate-x-0">
-                      <ArrowRight size={14} />
-                    </span>
-                  </h3>
-                  
-                  {/* Answer with improved readability */}
-                  <p className="mt-1.5 text-xs sm:text-sm text-[#8C8178] leading-relaxed group-hover:text-[#5A5048] transition-colors duration-300">
-                    {faq.a}
-                  </p>
-
-                  {/* Orange Progress Bar on Hover */}
-                  <div className="mt-3 h-0.5 w-0 bg-gradient-to-r from-orange-400 to-amber-400 rounded-full transition-all duration-500 group-hover:w-full" />
-                </div>
-              </div>
-            </motion.div>
-          ))}
-        </div>
-
-
       </div>
-    </section>
-  </motion.div>
-</div>
 
-<Footer />
+      <Footer />
     </main>
   );
 }

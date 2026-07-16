@@ -1,113 +1,132 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
-import { motion } from "framer-motion";
+import React, { useEffect, useRef, useState, useCallback } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import Image from "next/image";
 import {
   Zap,
   TrendingUp,
   Database,
   Clock,
-  Sparkles,
+  ChevronUp,
+  ChevronDown,
+  ChevronLeft,
+  ChevronRight,
 } from "lucide-react";
 
-// ======================================================
-// FADE IN ON SCROLL HOOK
-// ======================================================
+const BRAND = "#741917";
+const BRAND_LIGHT = "#9c3b31";
+const CAP_COLORS = ["#c9695a", "#a83a2f", "#8a2620", "#5c130f"];
 
-const useFadeInOnScroll = (threshold: number = 0.1) => {
-  const ref = useRef<HTMLDivElement>(null);
-  const [isVisible, setIsVisible] = useState(false);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true);
-          observer.unobserve(entry.target);
-        }
-      },
-      { threshold, rootMargin: '0px 0px -50px 0px' }
-    );
-
-    const currentRef = ref.current;
-    if (currentRef) {
-      observer.observe(currentRef);
-    }
-
-    return () => {
-      if (currentRef) {
-        observer.unobserve(currentRef);
-      }
-    };
-  }, [threshold]);
-
-  return { ref, isVisible };
-};
+function lighten(hex: string, amount: number) {
+  const n = parseInt(hex.slice(1), 16);
+  const r = Math.min(255, Math.round(((n >> 16) & 255) + (255 - ((n >> 16) & 255)) * amount));
+  const g = Math.min(255, Math.round(((n >> 8) & 255) + (255 - ((n >> 8) & 255)) * amount));
+  const b = Math.min(255, Math.round((n & 255) + (255 - (n & 255)) * amount));
+  return `rgb(${r}, ${g}, ${b})`;
+}
 
 const metrics = [
   {
     metric: "50%",
     title: "Less Manual Work",
-    description: "Automate repetitive tasks and reduce dependency.",
+    description: "Automate repetitive tasks",
     icon: Zap,
     align: "left",
     position: "top",
+    dot: { x: 12, y: 32 },
   },
   {
     metric: "4x",
     title: "Faster Decision Making",
-    description: "Real-time insights that help you decide with confidence.",
+    description: "Real-time insights",
     icon: TrendingUp,
     align: "right",
     position: "top",
+    dot: { x: 88, y: 32 },
   },
   {
     metric: "100+",
     title: "Connected Systems",
-    description: "Seamlessly integrate with your existing technology.",
+    description: "Seamless integration",
     icon: Database,
     align: "left",
     position: "bottom",
+    dot: { x: 12, y: 68 },
   },
   {
     metric: "5 Day",
     title: "Implementation",
-    description: "Go live in days, not months with our rapid deployment.",
+    description: "Go live in days",
     icon: Clock,
     align: "right",
     position: "bottom",
+    dot: { x: 88, y: 68 },
   },
 ];
 
+const CLOCKWISE_SEQUENCE = [0, 1, 3, 2];
+
+// More reliable logo sources
 const brands = [
-  {
-    name: "Google",
-    logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/google/google-original.svg",
+  { 
+    name: "Google", 
+    logo: "https://upload.wikimedia.org/wikipedia/commons/2/2f/Google_2015_logo.svg",
+    color: "#4285F4" 
   },
-  {
-    name: "Amazon",
-    logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/amazonwebservices/amazonwebservices-original-wordmark.svg",
+  { 
+    name: "Amazon", 
+    logo: "https://upload.wikimedia.org/wikipedia/commons/a/a9/Amazon_logo.svg",
+    color: "#FF9900" 
   },
-  {
-    name: "Microsoft",
-    logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/azure/azure-original.svg",
+  { 
+    name: "Microsoft", 
+    logo: "https://upload.wikimedia.org/wikipedia/commons/4/44/Microsoft_logo.svg",
+    color: "#00A4EF" 
   },
-  {
-    name: "Apple",
-    logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/apple/apple-original.svg",
+  { 
+    name: "Apple", 
+    logo: "https://upload.wikimedia.org/wikipedia/commons/f/fa/Apple_logo_black.svg",
+    color: "#555555" 
   },
-  {
-    name: "React",
-    logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg",
+  { 
+    name: "React", 
+    logo: "https://upload.wikimedia.org/wikipedia/commons/a/a7/React-icon.svg",
+    color: "#61DAFB" 
+  },
+  { 
+    name: "Shopify", 
+    logo: "https://upload.wikimedia.org/wikipedia/commons/0/0e/Shopify_logo_2018.svg",
+    color: "#7AB55C" 
+  },
+  { 
+    name: "Stripe", 
+    logo: "https://upload.wikimedia.org/wikipedia/commons/b/ba/Stripe_Logo%2C_revised_2016.svg",
+    color: "#635BFF" 
+  },
+  { 
+    name: "Slack", 
+    logo: "https://upload.wikimedia.org/wikipedia/commons/d/d5/Slack_icon_2019.svg",
+    color: "#4A154B" 
   },
 ];
+
+const POP_EASE: [number, number, number, number] = [0.34, 1.56, 0.64, 1];
+const CARD_W = 380;
+const CARD_H = 90;
+const CAP_W = 100;
+const RING_SIZE = 300;
+const RING_VB = 220;
+const RING_RADIUS = 96;
+const RING_CX = 110;
+const RING_CY = 110;
+const CIRCUMFERENCE = 2 * Math.PI * RING_RADIUS;
+const AUTOPLAY_MS = 3200;
 
 export default function ImpactResults() {
-  // Section fade in
   const sectionRef = useRef<HTMLDivElement>(null);
   const [sectionVisible, setSectionVisible] = useState(false);
-  
+
   useEffect(() => {
     const observer = new IntersectionObserver(
       ([entry]) => {
@@ -118,408 +137,534 @@ export default function ImpactResults() {
       },
       { threshold: 0.05 }
     );
-    
-    if (sectionRef.current) {
-      observer.observe(sectionRef.current);
-    }
-    
+    if (sectionRef.current) observer.observe(sectionRef.current);
     return () => {
-      if (sectionRef.current) {
-        observer.unobserve(sectionRef.current);
-      }
+      if (sectionRef.current) observer.unobserve(sectionRef.current);
     };
   }, []);
 
-  // Desktop metric cards fade in
-  const metricRefs = metrics.map(() => useRef<HTMLDivElement>(null));
-  const [metricVisible, setMetricVisible] = useState(metrics.map(() => false));
-
-  useEffect(() => {
-    const observers: IntersectionObserver[] = [];
-    
-    metrics.forEach((_, index) => {
-      const observer = new IntersectionObserver(
-        ([entry]) => {
-          if (entry.isIntersecting) {
-            setMetricVisible(prev => {
-              const newState = [...prev];
-              newState[index] = true;
-              return newState;
-            });
-            observer.unobserve(entry.target);
-          }
-        },
-        { threshold: 0.1, rootMargin: '0px 0px -50px 0px' }
-      );
-      
-      if (metricRefs[index].current) {
-        observer.observe(metricRefs[index].current);
-      }
-      observers.push(observer);
-    });
-
-    return () => {
-      observers.forEach((observer, index) => {
-        if (metricRefs[index].current) {
-          observer.unobserve(metricRefs[index].current);
-        }
-        observer.disconnect();
-      });
-    };
-  }, []);
-
-  // Mobile cards fade in
   const mobileRefs = metrics.map(() => useRef<HTMLDivElement>(null));
   const [mobileVisible, setMobileVisible] = useState(metrics.map(() => false));
 
   useEffect(() => {
     const observers: IntersectionObserver[] = [];
-    
     metrics.forEach((_, index) => {
       const observer = new IntersectionObserver(
         ([entry]) => {
           if (entry.isIntersecting) {
-            setMobileVisible(prev => {
-              const newState = [...prev];
-              newState[index] = true;
-              return newState;
+            setMobileVisible((prev) => {
+              const next = [...prev];
+              next[index] = true;
+              return next;
             });
             observer.unobserve(entry.target);
           }
         },
-        { threshold: 0.1, rootMargin: '0px 0px -50px 0px' }
+        { threshold: 0.1, rootMargin: "0px 0px -50px 0px" }
       );
-      
-      if (mobileRefs[index].current) {
-        observer.observe(mobileRefs[index].current);
-      }
+      if (mobileRefs[index].current) observer.observe(mobileRefs[index].current);
       observers.push(observer);
     });
-
     return () => {
       observers.forEach((observer, index) => {
-        if (mobileRefs[index].current) {
-          observer.unobserve(mobileRefs[index].current);
-        }
+        if (mobileRefs[index].current) observer.unobserve(mobileRefs[index].current);
         observer.disconnect();
       });
     };
   }, []);
 
+  const [seqPos, setSeqPos] = useState(0);
+  const activeIndex = CLOCKWISE_SEQUENCE[seqPos];
+
+  const stepForward = useCallback(() => {
+    setSeqPos((p) => (p + 1) % CLOCKWISE_SEQUENCE.length);
+  }, []);
+  const stepBackward = useCallback(() => {
+    setSeqPos((p) => (p - 1 + CLOCKWISE_SEQUENCE.length) % CLOCKWISE_SEQUENCE.length);
+  }, []);
+  const goToCard = useCallback((cardIndex: number) => {
+    const pos = CLOCKWISE_SEQUENCE.indexOf(cardIndex);
+    if (pos !== -1) setSeqPos(pos);
+  }, []);
+
+  useEffect(() => {
+    const isLastInCycle = seqPos === CLOCKWISE_SEQUENCE.length - 1;
+    const delay = isLastInCycle ? 5000 : AUTOPLAY_MS;
+    const timer = setTimeout(() => {
+      setSeqPos((p) => (p + 1) % CLOCKWISE_SEQUENCE.length);
+    }, delay);
+    return () => clearTimeout(timer);
+  }, [seqPos]);
+
+  const handleArrow = (dir: "up" | "down" | "left" | "right") => {
+    if (dir === "down" || dir === "right") stepForward();
+    else stepBackward();
+  };
+
+  const progressFraction = (seqPos + 1) / CLOCKWISE_SEQUENCE.length;
+  const dashOffset = CIRCUMFERENCE * (1 - progressFraction);
+
+  // Logo component with fallback
+  const Logo = ({ brand }: { brand: typeof brands[0] }) => {
+    const [hasError, setHasError] = useState(false);
+
+    if (hasError) {
+      return (
+        <span className="text-base sm:text-xl font-bold" style={{ color: brand.color }}>
+          {brand.name}
+        </span>
+      );
+    }
+
+    return (
+      <img
+        src={brand.logo}
+        alt={brand.name}
+        className="w-auto h-8 sm:h-12 object-contain transition-all duration-300"
+        style={{ filter: 'none' }}
+        onError={() => setHasError(true)}
+      />
+    );
+  };
+
   return (
-    <section 
+    <section
       ref={sectionRef}
-      className={`relative min-h-screen overflow-hidden bg-white/60 transition-all duration-700 ease-out ${
-        sectionVisible 
-          ? 'opacity-100 translate-y-0' 
-          : 'opacity-0 translate-y-12'
+      className={`relative min-h-screen overflow-hidden bg-[#fdefdc] transition-all duration-700 ease-out ${
+        sectionVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-12"
       }`}
     >
-      {/* Background Grid */}
-      <div className="absolute inset-0 bg-[linear-gradient(to_right,#f0f4ff_1px,transparent_1px),linear-gradient(to_bottom,#f0f4ff_1px,transparent_1px)] bg-[size:30px_30px sm:60px_60px] opacity-30" />
+      <style>{`
+        @keyframes ringBlink {
+          0%, 100% { opacity: 1; }
+          50% { opacity: 0.45; }
+        }
+        .ring-blink {
+          animation: ringBlink 2.4s ease-in-out infinite;
+        }
+        @keyframes logoFloat {
+          0%, 100% { transform: translateY(0px); }
+          50% { transform: translateY(-3px); }
+        }
+        .logo-float {
+          animation: logoFloat 4s ease-in-out infinite;
+        }
+        .logo-container {
+          transition: all 0.3s ease;
+        }
+        .logo-container:hover {
+          transform: scale(1.1);
+        }
+      `}</style>
 
-      <div className="relative z-10 max-w-6xl mx-auto px-3 sm:px-6">
-        {/* Trusted By Section - Mobile optimized */}
-        <section className="relative w-full mb-6 sm:mb-10 overflow-hidden bg-white border-y border-slate-200">
+      <div className="absolute inset-0 bg-[#fdefdc] bg-[size:30px_30px] sm:bg-[size:60px_60px] opacity-20" />
 
-          {/* Top Accent */}
-          <div className="absolute top-0 left-0 w-full h-[2px] bg-gradient-to-r from-transparent via-amber-500 to-transparent" />
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Trusted By Section */}
+        <div className="relative w-full overflow-hidden bg-[#fdefdc] border-y border-slate-200/50 py-6 sm:py-8">
+          <div
+            className="absolute top-0 left-0 w-full h-[2px]"
+            style={{ background: `linear-gradient(to right, transparent, ${BRAND}, transparent)` }}
+          />
+          
+          {/* Header */}
+          <div className="flex items-center justify-center gap-4 sm:gap-6 mb-5 sm:mb-6">
+            <div className="h-px flex-1 max-w-[60px] sm:max-w-[120px] bg-gradient-to-r from-transparent to-slate-300" />
+            <span className="text-[10px] sm:text-[13px] uppercase tracking-[0.3em] sm:tracking-[0.5em] text-slate-600 font-semibold whitespace-nowrap">
+              Trusted By Leading Brands
+            </span>
+            <div className="h-px flex-1 max-w-[60px] sm:max-w-[120px] bg-gradient-to-l from-transparent to-slate-300" />
+          </div>
 
-          <div className="py-4 sm:py-8">
-
-            {/* Label Row - Mobile optimized */}
-            <div className="flex items-center justify-center gap-2 sm:gap-6 mb-4 sm:mb-8 px-3 sm:px-6">
-              <div className="h-px flex-1 max-w-[40px] sm:max-w-[120px] bg-slate-200" />
-
-              <span className="text-[8px] sm:text-[12px] uppercase tracking-[0.25em] sm:tracking-[0.40em] text-slate-700 font-semibold whitespace-nowrap text-center">
-                Trusted By Leading Hotel Brands
-              </span>
-
-              <div className="h-px flex-1 max-w-[40px] sm:max-w-[120px] bg-slate-200" />
-            </div>
-
-            {/* Full Width Marquee - Mobile optimized */}
-            <div className="relative overflow-hidden">
-
-              {/* Left Fade */}
-              <div className="absolute left-0 top-0 z-20 h-full w-12 sm:w-32 bg-gradient-to-r from-white via-white to-transparent" />
-
-              {/* Right Fade */}
-              <div className="absolute right-0 top-0 z-20 h-full w-12 sm:w-32 bg-gradient-to-l from-white via-white to-transparent" />
-
-              <motion.div
-                className="flex items-center gap-12 sm:gap-32 whitespace-nowrap"
-                animate={{
-                  x: ["0%", "-50%"],
-                }}
-                transition={{
-                  duration: 25,
-                  repeat: Infinity,
-                  ease: "linear",
-                }}
-              >
-                {[...brands, ...brands].map((brand, i) => (
-                  <div
-                    key={i}
-                    className="flex-shrink-0 flex items-center justify-center"
-                  >
-                    <Image
-                      src={brand.logo}
-                      alt={brand.name}
-                      width={80}
-                      height={30}
-                      className="
-                        h-8 sm:h-12
-                        w-auto
-                        object-contain
-                        opacity-60
-                        grayscale
-                        hover:opacity-100
-                        hover:grayscale-0
-                        transition-all
-                        duration-500
-                      "
+          {/* Logo Carousel - Colorful */}
+          <div className="relative overflow-hidden py-3">
+            <div className="absolute left-0 top-0 z-20 h-full w-16 sm:w-32 bg-gradient-to-r from-[#fdefdc] to-transparent" />
+            <div className="absolute right-0 top-0 z-20 h-full w-16 sm:w-32 bg-gradient-to-l from-[#fdefdc] to-transparent" />
+            
+            <motion.div
+              className="flex items-center gap-16 sm:gap-24 md:gap-32 whitespace-nowrap"
+              animate={{ x: ["0%", "-50%"] }}
+              transition={{ duration: 40, repeat: Infinity, ease: "linear" }}
+            >
+              {[...brands, ...brands].map((brand, i) => (
+                <div 
+                  key={i} 
+                  className="flex-shrink-0 flex items-center justify-center logo-float"
+                  style={{ animationDelay: `${(i % brands.length) * 0.2}s` }}
+                >
+                  <div className="logo-container relative group flex items-center justify-center">
+                    <div className="relative w-24 h-12 sm:w-32 sm:h-16 flex items-center justify-center">
+                      <Logo brand={brand} />
+                    </div>
+                    {/* Glow effect on hover */}
+                    <div 
+                      className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"
+                      style={{ 
+                        background: `radial-gradient(circle at center, ${brand.color}33, transparent 70%)`,
+                        filter: 'blur(20px)'
+                      }}
                     />
                   </div>
-                ))}
-              </motion.div>
-            </div>
-
+                </div>
+              ))}
+            </motion.div>
           </div>
-        </section>
 
-        {/* Header - Mobile optimized */}
-        <div className="text-center mb-6 sm:mb-10">
-          <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-slate-900">
+          {/* Bottom decorative line */}
+          <div
+            className="absolute bottom-0 left-0 w-full h-[2px]"
+            style={{ background: `linear-gradient(to right, transparent, ${BRAND}, transparent)` }}
+          />
+        </div>
+
+        {/* Header */}
+        <div className="text-center mt-10 sm:mt-14 py-4 sm:py-6">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-extrabold text-slate-900 leading-tight">
             Real Impact.
-            <span className="block bg-gradient-to-r from-amber-600 to-amber-500 bg-clip-text text-transparent">
+            <span
+              className="block bg-clip-text text-transparent"
+              style={{ backgroundImage: `linear-gradient(to right, ${BRAND}, ${BRAND_LIGHT})` }}
+            >
               Measurable Results.
             </span>
           </h2>
-
-          <p className="mt-1.5 sm:mt-2 text-[11px] sm:text-sm text-slate-500 max-w-2xl mx-auto px-2">
-            Zotal AI helps hotels streamline operations and accelerate growth.
+          <div
+            className="mx-auto mt-4 h-[3px] w-16 rounded-full"
+            style={{ background: `linear-gradient(to right, ${BRAND}, ${BRAND_LIGHT})` }}
+          />
+          <p className="mt-4 text-sm sm:text-base text-slate-600 max-w-2xl mx-auto">
+            See how Zotal AI transforms hotel operations with measurable outcomes
           </p>
         </div>
 
         {/* Desktop Network Layout */}
-        <div className="relative h-[520px] hidden lg:block">
+        <div className="relative -mt-10 h-[520px] hidden lg:block">
           {/* SVG Connection Lines */}
-          <svg className="absolute inset-0 w-full h-full">
-            {/* Curved lines from center to each card */}
-            <path 
-              d="M 50% 50% C 35% 35%, 25% 28%, 12% 32%" 
-              stroke="#93c5fd" 
-              strokeWidth="1.5" 
-              fill="none" 
-              opacity="0.5"
-            />
-            <path 
-              d="M 50% 50% C 65% 35%, 75% 28%, 88% 32%" 
-              stroke="#93c5fd" 
-              strokeWidth="1.5" 
-              fill="none" 
-              opacity="0.5"
-            />
-            <path 
-              d="M 50% 50% C 35% 65%, 25% 72%, 12% 68%" 
-              stroke="#93c5fd" 
-              strokeWidth="1.5" 
-              fill="none" 
-              opacity="0.5"
-            />
-            <path 
-              d="M 50% 50% C 65% 65%, 75% 72%, 88% 68%" 
-              stroke="#93c5fd" 
-              strokeWidth="1.5" 
-              fill="none" 
-              opacity="0.5"
-            />
-
-            {/* Dashed overlay */}
-            <path 
-              d="M 50% 50% C 35% 35%, 25% 28%, 12% 32%" 
-              stroke="#60a5fa" 
-              strokeWidth="0.8" 
-              fill="none" 
-              opacity="0.3"
-              strokeDasharray="3, 5"
-            />
-            <path 
-              d="M 50% 50% C 65% 35%, 75% 28%, 88% 32%" 
-              stroke="#60a5fa" 
-              strokeWidth="0.8" 
-              fill="none" 
-              opacity="0.3"
-              strokeDasharray="3, 5"
-            />
-            <path 
-              d="M 50% 50% C 35% 65%, 25% 72%, 12% 68%" 
-              stroke="#60a5fa" 
-              strokeWidth="0.8" 
-              fill="none" 
-              opacity="0.3"
-              strokeDasharray="3, 5"
-            />
-            <path 
-              d="M 50% 50% C 65% 65%, 75% 72%, 88% 68%" 
-              stroke="#60a5fa" 
-              strokeWidth="0.8" 
-              fill="none" 
-              opacity="0.3"
-              strokeDasharray="3, 5"
-            />
-
-            {/* Connection dots */}
-            <circle cx="12%" cy="32%" r="3" fill="#60a5fa" opacity="0.5" />
-            <circle cx="88%" cy="32%" r="3" fill="#60a5fa" opacity="0.5" />
-            <circle cx="12%" cy="68%" r="3" fill="#60a5fa" opacity="0.5" />
-            <circle cx="88%" cy="68%" r="3" fill="#60a5fa" opacity="0.5" />
+          <svg className="absolute inset-0 w-full h-full pointer-events-none">
+            {metrics.map((item, i) => {
+              const isActive = i === activeIndex;
+              const cy = item.position === "top" ? 32 : 68;
+              const cyMirror = item.position === "top" ? 28 : 72;
+              const cx = item.align === "left" ? 12 : 88;
+              const cxMid = item.align === "left" ? 25 : 75;
+              const path =
+                item.position === "top"
+                  ? item.align === "left"
+                    ? `M 50% 50% C 35% 35%, ${cxMid}% ${cyMirror}%, ${cx}% ${cy}%`
+                    : `M 50% 50% C 65% 35%, ${cxMid}% ${cyMirror}%, ${cx}% ${cy}%`
+                  : item.align === "left"
+                  ? `M 50% 50% C 35% 65%, ${cxMid}% ${cyMirror}%, ${cx}% ${cy}%`
+                  : `M 50% 50% C 65% 65%, ${cxMid}% ${cyMirror}%, ${cx}% ${cy}%`;
+              return (
+                <g key={i}>
+                  <path
+                    d={path}
+                    stroke={isActive ? BRAND : "#93c5fd"}
+                    strokeWidth={isActive ? 2.5 : 1.5}
+                    fill="none"
+                    opacity={isActive ? 0.95 : 0.35}
+                    className="transition-all duration-500 ease-out"
+                  />
+                  <path
+                    d={path}
+                    stroke={isActive ? BRAND_LIGHT : "#60a5fa"}
+                    strokeWidth="0.8"
+                    fill="none"
+                    opacity={isActive ? 0.6 : 0.2}
+                    strokeDasharray="3, 5"
+                    className="transition-all duration-500 ease-out"
+                  />
+                  <circle
+                    cx={`${item.dot.x}%`}
+                    cy={`${item.dot.y}%`}
+                    r={isActive ? 5 : 3}
+                    fill={isActive ? BRAND : "#60a5fa"}
+                    opacity={isActive ? 1 : 0.45}
+                    className="transition-all duration-500 ease-out"
+                  />
+                </g>
+              );
+            })}
           </svg>
 
-          {/* Left Column Cards - Equal width and spacing */}
-          <div className="absolute -left-12 top-1/2 -translate-y-1/2 flex flex-col gap-6 w-[360px]">
-            {metrics.filter(m => m.align === "left").map((item, i) => {
-              const Icon = item.icon;
-              const index = metrics.indexOf(item);
-              
-              return (
-                <div
+          {/* Left Column Cards */}
+          <div className="absolute -left-2 top-1/2 -translate-y-1/2 flex flex-col gap-6">
+            {metrics
+              .map((item, index) => ({ item, index }))
+              .filter(({ item }) => item.align === "left")
+              .map(({ item, index }) => (
+                <MetricCard
                   key={index}
-                  ref={metricRefs[index]}
-                  className={`transition-all duration-700 ease-out ${
-                    metricVisible[index]
-                      ? 'opacity-100 translate-x-0' 
-                      : 'opacity-0 -translate-x-12'
-                  }`}
-                  style={{ transitionDelay: `${index * 150 + 100}ms` }}
-                >
-                  <div className="bg-white border border-blue-100/60 p-5 rounded-xl shadow-sm text-left h-full">
-                    <div className="flex justify-start mb-2">
-                      <div className="w-12 h-12 rounded-lg bg-amber-50 flex items-center justify-center">
-                        <Icon className="w-5 h-5 text-amber-600" />
-                      </div>
-                    </div>
-
-                    <h3 className="text-2xl font-bold text-slate-900">
-                      {item.metric}
-                    </h3>
-
-                    <p className="text-md font-medium text-slate-700 mt-0.5">
-                      {item.title}
-                    </p>
-
-                    <p className="mt-1 text-[12.5px] font-semibold text-slate-600 leading-relaxed">
-                      {item.description}
-                    </p>
-                  </div>
-                </div>
-              );
-            })}
+                  item={item}
+                  cardIndex={index}
+                  isActive={index === activeIndex}
+                  onClick={() => goToCard(index)}
+                />
+              ))}
           </div>
 
-          {/* Right Column Cards - Equal width and spacing */}
-          <div className="absolute -right-14 top-1/2 -translate-y-1/2 flex flex-col gap-6 w-[380px]">
-            {metrics.filter(m => m.align === "right").map((item, i) => {
-              const Icon = item.icon;
-              const index = metrics.indexOf(item);
-              
-              return (
-                <div
+          {/* Right Column Cards */}
+          <div className="absolute -right-2 top-1/2 -translate-y-1/2 flex flex-col gap-6">
+            {metrics
+              .map((item, index) => ({ item, index }))
+              .filter(({ item }) => item.align === "right")
+              .map(({ item, index }) => (
+                <MetricCard
                   key={index}
-                  ref={metricRefs[index]}
-                  className={`transition-all duration-700 ease-out ${
-                    metricVisible[index]
-                      ? 'opacity-100 translate-x-0' 
-                      : 'opacity-0 translate-x-12'
-                  }`}
-                  style={{ transitionDelay: `${index * 150 + 100}ms` }}
-                >
-                  <div className="bg-white border border-blue-100/60 p-5 rounded-xl shadow-sm text-right h-full">
-                    <div className="flex justify-end mb-2">
-                      <div className="w-12 h-12 rounded-lg bg-amber-50 flex items-center justify-center">
-                        <Icon className="w-5 h-5 text-amber-600" />
-                      </div>
-                    </div>
-
-                    <h3 className="text-2xl font-bold text-slate-900">
-                      {item.metric}
-                    </h3>
-
-                    <p className="text-md font-medium text-slate-700 mt-0.5">
-                      {item.title}
-                    </p>
-
-                    <p className="mt-1 text-[12.5px] font-semibold text-slate-600 leading-relaxed">
-                      {item.description}
-                    </p>
-                  </div>
-                </div>
-              );
-            })}
+                  item={item}
+                  cardIndex={index}
+                  isActive={index === activeIndex}
+                  align="right"
+                  onClick={() => goToCard(index)}
+                />
+              ))}
           </div>
 
-          {/* Center Hub - Equal size with proper gap */}
+          {/* Center Hub */}
           <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
-            <div className="relative w-[400px] h-[400px]">
-              {/* Center Video */}
-              <motion.div
-                className="absolute inset-0 rounded-full overflow-hidden border-4 border-amber-200/30 shadow-2xl"
-                initial={{ scale: 0.9, opacity: 0 }}
-                animate={{ scale: 1, opacity: 1 }}
-                transition={{ duration: 0.8, delay: 0.3 }}
+            <div
+              className="relative flex items-center justify-center"
+              style={{ width: RING_SIZE, height: RING_SIZE }}
+            >
+              <svg
+                className="absolute inset-0 -rotate-90"
+                viewBox={`0 0 ${RING_VB} ${RING_VB}`}
+                width={RING_SIZE}
+                height={RING_SIZE}
               >
-                <video
-                  autoPlay
-                  loop
-                  muted
-                  playsInline
-                  className="w-full h-full object-cover"
-                >
-                  <source src="/From Klickpin.com- Try Elegant fall outfit ideas that feel curated elegant and easy enough to recreate this weekend for ideas worth saving right n.mp4" type="video/mp4" />
-                  Your browser does not support the video tag.
-                </video>
-              </motion.div>
+                <circle
+                  className="ring-blink"
+                  cx={RING_CX}
+                  cy={RING_CY}
+                  r={RING_RADIUS}
+                  fill="none"
+                  stroke="#e2e8f0"
+                  strokeWidth="4"
+                />
+                <circle
+                  cx={RING_CX}
+                  cy={RING_CY}
+                  r={RING_RADIUS}
+                  fill="none"
+                  stroke="url(#ringGradient)"
+                  strokeWidth="4"
+                  strokeLinecap="round"
+                  strokeDasharray={CIRCUMFERENCE}
+                  strokeDashoffset={dashOffset}
+                  className="transition-all duration-700 ease-in-out"
+                />
+                <defs>
+                  <linearGradient id="ringGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stopColor={BRAND} />
+                    <stop offset="100%" stopColor={BRAND_LIGHT} />
+                  </linearGradient>
+                </defs>
+              </svg>
+
+              <div className="relative z-10 w-[200px] text-center px-2">
+                <AnimatePresence mode="wait">
+                  <motion.p
+                    key={activeIndex}
+                    initial={{ opacity: 0, y: 6 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -6 }}
+                    transition={{ duration: 0.35 }}
+                    className="text-[19px] leading-snug font-semibold text-slate-900"
+                  >
+                    Zotal AI helps hotels streamline operations.
+                  </motion.p>
+                </AnimatePresence>
+              </div>
+
+              <button
+                aria-label="Previous"
+                onClick={() => handleArrow("up")}
+                className="absolute -top-3 left-1/2 -translate-x-1/2 w-8 h-8 rounded-full bg-white border border-slate-200 shadow-md flex items-center justify-center hover:scale-110 active:scale-90 transition-all duration-200"
+                style={{ color: BRAND }}
+              >
+                <ChevronUp className="w-3.5 h-3.5" />
+              </button>
+              <button
+                aria-label="Next"
+                onClick={() => handleArrow("down")}
+                className="absolute -bottom-3 left-1/2 -translate-x-1/2 w-8 h-8 rounded-full bg-white border border-slate-200 shadow-md flex items-center justify-center hover:scale-110 active:scale-90 transition-all duration-200"
+                style={{ color: BRAND }}
+              >
+                <ChevronDown className="w-3.5 h-3.5" />
+              </button>
+              <button
+                aria-label="Previous"
+                onClick={() => handleArrow("left")}
+                className="absolute top-1/2 -left-3 -translate-y-1/2 w-8 h-8 rounded-full bg-white border border-slate-200 shadow-md flex items-center justify-center hover:scale-110 active:scale-90 transition-all duration-200"
+                style={{ color: BRAND }}
+              >
+                <ChevronLeft className="w-3.5 h-3.5" />
+              </button>
+              <button
+                aria-label="Next"
+                onClick={() => handleArrow("right")}
+                className="absolute top-1/2 -right-3 -translate-y-1/2 w-8 h-8 rounded-full bg-white border border-slate-200 shadow-md flex items-center justify-center hover:scale-110 active:scale-90 transition-all duration-200"
+                style={{ color: BRAND }}
+              >
+                <ChevronRight className="w-3.5 h-3.5" />
+              </button>
             </div>
           </div>
         </div>
 
-        {/* Mobile Layout - Enhanced with better spacing and design */}
-        <div className="grid lg:hidden gap-3 mt-4 sm:mt-6">
+        {/* Mobile Layout */}
+        <div className="grid lg:hidden gap-2 mt-4">
           {metrics.map((item, i) => {
             const Icon = item.icon;
+            const isActive = i === activeIndex;
+            const cap = CAP_COLORS[i % CAP_COLORS.length];
             return (
-              <div
+              <button
                 key={i}
-                ref={mobileRefs[i]}
-                className={`bg-white border border-blue-100 rounded-xl p-4 sm:p-5 shadow-sm transition-all duration-700 ease-out ${
-                  mobileVisible[i]
-                    ? 'opacity-100 translate-y-0' 
-                    : 'opacity-0 translate-y-12'
+                ref={mobileRefs[i] as unknown as React.RefObject<HTMLButtonElement>}
+                onClick={() => goToCard(i)}
+                className={`flex items-stretch gap-2 transition-all duration-500 ${
+                  mobileVisible[i] ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
                 }`}
-                style={{ transitionDelay: `${i * 100 + 50}ms` }}
+                style={{
+                  transitionDelay: `${i * 60 + 40}ms`,
+                  transform: isActive ? "scale(1.02)" : "scale(1)",
+                }}
               >
-                <div className="flex items-start gap-3">
-                  <div className="w-10 h-10 rounded-lg bg-amber-50 flex items-center justify-center flex-shrink-0">
-                    <Icon className="w-5 h-5 text-amber-600" />
+                <div
+                  className="flex items-center gap-2 py-2 pl-3 pr-3 flex-1 min-w-0 rounded-full border border-black bg-white transition-all duration-400"
+                  style={{
+                    boxShadow: isActive
+                      ? `0 6px 14px -6px ${cap}66, inset 0 0 0 1.5px ${cap}33`
+                      : "0 3px 8px -6px rgba(15,23,42,0.12), 0 1px 2px rgba(15,23,42,0.04)",
+                  }}
+                >
+                  <div
+                    className="w-9 h-9 rounded-full border-2 flex items-center justify-center flex-shrink-0 transition-colors duration-400"
+                    style={{ borderColor: isActive ? cap : "#191a1c" }}
+                  >
+                    <Icon className="w-4 h-4 transition-colors duration-400" style={{ color: isActive ? cap : "#475569" }} />
                   </div>
-                  <div className="flex-1 min-w-0">
-                    <h3 className="text-xl font-bold text-slate-900">
-                      {item.metric}
-                    </h3>
-                    <p className="text-sm font-semibold text-slate-700">
-                      {item.title}
-                    </p>
-                    <p className="text-[11px] text-slate-500 mt-0.5 leading-relaxed">
-                      {item.description}
-                    </p>
+                  <div className="min-w-0 text-left">
+                    <p className="text-xs sm:text-sm font-semibold text-slate-800 leading-tight">{item.title}</p>
+                    <p className="text-[10px] sm:text-xs text-slate-500 leading-snug">{item.description}</p>
                   </div>
                 </div>
-              </div>
+                <div
+                  className="flex items-center justify-center px-4 flex-shrink-0 rounded-full border border-black transition-all duration-400"
+                  style={{
+                    background: isActive ? lighten(cap, 0.16) : cap,
+                    boxShadow: isActive ? `0 6px 14px -4px ${cap}99` : "0 3px 6px -3px rgba(15,23,42,0.25)",
+                  }}
+                >
+                  <span className="text-sm sm:text-base font-extrabold text-white whitespace-nowrap">{item.metric}</span>
+                </div>
+              </button>
             );
           })}
+
+          <div className="flex items-center justify-center gap-2 mt-3">
+            {CLOCKWISE_SEQUENCE.map((cardIndex, pos) => (
+              <button
+                key={cardIndex}
+                aria-label={`Go to ${metrics[cardIndex].title}`}
+                onClick={() => setSeqPos(pos)}
+                className="rounded-full transition-all duration-300"
+                style={{ width: pos === seqPos ? 20 : 6, height: 6, background: pos === seqPos ? BRAND : "#cbd5e1" }}
+              />
+            ))}
+          </div>
         </div>
       </div>
     </section>
+  );
+}
+
+function MetricCard({
+  item,
+  cardIndex,
+  isActive,
+  onClick,
+  align = "left",
+}: {
+  item: (typeof metrics)[number];
+  cardIndex: number;
+  isActive: boolean;
+  onClick: () => void;
+  align?: "left" | "right";
+}) {
+  const Icon = item.icon;
+  const isRight = align === "right";
+  const cap = CAP_COLORS[cardIndex % CAP_COLORS.length];
+  const capActive = lighten(cap, 0.16);
+
+  const capBlock = (
+    <div
+      className="relative flex items-center border-2 border-black justify-center flex-shrink-0 rounded-full transition-all duration-400"
+      style={{
+        width: CAP_W,
+        background: isActive ? capActive : cap,
+        boxShadow: isActive
+          ? `0 8px 16px -4px ${cap}99, inset 0 0 0 2px rgba(255,255,255,0.35)`
+          : "0 3px 8px -4px rgba(15,23,42,0.25)",
+      }}
+    >
+      <span className="text-2xl font-extrabold text-white whitespace-nowrap tracking-tight">
+        {item.metric}
+      </span>
+      {isActive && (
+        <span
+          className="absolute -top-1 -right-1 w-3 h-3 rounded-full border-2 border-black"
+          style={{ background: cap }}
+        />
+      )}
+    </div>
+  );
+
+  const contentBlock = (
+    <div
+      className="flex items-center gap-2.5 flex-1 min-w-0 py-2.5 px-4 rounded-full border-2 border-black bg-white transition-all duration-400"
+      style={{
+        boxShadow: isActive
+          ? `0 8px 18px -8px ${cap}66, 0 1px 4px rgba(15,23,42,0.05), inset 0 0 0 1.5px ${cap}33`
+          : "0 4px 10px -8px rgba(15,23,42,0.12), 0 1px 2px rgba(15,23,42,0.04)",
+      }}
+    >
+      <div
+        className="w-10 h-10 rounded-full border-2 flex items-center justify-center flex-shrink-0 transition-colors duration-400"
+        style={{ borderColor: isActive ? cap : "#0e0f0f" }}
+      >
+        <Icon className="w-4.5 h-4.5 transition-colors duration-400" style={{ color: isActive ? cap : "#0b0b0b" }} />
+      </div>
+      <div className="min-w-0 text-left">
+        <p className="text-[17px] font-semibold text-slate-800 leading-tight">{item.title}</p>
+        <p className="text-[12.5px] text-slate-500 leading-snug mt-0.5">{item.description}</p>
+      </div>
+    </div>
+  );
+
+  return (
+    <button
+      onClick={onClick}
+      className="relative flex items-stretch gap-1.5 focus:outline-none"
+      style={{
+        width: CARD_W,
+        height: CARD_H,
+        transform: isActive ? "scale(1.05)" : "scale(1)",
+        transition: `transform 450ms cubic-bezier(${POP_EASE.join(",")})`,
+      }}
+    >
+      {isRight ? (
+        <>
+          {capBlock}
+          {contentBlock}
+        </>
+      ) : (
+        <>
+          {contentBlock}
+          {capBlock}
+        </>
+      )}
+    </button>
   );
 }

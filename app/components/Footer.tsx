@@ -26,15 +26,12 @@ export default function Footer() {
         />
 
         {/* Dark Overlay */}
-        <div className="absolute inset-0 bg-black/55" />
-
-        {/* Gradient Overlay */}
-        <div className="absolute inset-0 bg-gradient-to-b from-black/20 via-black/70 to-black" />
+        <div className="absolute inset-0 bg-black/65" />
       </div>
 
-      {/* Glow Effects */}
-      <div className="absolute top-0 left-0 w-[500px] h-[500px] bg-amber-500/10 rounded-full blur-[140px]" />
-      <div className="absolute bottom-0 right-0 w-[500px] h-[500px] bg-orange-500/10 rounded-full blur-[140px]" />
+      {/* Glow Effects - Maroon */}
+      <div className="absolute top-0 left-0 w-[500px] h-[500px] bg-[#741917]/20 rounded-full blur-[140px]" />
+      <div className="absolute bottom-0 right-0 w-[500px] h-[500px] bg-[#741917]/15 rounded-full blur-[140px]" />
 
       <div className="relative z-10">
 
@@ -45,7 +42,7 @@ export default function Footer() {
             <div className="flex flex-col lg:flex-row justify-between items-center gap-8">
 
               <div>
-                <h2 className="text-1xl md:text-3xl font-bold text-white">
+                <h2 className="text-2xl md:text-3xl font-bold text-white">
                   Ready to transform
                   your business?
                 </h2>
@@ -58,7 +55,7 @@ export default function Footer() {
 
               <Link
                 href="/contact"
-                className="rounded-xl bg-gradient-to-r from-amber-500 to-amber-500 px-8 py-4 font-semibold text-white hover:scale-105 transition shadow-lg shadow-amber-500/25"
+                className="rounded-xl bg-[#741917] px-8 py-4 font-semibold text-white hover:scale-105 transition shadow-lg shadow-[#741917]/25"
               >
                 Book a Demo →
               </Link>
@@ -76,7 +73,7 @@ export default function Footer() {
             <div>
               <div className="flex items-center gap-3 mb-6">
 
-                <div className="w-12 h-12 rounded-xl bg-black flex items-center justify-center text-amber-500 font-bold text-xl">
+                <div className="w-12 h-12 rounded-xl bg-[#741917] flex items-center justify-center text-white font-bold text-xl">
                   B
                 </div>
 
@@ -107,8 +104,8 @@ export default function Footer() {
                   href="/platform" 
                   className={`block transition ${
                     isActive('/platform') 
-                      ? 'text-amber-400' 
-                      : 'text-white/60 hover:text-amber-400'
+                      ? 'text-[#741917]' 
+                      : 'text-white/60 hover:text-white'
                   }`}
                 >
                   Platform
@@ -118,8 +115,8 @@ export default function Footer() {
                   href="/products" 
                   className={`block transition ${
                     isActive('/products') 
-                      ? 'text-amber-400' 
-                      : 'text-white/60 hover:text-amber-400'
+                      ? 'text-[#741917]' 
+                      : 'text-white/60 hover:text-white'
                   }`}
                 >
                   Products
@@ -129,8 +126,8 @@ export default function Footer() {
                   href="/pricing" 
                   className={`block transition ${
                     isActive('/pricing') 
-                      ? 'text-amber-400' 
-                      : 'text-white/60 hover:text-amber-400'
+                      ? 'text-[#741917]' 
+                      : 'text-white/60 hover:text-white'
                   }`}
                 >
                   Pricing
@@ -140,8 +137,8 @@ export default function Footer() {
                   href="/contact" 
                   className={`block transition ${
                     isActive('/contact') 
-                      ? 'text-amber-400' 
-                      : 'text-white/60 hover:text-amber-400'
+                      ? 'text-[#741917]' 
+                      : 'text-white/60 hover:text-white'
                   }`}
                 >
                   Contact
@@ -149,7 +146,7 @@ export default function Footer() {
               </div>
             </div>
 
-            {/* Products - All Product Navlinks */}
+            {/* Platform Solutions */}
             <div>
               <h4 className="text-white font-semibold mb-6">
                 Platform Solutions
@@ -160,8 +157,8 @@ export default function Footer() {
                   href="/products/independent-hotels" 
                   className={`block transition text-sm ${
                     isActive('/products/independent-hotels') 
-                      ? 'text-amber-400' 
-                      : 'text-white/60 hover:text-amber-400'
+                      ? 'text-[#741917]' 
+                      : 'text-white/60 hover:text-white'
                   }`}
                 >
                   Independent Hotels
@@ -171,8 +168,8 @@ export default function Footer() {
                   href="/products/boutique-stays" 
                   className={`block transition text-sm ${
                     isActive('/products/boutique-stays') 
-                      ? 'text-amber-400' 
-                      : 'text-white/60 hover:text-amber-400'
+                      ? 'text-[#741917]' 
+                      : 'text-white/60 hover:text-white'
                   }`}
                 >
                   Boutique Stays
@@ -182,8 +179,8 @@ export default function Footer() {
                   href="/products/hostels" 
                   className={`block transition text-sm ${
                     isActive('/products/hostels') 
-                      ? 'text-amber-400' 
-                      : 'text-white/60 hover:text-amber-400'
+                      ? 'text-[#741917]' 
+                      : 'text-white/60 hover:text-white'
                   }`}
                 >
                   Hostels
@@ -193,8 +190,8 @@ export default function Footer() {
                   href="/products/vacation-rentals" 
                   className={`block transition text-sm ${
                     isActive('/products/vacation-rentals') 
-                      ? 'text-amber-400' 
-                      : 'text-white/60 hover:text-amber-400'
+                      ? 'text-[#741917]' 
+                      : 'text-white/60 hover:text-white'
                   }`}
                 >
                   Vacation Rentals
@@ -204,8 +201,8 @@ export default function Footer() {
                   href="/products/groups-chains" 
                   className={`block transition text-sm ${
                     isActive('/products/groups-chains') 
-                      ? 'text-amber-400' 
-                      : 'text-white/60 hover:text-amber-400'
+                      ? 'text-[#741917]' 
+                      : 'text-white/60 hover:text-white'
                   }`}
                 >
                   Groups & Chains
@@ -215,8 +212,8 @@ export default function Footer() {
                   href="/products/revenue-teams" 
                   className={`block transition text-sm ${
                     isActive('/products/revenue-teams') 
-                      ? 'text-amber-400' 
-                      : 'text-white/60 hover:text-amber-400'
+                      ? 'text-[#741917]' 
+                      : 'text-white/60 hover:text-white'
                   }`}
                 >
                   Revenue Teams
@@ -224,51 +221,51 @@ export default function Footer() {
               </div>
             </div>
 
-            {/* Solutions / Features */}
+            {/* Our Products */}
             <div>
               <h4 className="text-white font-semibold mb-6">
-               Our Products
+                Our Products
               </h4>
 
               <div className="space-y-4">
                 <Link 
                   href="#" 
-                  className="block text-white/60 hover:text-amber-400 transition"
+                  className="block text-white/60 hover:text-white transition"
                 >
                   AI Automation
                 </Link>
 
                 <Link 
                   href="#" 
-                  className="block text-white/60 hover:text-amber-400 transition"
+                  className="block text-white/60 hover:text-white transition"
                 >
                   Revenue Management
                 </Link>
 
                 <Link 
                   href="#" 
-                  className="block text-white/60 hover:text-amber-400 transition"
+                  className="block text-white/60 hover:text-[#741917] transition"
                 >
                   Guest Experience
                 </Link>
 
                 <Link 
                   href="#" 
-                  className="block text-white/60 hover:text-amber-400 transition"
+                  className="block text-white/60 hover:text-white transition"
                 >
                   Operations & Analytics
                 </Link>
 
                 <Link 
                   href="#" 
-                  className="block text-white/60 hover:text-amber-400 transition"
+                  className="block text-white/60 hover:text-white transition"
                 >
                   Channel Management
                 </Link>
 
                 <Link 
                   href="#" 
-                  className="block text-white/60 hover:text-amber-400 transition"
+                  className="block text-white/60 hover:text-white transition"
                 >
                   Booking Engine
                 </Link>
@@ -287,21 +284,21 @@ export default function Footer() {
             <div className="flex gap-6">
               <Link 
                 href="#" 
-                className="text-white/50 hover:text-amber-400 transition"
+                className="text-white/50 hover:text-white transition"
               >
                 Privacy Policy
               </Link>
 
               <Link 
                 href="#" 
-                className="text-white/50 hover:text-amber-400 transition"
+                className="text-white/50 hover:text-white transition"
               >
                 Terms
               </Link>
 
               <Link 
                 href="#" 
-                className="text-white/50 hover:text-amber-400 transition"
+                className="text-white/50 hover:text-white transition"
               >
                 Support
               </Link>

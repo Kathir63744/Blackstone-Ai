@@ -1,34 +1,18 @@
 "use client";
 
-import { motion, useInView } from "framer-motion";
+import { motion, AnimatePresence, useScroll } from "framer-motion";
 import { useRef, useState, useEffect } from "react";
 import {
-  ArrowRight,
   Building2,
   Hotel,
   Sparkles,
   Users,
-  Utensils,
   Bed,
   Calendar,
-  BarChart3,
-  LayoutDashboard,
-  Smartphone,
   Check,
   Star,
-  Shield,
-  Clock,
-  Quote,
-  ChevronRight,
   TrendingUp,
   Home,
-  Headphones,
-  Lock,
-  Zap,
-  Globe,
-  MessageSquare,
-  Package,
-  PieChart,
 } from "lucide-react";
 import Footer from "../components/Footer";
 
@@ -43,8 +27,6 @@ interface PlatformSection {
   description: string;
   paragraphs: string[];
   features: string[];
-  color: string;
-  gradient: string;
   icon: any;
   image: string;
   stats: { label: string; value: string; icon: any }[];
@@ -55,9 +37,11 @@ interface PlatformSection {
 // ============================================
 
 export default function PlatformSolutions() {
-  // ============================================
-  // PLATFORM SECTIONS DATA
-  // ============================================
+  const [isClient, setIsClient] = useState(false);
+
+  useEffect(() => {
+    setIsClient(true);
+  }, []);
 
   const platformSections: PlatformSection[] = [
     {
@@ -67,7 +51,6 @@ export default function PlatformSolutions() {
       description: "Complete hotel management for independent properties",
       paragraphs: [
         "Independent hotels need a powerful yet flexible system that adapts to their unique operations. Our platform provides everything you need to manage reservations, housekeeping, guest communications, and revenue - all from one intuitive dashboard.",
-        "From boutique hotels to luxury properties, our solution scales with your business. Automate repetitive tasks, improve guest satisfaction, and increase direct bookings without the complexity of enterprise systems.",
       ],
       features: [
         "Reservation Management",
@@ -77,10 +60,8 @@ export default function PlatformSolutions() {
         "Guest Communication",
         "Analytics & Reporting",
       ],
-      color: "#64748B",
-      gradient: "from-slate-50 to-slate-100/50",
       icon: Building2,
-      image: "/independent-hotels.png",
+      image: "https://images.unsplash.com/photo-1566073771259-6a8506099945?w=1000&h=800&fit=crop&crop=center",
       stats: [
         { label: "Bookings", value: "2,847", icon: Calendar },
         { label: "Revenue", value: "$124K", icon: TrendingUp },
@@ -94,7 +75,6 @@ export default function PlatformSolutions() {
       description: "Premium digital experiences for boutique properties",
       paragraphs: [
         "Boutique hotels and stays require a unique approach that emphasizes brand identity and personalized guest experiences. Our platform helps you create memorable digital experiences that reflect your property's character.",
-        "From stunning visual presentations to seamless booking flows, we help boutique properties compete with larger brands while maintaining their unique charm and personality.",
       ],
       features: [
         "Branded Booking Engine",
@@ -104,10 +84,8 @@ export default function PlatformSolutions() {
         "Guest Personalization",
         "Loyalty Features",
       ],
-      color: "#2563EB",
-      gradient: "from-blue-50 to-blue-100/50",
       icon: Hotel,
-      image: "/botique.png",
+      image: "https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?w=1000&h=800&fit=crop&crop=center",
       stats: [
         { label: "Bookings", value: "1,234", icon: Calendar },
         { label: "Revenue", value: "$89K", icon: TrendingUp },
@@ -121,7 +99,6 @@ export default function PlatformSolutions() {
       description: "Optimized management for social accommodations",
       paragraphs: [
         "Hostels have unique operational needs with dormitory beds, private rooms, and social events. Our platform helps you manage everything efficiently while creating a vibrant community atmosphere.",
-        "From booking to check-out, we help you deliver memorable experiences that earn rave reviews and repeat visits from travelers around the world.",
       ],
       features: [
         "Dormitory Management",
@@ -131,10 +108,8 @@ export default function PlatformSolutions() {
         "Dynamic Pricing",
         "Guest Community Features",
       ],
-      color: "#7C3AED",
-      gradient: "from-violet-50 to-violet-100/50",
       icon: Sparkles,
-      image: "/hostels.png",
+      image: "https://images.unsplash.com/photo-1555854877-bab0e564b8d5?w=1000&h=800&fit=crop&crop=center",
       stats: [
         { label: "Guests", value: "2,156", icon: Users },
         { label: "Events", value: "48", icon: Calendar },
@@ -148,7 +123,6 @@ export default function PlatformSolutions() {
       description: "Centralized management for short-term rentals",
       paragraphs: [
         "Vacation rental properties need to reduce OTA dependence and centralize communication. Our platform helps you manage multiple properties efficiently while building direct relationships with guests.",
-        "From automated messaging to dynamic pricing, we provide the tools you need to maximize occupancy and revenue across your entire portfolio.",
       ],
       features: [
         "Multi-Property Management",
@@ -158,10 +132,8 @@ export default function PlatformSolutions() {
         "Calendar Synchronization",
         "Revenue Optimization",
       ],
-      color: "#06B6D4",
-      gradient: "from-cyan-50 to-cyan-100/50",
       icon: Home,
-      image: "/vacation-rentals.png",
+      image: "https://images.unsplash.com/photo-1580587771525-78b9dba3b914?w=1000&h=800&fit=crop&crop=center",
       stats: [
         { label: "Properties", value: "156", icon: Home },
         { label: "Bookings", value: "3,847", icon: Calendar },
@@ -175,7 +147,6 @@ export default function PlatformSolutions() {
       description: "Centralized management for multi-property operations",
       paragraphs: [
         "Hotel groups and chains need a unified view of operations, revenue, and guest satisfaction across all properties. Our platform delivers enterprise-grade capabilities designed for multi-property management.",
-        "Monitor performance across your portfolio from a single dashboard. Standardize operations, maintain brand consistency, and share best practices across all locations.",
       ],
       features: [
         "Multi-Property Dashboard",
@@ -185,10 +156,8 @@ export default function PlatformSolutions() {
         "Brand Standardization",
         "Performance Benchmarking",
       ],
-      color: "#6366F1",
-      gradient: "from-indigo-50 to-indigo-100/50",
       icon: Users,
-      image: "/groups-chains.png",
+      image: "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?w=1000&h=800&fit=crop&crop=center",
       stats: [
         { label: "Properties", value: "42", icon: Building2 },
         { label: "Rooms", value: "5,847", icon: Bed },
@@ -202,7 +171,6 @@ export default function PlatformSolutions() {
       description: "Analytics and optimization for revenue management",
       paragraphs: [
         "Revenue teams need fast, accurate data to make pricing and inventory decisions. Our platform provides comprehensive reporting, forecasting, and analytics tools designed for revenue optimization.",
-        "Make smarter decisions with real-time insights into market demand, competitor pricing, and booking patterns. Our AI-powered recommendations help you maximize revenue potential.",
       ],
       features: [
         "Revenue Analytics",
@@ -212,10 +180,8 @@ export default function PlatformSolutions() {
         "Pricing Optimization",
         "Performance Dashboards",
       ],
-      color: "#10B981",
-      gradient: "from-emerald-50 to-emerald-100/50",
       icon: TrendingUp,
-      image: "/revenue.png",
+      image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1000&h=800&fit=crop&crop=center",
       stats: [
         { label: "Revenue", value: "$1.2M", icon: TrendingUp },
         { label: "Growth", value: "23%", icon: TrendingUp },
@@ -224,568 +190,297 @@ export default function PlatformSolutions() {
     },
   ];
 
-  // ============================================
-  // OVERVIEW CARDS
-  // ============================================
+  const showcaseItems = platformSections.map((s) => ({
+    number: s.number,
+    title: s.title,
+    icon: s.icon,
+    caption: s.description,
+    image: s.image,
+  }));
 
-  const overviewCards = [
-    { number: "01", title: "Independent Hotels", icon: Building2, description: "Complete hotel management for independent properties", color: "#64748B" },
-    { number: "02", title: "Boutique Stays", icon: Hotel, description: "Premium digital experiences for boutique properties", color: "#2563EB" },
-    { number: "03", title: "Hostels", icon: Sparkles, description: "Optimized management for social accommodations", color: "#7C3AED" },
-    { number: "04", title: "Vacation Rentals", icon: Home, description: "Centralized management for short-term rentals", color: "#06B6D4" },
-    { number: "05", title: "Groups & Chains", icon: Users, description: "Centralized management for multi-property operations", color: "#6366F1" },
-    { number: "06", title: "Revenue Teams", icon: TrendingUp, description: "Analytics and optimization for revenue management", color: "#10B981" },
-  ];
+  const renderNavbar = () => (
+    <nav className="flex items-center justify-between px-5 sm:px-10 py-5">
+      <div className="flex items-center gap-2">
+        <Sparkles size={20} className="text-slate-900" strokeWidth={2.5} />
+        <span className="text-[17px] font-extrabold text-slate-900 tracking-tight">Blackstone</span>
+      </div>
+
+      <div className="hidden md:flex items-center gap-9 text-[13.5px] font-semibold text-slate-700">
+        <a href="#" className="hover:text-slate-900 transition-colors">Solutions</a>
+        <a href="#" className="hover:text-slate-900 transition-colors">Pricing</a>
+        <a href="#" className="hover:text-slate-900 transition-colors">Use Cases</a>
+        <a href="#" className="hover:text-slate-900 transition-colors">Contact</a>
+      </div>
+
+      <div className="flex items-center gap-2">
+        <button className="px-4 py-2 rounded-full bg-white text-[13px] font-bold text-slate-800 shadow-sm border border-slate-200">
+          Log in
+        </button>
+        <button className="px-4 py-2 rounded-full bg-slate-800 text-white text-[13px] font-bold hover:bg-slate-900 transition-colors">
+          Sign up
+        </button>
+      </div>
+    </nav>
+  );
 
   // ============================================
-  // FADE IN SECTION WRAPPER
+  // PLATFORM SHOWCASE — replaces the six hero cards.
   // ============================================
+  const PlatformShowcase = () => {
+    const [active, setActive] = useState(0);
+    const [progress, setProgress] = useState(0);
+    const DURATION = 4200;
 
-  const FadeInSection = ({ children, delay = 0 }: { children: React.ReactNode; delay?: number }) => {
-    const ref = useRef<HTMLDivElement>(null);
-    const isInView = useInView(ref, { once: true, amount: 0.1 });
+    useEffect(() => {
+      setProgress(0);
+      const start = Date.now();
+
+      const progressTimer = setInterval(() => {
+        const elapsed = Date.now() - start;
+        setProgress(Math.min(100, (elapsed / DURATION) * 100));
+      }, 50);
+
+      const advanceTimer = setTimeout(() => {
+        setActive((prev) => (prev + 1) % showcaseItems.length);
+      }, DURATION);
+
+      return () => {
+        clearInterval(progressTimer);
+        clearTimeout(advanceTimer);
+      };
+    }, [active]);
+
+    const current = showcaseItems[active];
 
     return (
-      <motion.div
-        ref={ref}
-        initial={{ opacity: 0, y: 30 }}
-        animate={isInView ? { opacity: 1, y: 0 } : {}}
-        transition={{ duration: 0.6, delay: delay }}
-      >
-        {children}
-      </motion.div>
+      <div className="relative mt-10 sm:mt-12 max-w-6xl mx-auto px-5 sm:px-8">
+        <div className="grid grid-cols-1 md:grid-cols-[300px_1fr] rounded-[26px] overflow-hidden border border-slate-200/70 bg-white shadow-xl shadow-slate-900/5">
+          <div className="flex md:flex-col gap-1 p-3 overflow-x-auto md:overflow-visible border-b md:border-b-0 md:border-r border-slate-100">
+            {showcaseItems.map((item, idx) => {
+              const Icon = item.icon;
+              const isActive = idx === active;
+              return (
+                <button
+                  key={item.number}
+                  onClick={() => setActive(idx)}
+                  className={`flex items-center gap-3 shrink-0 md:w-full text-left px-3.5 py-3 rounded-2xl transition-colors ${
+                    isActive ? "bg-[#FAF1EF]" : "hover:bg-slate-50"
+                  }`}
+                >
+                  <div
+                    className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 transition-colors ${
+                      isActive ? "bg-[#741917]" : "bg-slate-100"
+                    }`}
+                  >
+                    <Icon size={17} className={isActive ? "text-[#FAF1EF]" : "text-slate-500"} strokeWidth={2} />
+                  </div>
+                  <div className="min-w-[150px] md:min-w-0">
+                    <p className={`text-[14.5px] font-bold leading-tight ${isActive ? "text-[#741917]" : "text-slate-800"}`}>
+                      {item.title}
+                    </p>
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+
+          <div className="relative min-h-[340px] sm:min-h-[440px] bg-slate-100">
+            <div className="absolute top-0 left-0 right-0 h-[3px] bg-black/5 z-10">
+              <div
+                className="h-full bg-[#741917]"
+                style={{ width: `${progress}%`, transition: "width 60ms linear" }}
+              />
+            </div>
+            <motion.img
+              key={current.image}
+              src={current.image}
+              alt={current.title}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.35 }}
+              className="absolute inset-0 w-full h-full object-cover"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
+            <div className="absolute left-5 bottom-5 sm:left-6 sm:bottom-6 bg-[#741917]/95 text-[#FAF1EF] px-4 py-3 rounded-xl text-[14.5px] font-semibold max-w-[85%] shadow-lg">
+              {current.caption}
+            </div>
+          </div>
+        </div>
+
+        <p className="text-center text-[12.5px] text-slate-400 mt-4">
+          Scroll down for the full breakdown of each solution ↓
+        </p>
+      </div>
     );
   };
 
-  // ============================================
-  // RENDER FUNCTIONS
-  // ============================================
+  const renderHeroSection = () => (
+    <section className="relative pt-20 sm:pt-24 pb-14 sm:pb-16 overflow-hidden bg-[#FAF7F0]">
+      <div className="relative max-w-2xl mx-auto px-5 sm:px-8 text-center">
+        <h1 className="mt-5 text-[38px] leading-[1.05] sm:text-[54px] lg:text-[63px] font-black text-slate-900 tracking-tight">
+          Run Every Property
+          <br />
+          <span className="text-[#741917]">On One Platform</span>
+        </h1>
 
-const renderHeroSection = () => (
-  <FadeInSection>
-    <motion.section
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      transition={{ duration: 0.8 }}
-      className="relative overflow-hidden mt-15 bg-white pt-4 pb-4 lg:pt-10 lg:pb-10"
-    >
-      {/* Background */}
-      <div className="absolute inset-0 bg-gradient-to-br from-orange-50 via-white to-amber-50" />
-
-      {/* Decorative Glow */}
-      <div className="absolute left-20 top-20 w-80 h-80 rounded-full bg-orange-300/20 blur-[120px]" />
-      <div className="absolute right-20 bottom-10 w-80 h-80 rounded-full bg-orange-200/20 blur-[120px]" />
-
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6">
-        
-        {/* Floating Layout - Mobile Responsive */}
-        <div className="relative h-auto lg:h-[620px]">
-          
-          {/* Mobile Layout - Stack Cards Vertically */}
-          <div className="lg:hidden grid grid-cols-1 sm:grid-cols-2 gap-3">
-            {overviewCards.map((card, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 30 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ 
-                  duration: 0.5, 
-                  delay: index * 0.08,
-                  ease: [0.25, 0.46, 0.45, 0.94]
-                }}
-              >
-                <HeroCardMobile card={card} />
-              </motion.div>
-            ))}
-          </div>
-
-          {/* Desktop Layout */}
-          <div className="hidden lg:block relative h-[620px]">
-
-            {/* LEFT TOP - Slide in from left */}
-            <motion.div
-              initial={{ opacity: 0, x: -60 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ 
-                duration: 0.7, 
-                delay: 0.1,
-                ease: [0.25, 0.46, 0.45, 0.94]
-              }}
-              className="absolute left-0 top-0"
-            >
-              <HeroCard card={overviewCards[0]} />
-            </motion.div>
-
-            {/* LEFT CENTER - Slide in from left */}
-            <motion.div
-              initial={{ opacity: 0, x: -60 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ 
-                duration: 0.7, 
-                delay: 0.25,
-                ease: [0.25, 0.46, 0.45, 0.94]
-              }}
-              className="absolute left-36 top-[180px]"
-            >
-              <HeroCard card={overviewCards[1]} />
-            </motion.div>
-
-            {/* LEFT BOTTOM - Slide in from left with fade */}
-            <motion.div
-              initial={{ opacity: 0, x: -60 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ 
-                duration: 0.7, 
-                delay: 0.4,
-                ease: [0.25, 0.46, 0.45, 0.94]
-              }}
-              className="absolute left-60 bottom-10"
-            >
-              <HeroCard card={overviewCards[2]} />
-            </motion.div>
-
-            {/* CENTER - Scale in */}
-            <motion.div
-              initial={{ scale: 0.6, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              transition={{ 
-                duration: 0.8, 
-                delay: 0.5,
-                ease: [0.34, 1.56, 0.64, 1]
-              }}
-              className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-20"
-            >
-              <div className="relative">
-                <div className="relative w-[220px] md:w-[260px] h-[220px] md:h-[260px] rounded-full">
-                  <motion.div
-                    className="relative w-full h-full rounded-full overflow-hidden"
-                    animate={{
-                      y: [0, -8, 0],
-                    }}
-                    transition={{
-                      duration: 4,
-                      repeat: Infinity,
-                      ease: "easeInOut",
-                    }}
-                  >
-                    <video
-                      autoPlay
-                      loop
-                      muted
-                      playsInline
-                      className="w-full h-full object-cover scale-[1.8]"
-                      poster="/platform-center-poster.jpg"
-                    >
-                      <source src="/plat-video1.mp4" type="video/mp4" />
-                      Your browser does not support the video tag.
-                    </video>
-
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/5 via-transparent to-transparent z-5" />
-                    <div className="absolute top-0 left-0 w-20 h-20 bg-gradient-to-br from-white/20 to-transparent rounded-full blur-xl" />
-                    <div className="absolute bottom-0 right-0 w-20 h-20 bg-gradient-to-tl from-white/10 to-transparent rounded-full blur-xl" />
-                    <div className="absolute top-[10%] left-[15%] w-[70%] h-[2px] bg-gradient-to-r from-transparent via-white/30 to-transparent blur-sm" />
-                  </motion.div>
-
-                  {/* Floating Particles */}
-                  <motion.div
-                    animate={{
-                      y: [0, -15, 0],
-                      opacity: [0.3, 0.6, 0.3],
-                    }}
-                    transition={{
-                      duration: 3.5,
-                      repeat: Infinity,
-                      ease: "easeInOut",
-                      delay: 0.2,
-                    }}
-                    className="absolute -top-6 -right-6 w-4 h-4 rounded-full bg-orange-300/30 blur-md"
-                  />
-                  <motion.div
-                    animate={{
-                      y: [0, 12, 0],
-                      opacity: [0.2, 0.5, 0.2],
-                    }}
-                    transition={{
-                      duration: 4,
-                      repeat: Infinity,
-                      ease: "easeInOut",
-                      delay: 0.5,
-                    }}
-                    className="absolute -bottom-6 -left-6 w-6 h-6 rounded-full bg-amber-300/30 blur-md"
-                  />
-                  <motion.div
-                    animate={{
-                      y: [0, -10, 0],
-                      opacity: [0.2, 0.4, 0.2],
-                    }}
-                    transition={{
-                      duration: 3.8,
-                      repeat: Infinity,
-                      ease: "easeInOut",
-                      delay: 0.8,
-                    }}
-                    className="absolute top-1/2 -right-8 w-3 h-3 rounded-full bg-orange-400/20 blur-sm"
-                  />
-                  <motion.div
-                    animate={{
-                      y: [0, 8, 0],
-                      opacity: [0.2, 0.4, 0.2],
-                    }}
-                    transition={{
-                      duration: 3.2,
-                      repeat: Infinity,
-                      ease: "easeInOut",
-                      delay: 1.1,
-                    }}
-                    className="absolute top-1/3 -left-8 w-3 h-3 rounded-full bg-amber-400/20 blur-sm"
-                  />
-                </div>
-              </div>
-            </motion.div>
-
-            {/* RIGHT TOP - Slide in from right */}
-            <motion.div
-              initial={{ opacity: 0, x: 60 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ 
-                duration: 0.7, 
-                delay: 0.15,
-                ease: [0.25, 0.46, 0.45, 0.94]
-              }}
-              className="absolute right-0 top-0"
-            >
-              <HeroCard card={overviewCards[3]} />
-            </motion.div>
-
-            {/* RIGHT CENTER - Slide in from right */}
-            <motion.div
-              initial={{ opacity: 0, x: 60 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ 
-                duration: 0.7, 
-                delay: 0.3,
-                ease: [0.25, 0.46, 0.45, 0.94]
-              }}
-              className="absolute right-36 top-[180px]"
-            >
-              <HeroCard card={overviewCards[4]} />
-            </motion.div>
-
-            {/* RIGHT BOTTOM - Slide in from right with fade */}
-            <motion.div
-              initial={{ opacity: 0, x: 60 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ 
-                duration: 0.7, 
-                delay: 0.45,
-                ease: [0.25, 0.46, 0.45, 0.94]
-              }}
-              className="absolute right-60 bottom-10"
-            >
-              <HeroCard card={overviewCards[5]} />
-            </motion.div>
-
-            {/* HEADING SECTION */}
-            <div className="absolute left-1/2 -translate-x-1/2 w-full max-w-3xl text-center z-10" style={{ top: '30%', transform: 'translate(0%, 0%) translateY(-155px)' }}>
-              <motion.div
-                initial={{ opacity: 0, y: 30 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ 
-                  duration: 0.8, 
-                  delay: 0.6,
-                  ease: [0.25, 0.46, 0.45, 0.94]
-                }}
-              >
-                <h1 className="text-2xl md:text-4xl lg:text-5xl font-bold text-slate-900 leading-[1.1] tracking-[-0.02em]">
-                  Complete Hospitality
-                  <br />
-                  <span className="bg-gradient-to-r from-orange-500 to-amber-500 bg-clip-text text-transparent">
-                    Platform Ecosystem
-                  </span>
-                </h1>
-              </motion.div>
-            </div>
-
-          </div>
-        </div>
-      </div>
-    </motion.section>
-  </FadeInSection>
-);
-
-// Desktop Hero Card
-const HeroCard = ({
-  card,
-}: {
-  card: any;
-}) => {
-  const Icon = card.icon;
-
-  return (
-    <motion.div
-      whileHover={{
-        y: -8,
-        scale: 1.08,
-      }}
-      transition={{
-        duration: 0.25,
-      }}
-      className="group w-[200px] rounded-2xl bg-white border border-orange-100 shadow-lg hover:shadow-2xl hover:border-orange-300 p-4 transition-all duration-300 cursor-pointer"
-    >
-      {/* Icon */}
-      <div
-        className="w-10 h-10 rounded-xl flex items-center justify-center"
-        style={{
-          background: `${card.color}15`,
-        }}
-      >
-        <Icon
-          size={18}
-          style={{
-            color: card.color,
-          }}
-        />
+        <p className="mt-5 max-w-md mx-auto text-[15px] sm:text-base text-slate-500 leading-relaxed">
+          Manage bookings, revenue, and guests with one intuitive dashboard.
+          Our platform is ready to help your properties run smoother and grow faster.
+        </p>
       </div>
 
-      {/* Number */}
-      <span
-        className="mt-3 block text-[10px] font-bold uppercase tracking-[2px]"
-        style={{
-          color: card.color,
-        }}
-      >
-        {card.number}
-      </span>
-
-      {/* Title */}
-      <h3 className="mt-1.5 text-base font-bold text-slate-900 leading-tight">
-        {card.title}
-      </h3>
-
-      {/* Description */}
-      <p className="mt-1.5 text-xs leading-5 text-slate-500 line-clamp-2">
-        {card.description}
-      </p>
-
-      {/* Arrow */}
-      <div className="mt-3 flex items-center">
-        <ArrowRight
-          size={14}
-          className="text-orange-500 opacity-0 -translate-x-2 group-hover:translate-x-0 group-hover:opacity-100 transition-all duration-300"
-        />
-      </div>
-
-      {/* Bottom Accent */}
-      <div
-        className="mt-3 h-1 w-0 rounded-full transition-all duration-300 group-hover:w-full"
-        style={{
-          background: `linear-gradient(90deg, ${card.color}, #f97316)`,
-        }}
-      />
-    </motion.div>
+      <PlatformShowcase />
+    </section>
   );
-};
 
-// Mobile Hero Card
-const HeroCardMobile = ({
-  card,
-}: {
-  card: any;
-}) => {
-  const Icon = card.icon;
+  // ============================================
+  // STICKY SCROLL SHOWCASE - FIXED VERSION
+  // Each section now properly fills the viewport
+  // ============================================
+  const StickyPropertyShowcase = () => {
+    const trackRef = useRef<HTMLDivElement>(null);
+    const [activeIndex, setActiveIndex] = useState(0);
 
-  return (
-    <motion.div
-      whileHover={{
-        y: -4,
-        scale: 1.02,
-      }}
-      transition={{
-        duration: 0.2,
-      }}
-      className="group rounded-2xl bg-white border border-orange-100 shadow-md hover:shadow-xl hover:border-orange-300 p-4 transition-all duration-300 cursor-pointer"
-    >
-      <div className="flex items-center gap-3">
-        {/* Icon */}
-        <div
-          className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0"
-          style={{
-            background: `${card.color}15`,
-          }}
-        >
-          <Icon
-            size={18}
-            style={{
-              color: card.color,
-            }}
-          />
-        </div>
+    const { scrollYProgress } = useScroll({
+      target: trackRef,
+      offset: ["start start", "end end"],
+    });
 
-        <div className="flex-1 min-w-0">
-          {/* Number */}
-          <span
-            className="text-[10px] font-bold uppercase tracking-[1px]"
-            style={{
-              color: card.color,
-            }}
-          >
-            {card.number}
-          </span>
+    useEffect(() => {
+      const unsubscribe = scrollYProgress.on("change", (v) => {
+        // More precise calculation with rounding
+        const rawIdx = v * platformSections.length;
+        const idx = Math.min(
+          platformSections.length - 1,
+          Math.max(0, Math.floor(rawIdx))
+        );
+        setActiveIndex(idx);
+      });
+      return () => unsubscribe();
+    }, [scrollYProgress]);
 
-          {/* Title */}
-          <h3 className="text-sm font-bold text-slate-900 leading-tight">
-            {card.title}
-          </h3>
-
-          {/* Description */}
-          <p className="text-xs text-slate-500 line-clamp-1">
-            {card.description}
-          </p>
-        </div>
-
-        {/* Arrow */}
-        <ArrowRight
-          size={16}
-          className="text-orange-500 opacity-0 group-hover:opacity-100 transition-all duration-300 flex-shrink-0"
-        />
-      </div>
-
-      {/* Bottom Accent */}
-      <div
-        className="mt-2 h-0.5 w-0 rounded-full transition-all duration-300 group-hover:w-full"
-        style={{
-          background: `linear-gradient(90deg, ${card.color}, #f97316)`,
-        }}
-      />
-    </motion.div>
-  );
-};
-
-
-  const renderPlatformSection = (section: PlatformSection, index: number) => {
-    const ref = useRef<HTMLDivElement>(null);
-    const isInView = useInView(ref, { once: true, amount: 0.2 });
-    const isEven = index % 2 === 0;
+    const section = platformSections[activeIndex];
     const Icon = section.icon;
-    
+
     return (
-      <motion.section
-        key={section.id}
-        ref={ref}
-        className="py-12 md:py-16 bg-white border-b border-slate-100 last:border-b-0"
+      <div 
+        ref={trackRef} 
+        className="relative" 
+        style={{ height: `${platformSections.length * 100}vh` }}
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          {/* Themed accent bar at top */}
-          <div 
-            className="w-20 h-1 rounded-full mb-8"
-            style={{ background: section.color }}
-          />
-          
-          <div className={`flex flex-col ${isEven ? 'lg:flex-row' : 'lg:flex-row-reverse'} gap-8 lg:gap-16 items-center`}>
-            {/* Content */}
-            <motion.div
-              className="flex-1"
-              initial={{ opacity: 0, x: isEven ? -30 : 30 }}
-              animate={isInView ? { opacity: 1, x: 0 } : {}}
-              transition={{ duration: 0.7, delay: 0.2 }}
-            >
-              {/* Number Badge */}
-              <div className="relative inline-block mb-4">
-                <div
-                  className="absolute inset-0 rounded-xl blur-2xl"
-                  style={{ background: `radial-gradient(circle, ${section.color}25, transparent 70%)` }}
-                />
-                <div
-                  className="relative w-12 h-12 rounded-xl flex items-center justify-center"
-                  style={{
-                    background: `${section.color}10`,
-                    border: `1px solid ${section.color}20`,
-                  }}
+        {/* Sticky container - full viewport height */}
+        <div className="sticky top-0 h-screen w-full overflow-hidden bg-[#FAF7F0]">
+          <div className="w-full h-full flex items-center justify-center px-5 sm:px-10">
+            <div className="w-full max-w-6xl mx-auto">
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={section.id}
+                  initial={{ opacity: 0, y: 30 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -30 }}
+                  transition={{ duration: 0.5, ease: [0.22, 0.61, 0.36, 1] }}
+                  className="flex flex-col lg:flex-row gap-8 lg:gap-12 items-center"
                 >
-                  <span className="text-lg font-bold" style={{ color: section.color }}>
-                    {section.number}
-                  </span>
-                </div>
-              </div>
-              
-              <h2 className="text-2xl md:text-3xl font-bold text-slate-900 mb-3">
-                {section.title}
-              </h2>
-              
-              <p className="text-base text-slate-600 font-light leading-relaxed mb-3">
-                {section.description}
-              </p>
-              
-              {section.paragraphs.map((paragraph, idx) => (
-                <p key={idx} className="text-sm text-slate-600 leading-relaxed mb-3 last:mb-5">
-                  {paragraph}
-                </p>
-              ))}
-              
-              {/* Features Checklist */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                {section.features.map((feature, idx) => (
-                  <div key={idx} className="flex items-center gap-2">
-                    <div 
-                      className="w-4 h-4 rounded-full flex items-center justify-center flex-shrink-0"
-                      style={{ background: `${section.color}12` }}
-                    >
-                      <Check size={10} style={{ color: section.color }} strokeWidth={2.5} />
+                  {/* Left Content */}
+                  <div className="flex-1 w-full lg:w-1/2 space-y-5">
+                    <div className="flex items-center gap-3">
+                      <div className="w-12 h-12 rounded-xl flex items-center justify-center bg-[#7419171A]">
+                        <Icon size={22} className="text-[#741917]" strokeWidth={2} />
+                      </div>
+                      <span className="text-[13px] font-bold uppercase tracking-[3px] text-[#741917]">
+                        Solution {section.number}
+                      </span>
                     </div>
-                    <span className="text-sm text-slate-700">{feature}</span>
-                  </div>
-                ))}
-              </div>
-            </motion.div>
-            
-            {/* Image/Illustration */}
-            <motion.div
-              className="flex-1 w-full"
-              initial={{ opacity: 0, x: isEven ? 30 : -30 }}
-              animate={isInView ? { opacity: 1, x: 0 } : {}}
-              transition={{ duration: 0.7, delay: 0.4 }}
-            >
-              <div className="relative">
-                <div
-                  className="absolute -inset-4 rounded-3xl blur-3xl opacity-40"
-                  style={{ background: `radial-gradient(circle, ${section.color}10, transparent 70%)` }}
-                />
-                
-                <div className="relative bg-white border border-slate-200/50 rounded-2xl shadow-lg overflow-hidden">
-                  <div className="px-4 py-3 border-b border-slate-200/50 flex items-center justify-between bg-slate-50/30">
-                    <div className="flex items-center gap-1.5">
-                      <div className="w-2.5 h-2.5 rounded-full bg-red-400" />
-                      <div className="w-2.5 h-2.5 rounded-full bg-yellow-400" />
-                      <div className="w-2.5 h-2.5 rounded-full bg-green-400" />
+
+                    <h2 className="text-[40px] md:text-[52px] font-black text-slate-900 leading-[1.05] tracking-tight">
+                      {section.title}
+                    </h2>
+
+                    <p className="text-lg md:text-xl text-slate-700 font-semibold">
+                      {section.description}
+                    </p>
+
+                    <p className="text-base text-slate-500 leading-relaxed max-w-lg">
+                      {section.paragraphs[0]}
+                    </p>
+
+                    <div className="flex flex-wrap gap-x-4 gap-y-2 pt-2">
+                      {section.features.slice(0, 4).map((feature, idx) => (
+                        <span key={idx} className="inline-flex items-center gap-2 text-sm font-semibold text-slate-600">
+                          <Check size={13} strokeWidth={3} className="text-[#741917]" />
+                          {feature}
+                        </span>
+                      ))}
                     </div>
-                    <span className="text-[10px] font-medium text-slate-400">{section.title}</span>
-                    <div className="w-12" />
+
+                    <div className="grid grid-cols-3 gap-4 max-w-md pt-2">
+                      {section.stats.map((stat, idx) => {
+                        const StatIcon = stat.icon;
+                        return (
+                          <div key={idx} className="text-left">
+                            <StatIcon size={17} className="mb-1.5 text-[#741917]" strokeWidth={2} />
+                            <div className="text-[22px] font-extrabold text-slate-900 leading-none">{stat.value}</div>
+                            <div className="text-[11px] font-semibold text-slate-400 mt-1 uppercase tracking-wide">{stat.label}</div>
+                          </div>
+                        );
+                      })}
+                    </div>
                   </div>
-                  
-                  <div className="p-4">
-                    <div className="relative rounded-lg overflow-hidden aspect-[16/9] bg-slate-50">
+
+                  {/* Right Image */}
+                  <div className="flex-1 w-full lg:w-1/2">
+                    <div className="relative w-full aspect-[4/3] lg:aspect-auto lg:h-[420px] rounded-[22px] overflow-hidden bg-slate-100 shadow-lg">
                       <img
                         src={section.image}
                         alt={section.title}
                         className="w-full h-full object-cover"
+                        onError={(e) => {
+                          const target = e.target as HTMLImageElement;
+                          target.style.display = 'none';
+                        }}
                       />
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/5 to-transparent" />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/10 via-transparent to-transparent" />
                     </div>
                   </div>
-                </div>
+                </motion.div>
+              </AnimatePresence>
+
+              {/* Progress indicators */}
+              <div className="flex items-center justify-center gap-2 mt-8">
+                {platformSections.map((s, i) => (
+                  <div
+                    key={s.id}
+                    className={`h-1.5 rounded-full transition-all duration-300 ${
+                      i === activeIndex ? "w-10 bg-[#741917]" : "w-4 bg-slate-300"
+                    }`}
+                  />
+                ))}
               </div>
-            </motion.div>
+            </div>
           </div>
         </div>
-      </motion.section>
+      </div>
     );
   };
 
   return (
-    <main>
+    <main className="w-full">
       {renderHeroSection()}
-      
-      {platformSections.map((section, index) => renderPlatformSection(section, index))}
+
+      <section className="relative bg-[#FAF7F0]">
+        <div className="max-w-3xl mx-auto px-5 sm:px-8 pt-12 sm:pt-16 pb-8 sm:pb-10 text-center">
+          <h2 className="text-[34px] sm:text-[44px] font-black text-slate-900 tracking-tight leading-[1.05]">
+            Built for Every Property Type
+          </h2>
+
+          <p className="mt-3 text-lg text-slate-500 leading-relaxed">
+            Scroll to explore each solution
+          </p>
+        </div>
+
+        <StickyPropertyShowcase />
+      </section>
+
       <Footer />
     </main>
   );

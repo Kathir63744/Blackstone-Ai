@@ -660,7 +660,7 @@ export default function PlatformAdvantage() {
         }`}
       >
         <div className="inline-block mb-6 sm:mb-8 relative">
-          <span className="inline-block text-[8px] sm:text-[10px] font-bold tracking-[0.2em] uppercase text-white px-3 sm:px-6 py-1.5 sm:py-2 bg-gradient-to-r from-amber-500 to-amber-500 rounded-lg shadow-lg shadow-indigo-500/25 relative">
+          <span className="inline-block text-[8px] sm:text-[10px] font-bold tracking-[0.2em] uppercase text-white px-3 sm:px-6 py-1.5 sm:py-2 bg-[#741917] rounded-lg shadow-lg shadow-indigo-500/25 relative">
             The Blackstone AI Advantage
             <span className="absolute -top-1 -right-1 w-3 h-3 sm:w-4 sm:h-4 bg-white/20 backdrop-blur-sm rounded-tr-lg rounded-bl-lg" />
             <span className="absolute -bottom-1 -left-1 w-3 h-3 sm:w-4 sm:h-4 bg-white/20 backdrop-blur-sm rounded-bl-lg rounded-tr-lg" />
@@ -745,4 +745,4 @@ export default function PlatformAdvantage() {
       </div>
     </section>
   );
-}
+} 

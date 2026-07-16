@@ -349,8 +349,8 @@ export const products: Product[] = [
     subtitle: "Turn Visitors Into Guests",
     description:
       "Create stunning, SEO-optimized hotel websites that convert visitors into loyal guests with mobile-first design and fast loading performance.",
-    heroImage: "/hotel-web-dev-center.jpg",
-    backgroundImage: "/Hotel Website Development--bg.png",
+    heroImage: "/web-dev-cen.jpg",
+    backgroundImage: "/web-dev-cen.jpg",
     heroBackground: "#F5F3FF",
     heroFeatures: [
       "SEO-ready website structure",
