@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { Onest, Geist_Mono } from "next/font/google";
-import "./globals.css";
 import dynamic from "next/dynamic";
-
+import './globals.css';
+import './styles/custom.css';
 // ✅ Dynamic import
 const ClientNavbar = dynamic(
   () => import("@/app/components/Navbar")

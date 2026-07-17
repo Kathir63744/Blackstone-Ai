@@ -549,11 +549,14 @@ const HeroBanner = () => {
           {/* Badge - Reduced margin */}
           <div className="mt-2 sm:mt-6 md:mt-10">
             <div className="inline-block mb-1 sm:mb-1.5 md:mb-2 relative">
-              <span className="inline-block text-[7px] sm:text-[9px] md:text-[10px] font-bold tracking-[0.15em] sm:tracking-[0.2em] md:tracking-[0.3em] uppercase text-white px-2.5 sm:px-4 md:px-6 py-1 sm:py-1.5 md:py-2 bg-[#741917] shadow-amber-500/25 rounded-lg relative">
-                 All-in-One Platform
-                <span className="absolute -top-1 -right-1 w-2.5 h-2.5 sm:w-3 sm:h-3 md:w-4 md:h-4 bg-white/20 backdrop-blur-sm rounded-tr-lg rounded-bl-lg" />
-                <span className="absolute -bottom-1 -left-1 w-2.5 h-2.5 sm:w-3 sm:h-3 md:w-4 md:h-4 bg-white/20 backdrop-blur-sm rounded-bl-lg rounded-tr-lg" />
-              </span>
+             <span 
+  className="inline-block text-[7px] sm:text-[9px] md:text-[10px] font-bold tracking-[0.15em] sm:tracking-[0.2em] md:tracking-[0.3em] uppercase text-white px-2.5 sm:px-4 md:px-6 py-1 sm:py-1.5 md:py-2 bg-[#741917] shadow-amber-500/25 rounded-lg relative"
+  suppressHydrationWarning
+>
+  All-in-One Platform
+  <span className="absolute -top-1 -right-1 w-2.5 h-2.5 sm:w-3 sm:h-3 md:w-4 md:h-4 bg-white/20 backdrop-blur-sm rounded-tr-lg rounded-bl-lg" />
+  <span className="absolute -bottom-1 -left-1 w-2.5 h-2.5 sm:w-3 sm:h-3 md:w-4 md:h-4 bg-white/20 backdrop-blur-sm rounded-bl-lg rounded-tr-lg" />
+</span>
             </div>
           </div>
 
