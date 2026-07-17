@@ -191,22 +191,22 @@ export default function PricingPage() {
             transition={{ duration: 0.6 }}
           >
             <div className="inline-block mb-4 sm:mb-6 md:mb-8 relative">
-              <span className="inline-block text-[10px] sm:text-[8px] md:text-[10px] font-bold tracking-[0.2em] uppercase text-white px-4 sm:px-4 md:px-6 py-1.5 sm:py-1.5 md:py-2 bg-[#741917] rounded-lg shadow-lg shadow-[#741917]/25 relative">
+              <span className="inline-block text-[10px] sm:text-[8px] md:text-[10px] font-bold tracking-[0.2em] uppercase text-white px-4 sm:px-4 md:px-6 py-1.5 sm:py-1.5 md:py-2 bg-[#741917] rounded-lg shadow-lg shadow-amber-500/25 relative">
                 Pricing
                 <span className="absolute -top-1 -right-1 w-3 h-3 sm:w-3 sm:h-3 md:w-4 md:h-4 bg-white/20 backdrop-blur-sm rounded-tr-lg rounded-bl-lg" />
                 <span className="absolute -bottom-1 -left-1 w-3 h-3 sm:w-3 sm:h-3 md:w-4 md:h-4 bg-white/20 backdrop-blur-sm rounded-bl-lg rounded-tr-lg" />
               </span>
             </div>
             
-            <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-[#2D241D] leading-[1.1] tracking-[-0.02em] mb-4">
-              Choose the setup that
+            <h1 className="text-2xl sm:text-3xl lg:text-4xl xl:text-5xl font-black leading-[1.1] tracking-tight text-slate-900 mb-4">
+              Choose The Setup That
               <br />
               <span className="text-[#741917]">
-                fits your property.
+                Fits Your Property.
               </span>
             </h1>
             
-            <p className="text-sm md:text-base text-[#8C8178] max-w-2xl mx-auto">
+            <p className="sm:mt-4 md:mt-6 max-w-2xl mx-auto text-sm sm:text-md md:text-xl text-slate-900 leading max-w-2xl mx-auto">
               Built for boutique hotels, resorts, vacation rentals and hospitality groups.
               Start free, scale as you grow.
             </p>
@@ -478,14 +478,14 @@ export default function PricingPage() {
                 viewport={{ once: true }}
               >
                 <div className="inline-block mb-4 sm:mb-6 md:mb-8 relative">
-                  <span className="inline-block text-[10px] sm:text-[8px] md:text-[10px] font-bold tracking-[0.2em] uppercase text-white px-4 sm:px-4 md:px-6 py-1.5 sm:py-1.5 md:py-2 bg-[#741917] rounded-lg shadow-lg shadow-[#741917]/25 relative">
+                  <span className="inline-block text-[10px] sm:text-[8px] md:text-[10px] font-bold tracking-[0.2em] uppercase text-white px-4 sm:px-4 md:px-6 py-1.5 sm:py-1.5 md:py-2 bg-[#741917] rounded-lg shadow-lg shadow-amber-500/25 relative">
                     FAQ
                     <span className="absolute -top-1 -right-1 w-3 h-3 sm:w-3 sm:h-3 md:w-4 md:h-4 bg-white/20 backdrop-blur-sm rounded-tr-lg rounded-bl-lg" />
                     <span className="absolute -bottom-1 -left-1 w-3 h-3 sm:w-3 sm:h-3 md:w-4 md:h-4 bg-white/20 backdrop-blur-sm rounded-bl-lg rounded-tr-lg" />
                   </span>
                 </div>
 
-                <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#2D241D] leading-tight">
+                <h2 className="text-2xl sm:text-3xl lg:text-4xl xl:text-5xl font-black leading-[1.1] tracking-tight text-slate-900">
                   Frequently Asked
                   <br />
                   <span className="text-[#741917]">
@@ -493,14 +493,11 @@ export default function PricingPage() {
                   </span>
                 </h2>
                 
-                <p className="mt-3 text-[#8C8178] text-md sm:text-lg max-w-2xl mx-auto">
+                <p className="sm:mt-4 md:mt-6 max-w-2xl mx-auto text-sm sm:text-md md:text-xl text-slate-900 ">
                   Everything you need to know about our pricing and plans
                 </p>
 
-                {/* Decorative Maroon Underline */}
-                <div className="mt-4 flex justify-center">
-                  <div className="w-16 h-1 rounded-full bg-[#741917]" />
-                </div>
+
               </motion.div>
 
               {/* FAQ Grid with Maroon Theme */}

@@ -102,70 +102,114 @@ const stats = [
     label: "to get onboarded",
   },
 ];
-
 const SOLUTIONS = [
   {
     title: "Independent Hotels",
     gradient: "from-slate-900 to-slate-700",
-    icon: "🏨",
+    icon: (
+      <svg className="w-5 h-5 sm:w-6 sm:h-6 lg:w-7 lg:h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}>
+        <path strokeLinecap="round" strokeLinejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+      </svg>
+    ),
     text: "Run reservations, guest messaging, front desk operations and revenue growth from one platform.",
     badge: "Most Popular",
   },
   {
     title: "Boutique Stays",
     gradient: "from-blue-600 to-sky-400",
-    icon: "👑",
+    icon: (
+      <svg className="w-5 h-5 sm:w-6 sm:h-6 lg:w-7 lg:h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}>
+        <path strokeLinecap="round" strokeLinejoin="round" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z" />
+      </svg>
+    ),
     text: "Deliver premium digital experiences with stronger branding and direct bookings.",
     badge: "Premium",
   },
   {
     title: "Hostels",
     gradient: "from-violet-600 to-purple-400",
-    icon: "🛏️",
+    icon: (
+      <svg className="w-5 h-5 sm:w-6 sm:h-6 lg:w-7 lg:h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}>
+        <path strokeLinecap="round" strokeLinejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+      </svg>
+    ),
     text: "Manage beds, dorms and distribution channels without operational complexity.",
     badge: "Flexible",
   },
   {
     title: "Vacation Rentals",
     gradient: "from-cyan-500 to-teal-400",
-    icon: "🏠",
+    icon: (
+      <svg className="w-5 h-5 sm:w-6 sm:h-6 lg:w-7 lg:h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}>
+        <path strokeLinecap="round" strokeLinejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+      </svg>
+    ),
     text: "Reduce OTA dependence and centralize communication across properties.",
     badge: "Modern",
   },
   {
     title: "Groups & Chains",
     gradient: "from-indigo-400 to-blue-300",
-    icon: "👥",
+    icon: (
+      <svg className="w-5 h-5 sm:w-6 sm:h-6 lg:w-7 lg:h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}>
+        <path strokeLinecap="round" strokeLinejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+      </svg>
+    ),
     text: "Standardize operations while maintaining visibility across multiple locations.",
     badge: "Enterprise",
   },
   {
     title: "Revenue Teams",
     gradient: "from-blue-500 to-sky-400",
-    icon: "📈",
+    icon: (
+      <svg className="w-5 h-5 sm:w-6 sm:h-6 lg:w-7 lg:h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}>
+        <path strokeLinecap="round" strokeLinejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+      </svg>
+    ),
     text: "Make pricing decisions faster using reporting, forecasting and inventory visibility.",
     badge: "Analytics",
   },
 ];
- 
 const FEATURES = [
   {
-    icon: "📈",
-    bg: "from-blue-50 to-blue-100",
-    title: "All-in-One Platform",
-    text: "Manage bookings, operations, distribution and revenue from a unified ecosystem.",
+    title: "Guest Experience",
+    text: "Personalized stays with AI-driven recommendations and seamless digital check-in.",
+    bg: "from-blue-500/20 to-blue-400/10",
+    icon: (
+      <svg className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}>
+        <path strokeLinecap="round" strokeLinejoin="round" d="M14 10h4.764a2 2 0 011.789 2.894l-3.5 7A2 2 0 0115.263 21h-4.017c-.163 0-.326-.02-.485-.06L7 20m7-10V5a2 2 0 00-2-2h-.095c-.5 0-.905.405-.905.905 0 .714-.211 1.412-.608 2.006L7 11v9m7-10h-2M7 20H5a2 2 0 01-2-2v-6a2 2 0 012-2h2.5" />
+      </svg>
+    ),
   },
   {
-    icon: "👥",
-    bg: "from-violet-50 to-violet-100",
-    title: "Scalable For Every Business",
-    text: "Flexible architecture built for independent properties, groups and global brands.",
+    title: "Revenue Growth",
+    text: "Maximize bookings with dynamic pricing, smart upselling and revenue optimization.",
+    bg: "from-emerald-500/20 to-emerald-400/10",
+    icon: (
+      <svg className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}>
+        <path strokeLinecap="round" strokeLinejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+      </svg>
+    ),
   },
   {
-    icon: "🛡️",
-    bg: "from-emerald-50 to-emerald-100",
-    title: "Secure & Reliable",
-    text: "Enterprise-grade security with high availability and continuous uptime.",
+    title: "Operations",
+    text: "Automate back-office workflows, reduce costs and improve operational efficiency.",
+    bg: "from-purple-500/20 to-purple-400/10",
+    icon: (
+      <svg className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}>
+        <path strokeLinecap="round" strokeLinejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" />
+      </svg>
+    ),
+  },
+  {
+    title: "Analytics & Insights",
+    text: "Data-driven decisions with real-time reporting, forecasting and performance tracking.",
+    bg: "from-orange-500/20 to-orange-400/10",
+    icon: (
+      <svg className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-orange-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}>
+        <path strokeLinecap="round" strokeLinejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+      </svg>
+    ),
   },
 ];
 
@@ -725,7 +769,7 @@ const paginatedProducts = products.slice(
         {/* Left Content */}
         <div className="lg:col-span-5">
           <div className="inline-block mb-8 relative">
-            <span className="inline-block text-[10px] font-bold tracking-[0.2em] uppercase text-white px-6 py-2 bg-[#741917] rounded-lg shadow-lg relative">
+            <span className="inline-block text-[10px] font-bold tracking-[0.2em] uppercase text-white px-6 py-2 bg-[#741917] rounded-lg shadow-amber-500/25 shadow-lg relative">
               Featured Story
               <span className="absolute -top-1 -right-1 w-4 h-4 bg-white/20 backdrop-blur-sm rounded-tr-lg rounded-bl-lg" />
               <span className="absolute -bottom-1 -left-1 w-4 h-4 bg-white/20 backdrop-blur-sm rounded-bl-lg rounded-tr-lg" />
@@ -802,7 +846,6 @@ const paginatedProducts = products.slice(
       <ImpactResults/>
       <CoreServicesShowcase/>
       <WhySwitchSection/>
-
 <FadeInSection delay={100}>
   <section className="relative py-12 sm:py-16 lg:py-20 overflow-hidden bg-gradient-to-br from-slate-50 via-white to-slate-100">
     <style>{`
@@ -830,64 +873,62 @@ const paginatedProducts = products.slice(
     <div className="absolute inset-0 bg-[linear-gradient(to_right,#e2e8f0_1px,transparent_1px),linear-gradient(to_bottom,#e2e8f0_1px,transparent_1px)] bg-[size:40px_40px] sm:bg-[size:60px_60px] opacity-20" />
 
     <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6">
-      <div className="grid lg:grid-cols-[0.85fr_1.15fr] gap-6 sm:gap-8 lg:gap-10">
+      <div className="grid lg:grid-cols-2 gap-8 lg:gap-12">
 
         {/* ============ LEFT CONTENT ============ */}
-        <div className="flex flex-col justify-between">
-          <div>
-            <div className="inline-block mb-3 sm:mb-4 md:mb-5 relative">
-          <span className="inline-block text-[10px] sm:text-[8px] md:text-[10px] font-bold tracking-[0.2em] uppercase text-white px-4 sm:px-4 md:px-6 py-1.5 sm:py-1.5 md:py-2 bg-[#741917] rounded-lg shadow-lg shadow-amber-500/25 relative">
-            Hospitality Solutions
-            <span className="absolute -top-1 -right-1 w-3 h-3 sm:w-3 sm:h-3 md:w-4 md:h-4 bg-white/20 backdrop-blur-sm rounded-tr-lg rounded-bl-lg" />
-            <span className="absolute -bottom-1 -left-1 w-3 h-3 sm:w-3 sm:h-3 md:w-4 md:h-4 bg-white/20 backdrop-blur-sm rounded-bl-lg rounded-tr-lg" />
-          </span>
-        </div>
+        <div className="flex flex-col h-full">
+          <div className="inline-block mb-4 sm:mb-5 relative">
+            <span className="inline-block text-[10px] sm:text-[8px] md:text-[10px] font-bold tracking-[0.2em] uppercase text-white px-4 sm:px-4 md:px-6 py-1.5 sm:py-1.5 md:py-2 bg-[#741917] rounded-lg shadow-lg shadow-amber-500/25 relative">
+              Hospitality Solutions
+              <span className="absolute -top-1 -right-1 w-3 h-3 sm:w-3 sm:h-3 md:w-4 md:h-4 bg-white/20 backdrop-blur-sm rounded-tr-lg rounded-bl-lg" />
+              <span className="absolute -bottom-1 -left-1 w-3 h-3 sm:w-3 sm:h-3 md:w-4 md:h-4 bg-white/20 backdrop-blur-sm rounded-bl-lg rounded-tr-lg" />
+            </span>
+          </div>
 
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl xl:text-5xl font-black leading-[1.1] tracking-tight text-slate-900">
-              Solutions
-    
-              Built For
-              <br />
-              Every
-              <br />
-              <span className="bg-[#741917] bg-clip-text text-transparent">
-                Hospitality
-              </span>
-              <br />
-              Model
-            </h2>
+          <h2 className="text-2xl sm:text-3xl lg:text-4xl xl:text-5xl font-black leading-[1.1] tracking-tight text-slate-900">
+            Solutions
+            <br />
+            Built For
+            <br />
+            Every
+            <br />
+            <span className="bg-[#741917] bg-clip-text text-transparent">
+              Hospitality
+            </span>
+            <br />
+            Model
+          </h2>
 
-            <p className="mt-2 sm:mt-3 text-slate-600 text-sm sm:text-md lg:text-lg max-w-xl leading-relaxed">
-              Powerful infrastructure designed to simplify operations,
-              elevate guest experiences and accelerate revenue growth
-              across every hospitality business model.
-            </p>
+          <p className="mt-3 sm:mt-4 text-slate-600 text-sm sm:text-md lg:text-lg max-w-xl leading-relaxed">
+            Powerful infrastructure designed to simplify operations,
+            elevate guest experiences and accelerate revenue growth
+            across every hospitality business model.
+          </p>
 
-            {/* Features - Compact */}
-            <div className="mt-12 sm:mt-14 space-y-8 sm:space-y-7.5">
-              {FEATURES.map((f, i) => (
-                <div key={i} className="flex gap-3.5 items-start">
-                  <div
-                    className={`w-6 h-6 sm:w-7 sm:h-7 rounded-lg bg-gradient-to-br ${f.bg} flex items-center justify-center text-md sm:text-lg flex-shrink-0 mt-0.5`}
-                  >
-                    {f.icon}
-                  </div>
-                  <div>
-                    <h4 className="font-bold text-md sm:text-lg text-slate-900">
-                      {f.title}
-                    </h4>
-                    <p className="text-[18px] sm:text-md text-slate-500 leading-relaxed">
-                      {f.text}
-                    </p>
-                  </div>
+          {/* Features - Now with 4 items to match right side height */}
+          <div className="mt-8 space-y-4">
+            {FEATURES.map((f, i) => (
+              <div key={i} className="flex gap-3 sm:gap-4 items-start">
+                <div
+                  className={`w-6 h-6 sm:w-7 sm:h-7 rounded-lg bg-gradient-to-br ${f.bg} flex items-center justify-center text-md sm:text-lg flex-shrink-0 mt-0.5`}
+                >
+                  {f.icon}
                 </div>
-              ))}
-            </div>
+                <div>
+                  <h4 className="font-bold text-sm sm:text-base text-slate-900">
+                    {f.title}
+                  </h4>
+                  <p className="text-[12px] sm:text-sm text-slate-500 leading-relaxed">
+                    {f.text}
+                  </p>
+                </div>
+              </div>
+            ))}
           </div>
         </div>
 
-        {/* ============ RIGHT CARDS - Compact, Bright ============ */}
-        <div className="flex flex-col gap-2 sm:gap-2.5 lg:gap-3">
+        {/* ============ RIGHT CARDS ============ */}
+        <div className="flex flex-col gap-2.5 sm:gap-3">
           {SOLUTIONS.map((item, index) => (
             <div
               key={index}
@@ -903,41 +944,41 @@ const paginatedProducts = products.slice(
                 transition-all duration-300
                 flex items-stretch
                 hover:border-[#741917]/30
-                min-h-[70px] sm:min-h-[80px] lg:min-h-[90px]
+                min-h-[80px] sm:min-h-[85px] lg:min-h-[90px]
               "
             >
-              {/* Icon panel - Bright, compact */}
+              {/* Icon Panel */}
               <div
                 className={`
-                  relative w-[65px] sm:w-[75px] lg:w-[85px]
+                  relative w-[70px] sm:w-[80px] lg:w-[90px]
                   bg-gradient-to-br ${item.gradient}
                   text-white flex flex-col items-center justify-center gap-0.5
                   flex-shrink-0
-                  px-1.5 py-2
+                  px-2 py-2.5
                 `}
               >
-                <span className="text-xl sm:text-2xl lg:text-3xl leading-none drop-shadow-lg">
+                <span className="text-white drop-shadow-lg flex items-center justify-center">
                   {item.icon}
                 </span>
-                <span className="text-[6px] sm:text-[7px] lg:text-[8px] font-extrabold uppercase tracking-[0.12em] text-white/95 text-center leading-tight">
+                <span className="text-[6px] sm:text-[7px] lg:text-[8px] font-extrabold uppercase tracking-[0.15em] text-white/95 text-center leading-tight">
                   {item.badge}
                 </span>
                 
                 <div className="absolute inset-0 bg-gradient-to-t from-black/5 to-transparent pointer-events-none" />
               </div>
 
-              {/* Content - Bright, bold fonts */}
-              <div className="flex-1 min-w-0 px-3 sm:px-4 lg:px-5 py-2.5 sm:py-3 lg:py-3.5 flex items-center justify-between gap-2 sm:gap-3">
+              {/* Content */}
+              <div className="flex-1 min-w-0 px-3 sm:px-4 lg:px-5 py-2.5 sm:py-3 flex items-center justify-between gap-2 sm:gap-3">
                 <div className="min-w-0 flex-1">
-                  <h3 className="text-sm sm:text-base lg:text-lg font-extrabold text-slate-900 tracking-tight leading-tight">
+                  <h3 className="text-xs sm:text-sm lg:text-base font-extrabold text-slate-900 tracking-tight leading-tight">
                     {item.title}
                   </h3>
-                  <p className="text-[14px] sm:text-md lg:text-[16px] text-slate-600 mt-0.5 leading-relaxed font-medium">
+                  <p className="text-[11px] sm:text-xs lg:text-[13px] text-slate-600 mt-0.5 leading-relaxed font-medium line-clamp-2">
                     {item.text}
                   </p>
                   
                   <div className="mt-0.5 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                    <span className="text-[8px] sm:text-[9px] font-semibold text-[#741917] uppercase tracking-wider">
+                    <span className="text-[7px] sm:text-[8px] font-semibold text-[#741917] uppercase tracking-wider">
                       Learn more →
                     </span>
                   </div>
@@ -964,7 +1005,7 @@ const paginatedProducts = products.slice(
                 className={`absolute bottom-0 right-0 w-10 h-10 sm:w-12 sm:h-12 lg:w-14 lg:h-14 bg-gradient-to-tl ${item.gradient} opacity-10 [clip-path:polygon(100%_100%,0_100%,100%_0)] group-hover:opacity-20 transition-opacity duration-300`}
               />
               
-              {/* Top accent bar - Bright */}
+              {/* Top accent bar */}
               <div className={`absolute top-0 left-0 right-0 h-0.5 bg-gradient-to-r ${item.gradient} opacity-0 group-hover:opacity-100 transition-opacity duration-300`} />
             </div>
           ))}
@@ -1023,111 +1064,120 @@ const paginatedProducts = products.slice(
             inset-0
             opacity-[0.03]
             bg-[linear-gradient(to_right,#000_1px,transparent_1px),linear-gradient(to_bottom,#000_1px,transparent_1px)]
-            bg-[size:40px_40px sm:80px_80px]
+            bg-[size:40px_40px_sm:80px_80px]
           "
         />
 
-        {/* Content */}
-        <div className="relative z-20 grid lg:grid-cols-2 gap-8 sm:gap-10 lg:gap-12 items-center">
+        {/* Content - Grid with equal columns */}
+        <div className="relative z-20 grid lg:grid-cols-2 gap-8 sm:gap-10 lg:gap-12 items-stretch">
 
-          {/* LEFT SIDE */}
-          <div>
+          {/* ============ LEFT SIDE ============ */}
+          <div className="flex flex-col justify-start">
+            <div>
+              <div className="inline-block mb-4 sm:mb-6 lg:mb-8 relative">
+                <span className="inline-block text-[8px] sm:text-[10px] font-bold tracking-[0.15em] sm:tracking-[0.2em] uppercase text-white px-3 sm:px-6 py-1.5 sm:py-2 bg-[#741917] rounded-lg shadow-lg shadow-amber-500/25 relative">
+                  Mobile Experience
+                  <span className="absolute -top-1 -right-1 w-3 h-3 sm:w-4 sm:h-4 bg-white/20 backdrop-blur-sm rounded-tr-lg rounded-bl-lg" />
+                  <span className="absolute -bottom-1 -left-1 w-3 h-3 sm:w-4 sm:h-4 bg-white/20 backdrop-blur-sm rounded-bl-lg rounded-tr-lg" />
+                </span>
+              </div>
 
-            <div className="inline-block mb-4 sm:mb-6 lg:mb-8 relative">
-              <span className="inline-block text-[8px] sm:text-[10px] font-bold tracking-[0.15em] sm:tracking-[0.2em] uppercase text-white px-3 sm:px-6 py-1.5 sm:py-2 bg-[#741917] rounded-lg shadow-lg shadow-indigo-500/25 relative">
-                Mobile Experience
-                <span className="absolute -top-1 -right-1 w-3 h-3 sm:w-4 sm:h-4 bg-white/20 backdrop-blur-sm rounded-tr-lg rounded-bl-lg" />
-                <span className="absolute -bottom-1 -left-1 w-3 h-3 sm:w-4 sm:h-4 bg-white/20 backdrop-blur-sm rounded-bl-lg rounded-tr-lg" />
-              </span>
+              <h2 className="text-2xl sm:text-3xl lg:text-4xl xl:text-5xl font-black leading-[1.1] tracking-tight text-slate-100">
+                Run your hotel.
+                <br />
+                From anywhere.
+              </h2>
+
+              <p className="mt-4 sm:mt-6 text-base sm:text-lg text-slate-300 max-w-xl leading-relaxed">
+                All the tools you need to manage your property,
+                deliver exceptional stays and grow your business
+                from one beautifully designed platform.
+              </p>
             </div>
-
-            <h2 className="mt-3 sm:mt-5 text-3xl sm:text-4xl lg:text-6xl font-black text-slate-200 leading-[1.05]">
-              Run your hotel.
-              <br />
-              From anywhere.
-            </h2>
-
-            <p className="mt-4 sm:mt-6 text-base sm:text-lg text-slate-300 max-w-xl leading-relaxed">
-              All the tools you need to manage your property,
-              deliver exceptional stays and grow your business
-              from one beautifully designed platform.
-            </p>
 
             {/* Feature Cards */}
-            <div className="mt-8 sm:mt-10 space-y-3 sm:space-y-4">
-
-              {[
-                {
-                  title: "Reservations & Calendar",
-                  desc: "Manage bookings and availability in real-time.",
-                  icon: "📅",
-                },
-                {
-                  title: "Housekeeping & Tasks",
-                  desc: "Assign, track and complete daily operations.",
-                  icon: "✅",
-                },
-                {
-                  title: "Revenue & Analytics",
-                  desc: "Track performance and improve profitability.",
-                  icon: "📊",
-                },
-              ].map((item) => (
-                <div
-                  key={item.title}
-                  className="
-                    bg-white/90
-                    backdrop-blur-xl
-                    rounded-2xl sm:rounded-3xl
-                    border
-                    border-white
-                    p-4 sm:p-5
-                    flex
-                    items-start
-                    gap-3 sm:gap-4
-                    shadow-[0_10px_30px_rgba(15,23,42,0.06)]
-                    hover:shadow-[0_20px_50px_rgba(15,23,42,0.10)]
-                    transition-all
-                    duration-300
-                  "
-                >
-
+            <div className="mt-8 sm:mt-10">
+              <div className="space-y-3 sm:space-y-4">
+                {[
+                  {
+                    title: "Reservations & Calendar",
+                    desc: "Manage bookings and availability in real-time.",
+                    icon: (
+                      <svg className="w-6 h-6 sm:w-7 sm:h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}>
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                      </svg>
+                    ),
+                  },
+                  {
+                    title: "Housekeeping & Tasks",
+                    desc: "Assign, track and complete daily operations.",
+                    icon: (
+                      <svg className="w-6 h-6 sm:w-7 sm:h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}>
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
+                      </svg>
+                    ),
+                  },
+                  {
+                    title: "Revenue & Analytics",
+                    desc: "Track performance and improve profitability.",
+                    icon: (
+                      <svg className="w-6 h-6 sm:w-7 sm:h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}>
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                      </svg>
+                    ),
+                  },
+                ].map((item) => (
                   <div
+                    key={item.title}
                     className="
-                      w-12 h-12 sm:w-14 sm:h-14
-                      rounded-xl sm:rounded-2xl
-                      bg-gradient-to-br
-                      from-slate-400
-                      to-sky-300
+                      bg-white/90
+                      backdrop-blur-xl
+                      rounded-2xl sm:rounded-3xl
+                      border
+                      border-white
+                      p-4 sm:p-5
                       flex
-                      items-center
-                      justify-center
-                      text-xl sm:text-2xl
-                      shrink-0
+                      items-start
+                      gap-3 sm:gap-4
+                      shadow-[0_10px_30px_rgba(15,23,42,0.06)]
+                      hover:shadow-[0_20px_50px_rgba(15,23,42,0.10)]
+                      transition-all
+                      duration-300
                     "
                   >
-                    {item.icon}
+                    <div
+                      className="
+                        w-12 h-12 sm:w-14 sm:h-14
+                        rounded-xl sm:rounded-2xl
+                        bg-gradient-to-br
+                        from-slate-600
+                        to-slate-400
+                        flex
+                        items-center
+                        justify-center
+                        text-white
+                        shrink-0
+                      "
+                    >
+                      {item.icon}
+                    </div>
+
+                    <div>
+                      <h4 className="font-bold text-slate-900 text-base sm:text-lg">
+                        {item.title}
+                      </h4>
+                      <p className="text-slate-500 mt-0.5 sm:mt-1 text-xs sm:text-sm leading-relaxed">
+                        {item.desc}
+                      </p>
+                    </div>
                   </div>
-
-                  <div>
-                    <h4 className="font-bold text-slate-900 text-base sm:text-lg">
-                      {item.title}
-                    </h4>
-
-                    <p className="text-slate-500 mt-0.5 sm:mt-1 text-xs sm:text-sm leading-relaxed">
-                      {item.desc}
-                    </p>
-                  </div>
-
-                </div>
-              ))}
-
+                ))}
+              </div>
             </div>
-
           </div>
 
-          {/* RIGHT VISUAL */}
-          <div className="relative flex justify-center items-center min-h-[400px] sm:min-h-[500px] lg:min-h-[620px] mt-6 sm:mt-8 lg:mt-0">
+          {/* ============ RIGHT VISUAL ============ */}
+          <div className="relative flex items-center justify-center min-h-[450px] sm:min-h-[550px] lg:min-h-[650px]">
 
             {/* LEFT IMAGE - Hidden on mobile, visible on tablet+ */}
             <div
@@ -1135,9 +1185,9 @@ const paginatedProducts = products.slice(
                 hidden sm:block
                 absolute
                 left-0
-                top-16 sm:top-20
-                w-[180px] sm:w-[220px] lg:w-[280px]
-                h-[240px] sm:h-[280px] lg:h-[340px]
+                top-1/2 -translate-y-1/2
+                w-[160px] sm:w-[200px] lg:w-[260px]
+                h-[220px] sm:h-[260px] lg:h-[320px]
                 rounded-[24px] sm:rounded-[30px] lg:rounded-[36px]
                 overflow-hidden
                 border-[4px] sm:border-[5px]
@@ -1160,9 +1210,9 @@ const paginatedProducts = products.slice(
                 hidden sm:block
                 absolute
                 right-0
-                top-12 sm:top-16
-                w-[180px] sm:w-[220px] lg:w-[280px]
-                h-[240px] sm:h-[280px] lg:h-[340px]
+                top-1/2 -translate-y-1/2
+                w-[160px] sm:w-[200px] lg:w-[260px]
+                h-[220px] sm:h-[260px] lg:h-[320px]
                 rounded-[24px] sm:rounded-[30px] lg:rounded-[36px]
                 overflow-hidden
                 border-[4px] sm:border-[5px]
@@ -1184,8 +1234,8 @@ const paginatedProducts = products.slice(
               className="
                 hidden sm:block
                 absolute
-                w-[300px] sm:w-[360px] lg:w-[420px]
-                h-[300px] sm:h-[360px] lg:h-[420px]
+                w-[280px] sm:w-[340px] lg:w-[400px]
+                h-[280px] sm:h-[340px] lg:h-[400px]
                 rounded-full
                 bg-white/50
                 backdrop-blur-3xl
@@ -1196,24 +1246,27 @@ const paginatedProducts = products.slice(
             />
 
             {/* PHONE */}
-            <div className="relative z-30">
+            <div className="relative mt-18 z-30">
               <img
                 src="/hand1.png"
                 alt=""
                 className="
-                  h-[300px] sm:h-[400px] lg:h-[520px]
+                  border-[4px] sm:border-[5px] lg:border-[6px]
+                  border-white
+                  rounded-[32px] sm:rounded-[36px] lg:rounded-[40px]
+                  h-[380px] sm:h-[480px] lg:h-[600px]
                   object-contain
                   drop-shadow-[0_20px_50px_rgba(0,0,0,0.20)] sm:drop-shadow-[0_40px_80px_rgba(0,0,0,0.25)]
                 "
               />
             </div>
 
-            {/* ANALYTICS CARD - Adjusted for mobile */}
+            {/* ANALYTICS CARD */}
             <div
               className="
                 absolute
                 left-2 sm:left-6 lg:left-8
-                bottom-12 sm:bottom-16 lg:bottom-20
+                bottom-8 sm:bottom-12 lg:bottom-16
                 z-40
                 bg-white/95
                 backdrop-blur-xl
@@ -1244,7 +1297,7 @@ const paginatedProducts = products.slice(
                 hidden sm:block
                 absolute
                 right-2 sm:right-4 lg:right-6
-                bottom-16 sm:bottom-20 lg:bottom-24
+                bottom-12 sm:bottom-16 lg:bottom-20
                 z-40
                 bg-white/95
                 backdrop-blur-xl
@@ -1269,10 +1322,12 @@ const paginatedProducts = products.slice(
                   justify-center
                   mx-auto
                   mb-2 sm:mb-3 lg:mb-4
-                  text-xl sm:text-2xl
+                  text-slate-700
                 "
               >
-                🏨
+                <svg className="w-6 h-6 sm:w-7 sm:h-7 lg:w-8 lg:h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}>
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+                </svg>
               </div>
 
               <h4 className="font-bold text-slate-900 text-sm sm:text-base">
@@ -1301,9 +1356,14 @@ const paginatedProducts = products.slice(
                 z-40
               "
             >
-              <p className="text-[8px] sm:text-xs text-slate-500">
-                Revenue
-              </p>
+              <div className="flex items-center gap-2">
+                <svg className="w-3 h-3 sm:w-4 sm:h-4 text-emerald-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}>
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                <p className="text-[8px] sm:text-xs text-slate-500">
+                  Revenue
+                </p>
+              </div>
 
               <h5 className="font-black text-slate-900 text-base sm:text-lg">
                 $24.6K
@@ -1337,18 +1397,18 @@ const paginatedProducts = products.slice(
           <div className="text-center max-w-3xl mx-auto">
 
             <div className="inline-block mb-3 sm:mb-4 md:mb-5 relative">
-              <span className="inline-block text-[10px] sm:text-[8px] md:text-[10px] font-bold tracking-[0.2em] uppercase text-white px-4 sm:px-4 md:px-6 py-1.5 sm:py-1.5 md:py-2 bg-[#741917] rounded-lg shadow-lg shadow-[#741917]/25 relative">
+              <span className="inline-block text-[10px] sm:text-[8px] md:text-[10px] font-bold tracking-[0.2em] uppercase text-white px-4 sm:px-4 md:px-6 py-1.5 sm:py-1.5 md:py-2 bg-[#741917] rounded-lg shadow-lg shadow-amber-500/25 relative">
                 Plans & Pricing
                 <span className="absolute -top-1 -right-1 w-3 h-3 sm:w-3 sm:h-3 md:w-4 md:h-4 bg-white/20 backdrop-blur-sm rounded-tr-lg rounded-bl-lg" />
                 <span className="absolute -bottom-1 -left-1 w-3 h-3 sm:w-3 sm:h-3 md:w-4 md:h-4 bg-white/20 backdrop-blur-sm rounded-bl-lg rounded-tr-lg" />
               </span>
             </div>
 
-            <h2 className="mt-3 sm:mt-4 text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-[#2D241D] leading-tight">
-              Choose the setup that fits your property.
+            <h2 className="text-2xl sm:text-3xl lg:text-4xl xl:text-5xl font-black leading-[1.1] tracking-tight text-slate-900">
+              Choose The Setup That Fits Your Property.
             </h2>
 
-            <p className="mt-3 sm:mt-5 text-[#8C8178] text-sm sm:text-base lg:text-lg px-2">
+            <p className="mt-3 text-sm sm:text-md md:text-xl text-slate-900 leading-relaxed px-3 sm:px-4 md:px-6 lg:px-8 max-w-3xl mx-auto">
               Built for boutique hotels, resorts, vacation rentals and
               hospitality groups.
             </p>
@@ -1532,7 +1592,7 @@ const paginatedProducts = products.slice(
 
           {/* Bottom note - New addition */}
           <div className="text-center mt-8 sm:mt-10">
-            <p className="text-xs sm:text-sm text-[#8C8178]">
+            <p className="text-lg sm:text-lg text-[#8C8178]">
               All plans include 24/7 support · Free migration · No hidden fees
             </p>
             <div className="flex items-center justify-center gap-3 mt-3">
@@ -1540,14 +1600,14 @@ const paginatedProducts = products.slice(
                 <svg className="w-3 h-3 text-[#741917]" fill="currentColor" viewBox="0 0 20 20">
                   <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
                 </svg>
-                <span className="text-[10px] sm:text-xs text-[#5A5048]">No credit card required</span>
+                <span className="text-[19px] sm:text-lg text-[#5A5048]">No credit card required</span>
               </div>
               <span className="w-px h-4 bg-[#EFE7DF]" />
               <div className="flex items-center gap-1.5">
                 <svg className="w-3 h-3 text-[#741917]" fill="currentColor" viewBox="0 0 20 20">
                   <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
                 </svg>
-                <span className="text-[10px] sm:text-xs text-[#5A5048]">Cancel anytime</span>
+                <span className="text-[19px] sm:text-lg text-[#5A5048]">Cancel anytime</span>
               </div>
             </div>
           </div>
@@ -1578,15 +1638,15 @@ const paginatedProducts = products.slice(
           <div>
             <div className="inline-block mb-3 sm:mb-4 lg:mb-6 relative">
           <span className="inline-block text-[10px] sm:text-[8px] md:text-[10px] font-bold tracking-[0.2em] uppercase text-white px-4 sm:px-4 md:px-6 py-1.5 sm:py-1.5 md:py-2 bg-[#741917] rounded-lg shadow-lg shadow-amber-500/25 relative">
-                Hospitality Growth
+                Contact Us
                 <span className="absolute -top-1 -right-1 w-3 h-3 sm:w-4 sm:h-4 bg-white/20 backdrop-blur-sm rounded-tr-lg rounded-bl-lg" />
                 <span className="absolute -bottom-1 -left-1 w-3 h-3 sm:w-4 sm:h-4 bg-white/20 backdrop-blur-sm rounded-bl-lg rounded-tr-lg" />
               </span>
             </div>
 
-            <h2 className="mt-2 sm:mt-3 text-2xl sm:text-3xl lg:text-4xl xl:text-5xl font-bold text-slate-900 leading-tight">
-              See how modern hotels
-              outperform the competition.
+            <h2 className="text-2xl sm:text-3xl lg:text-4xl xl:text-5xl font-black leading-[1.1] tracking-tight text-slate-900">
+              See How Modern Hotels
+              Outperform The Competition.
             </h2>
 
             <p className="mt-2 sm:mt-3 lg:mt-4 text-slate-600 text-sm sm:text-base leading-relaxed max-w-2xl">
@@ -1596,49 +1656,90 @@ const paginatedProducts = products.slice(
             </p>
           </div>
 
-          {/* Feature Cards */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 sm:gap-3">
+ {/* Feature Cards - Maroon Theme */}
+<div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 sm:gap-3">
+  {[
+    {
+      title: "Operations",
+      desc: "Manage reservations, housekeeping, front desk and guest services.",
+      icon: (
+        <svg className="w-4 h-4 sm:w-5 sm:h-5 text-[#741917]" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}>
+          <path strokeLinecap="round" strokeLinejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+        </svg>
+      ),
+    },
+    {
+      title: "Revenue",
+      desc: "Increase occupancy and maximize room revenue automatically.",
+      icon: (
+        <svg className="w-4 h-4 sm:w-5 sm:h-5 text-[#741917]" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}>
+          <path strokeLinecap="round" strokeLinejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+      ),
+    },
+    {
+      title: "Integrations",
+      desc: "Connect OTAs, payment gateways and business tools.",
+      icon: (
+        <svg className="w-4 h-4 sm:w-5 sm:h-5 text-[#741917]" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}>
+          <path strokeLinecap="round" strokeLinejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+        </svg>
+      ),
+    },
+  ].map((item) => (
+    <div
+      key={item.title}
+      className="
+        group
+        bg-white/90
+        backdrop-blur-sm
+        rounded-xl sm:rounded-2xl
+        p-3 sm:p-4
+        border
+        border-[#741917]/10
+        shadow-[0_4px_12px_rgba(116,25,23,0.06)]
+        
+      
+        overflow-hidden
+      "
+    >
+      {/* Maroon fade shade gradient background */}
+      <div className="absolute inset-0 bg-gradient-to-br from-[#741917]/5 via-[#741917]/0 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+      
+      {/* Top accent bar - maroon */}
+      <div className="absolute top-0 left-0 right-0 h-0.5 bg-gradient-to-r from-[#741917] via-[#741917]/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+      
+      {/* Icon with maroon circle background */}
+      <div className="relative z-10 flex items-start gap-3">
+        <div className="
+          w-8 h-8 sm:w-9 sm:h-9
+          rounded-lg
+          bg-[#741917]/10
+          flex items-center justify-center
+          shrink-0
+          group-hover:bg-[#741917]/20
+          transition-all duration-300
+        ">
+          {item.icon}
+        </div>
+        
+        <div className="flex-1">
+          <h4 className="font-semibold text-slate-900 text-sm sm:text-base group-hover:text-[#741917] transition-colors duration-300">
+            {item.title}
+          </h4>
+          <p className="mt-1 sm:mt-2 text-xs text-slate-600 leading-relaxed">
+            {item.desc}
+          </p>
+          
 
-            {[
-              {
-                title: "Operations",
-                desc: "Manage reservations, housekeeping, front desk and guest services."
-              },
-              {
-                title: "Revenue",
-                desc: "Increase occupancy and maximize room revenue automatically."
-              },
-              {
-                title: "Integrations",
-                desc: "Connect OTAs, payment gateways and business tools."
-              }
-            ].map((item) => (
-              <div
-                key={item.title}
-                className="
-                  bg-white
-                  rounded-xl sm:rounded-2xl
-                  p-3 sm:p-4
-                  border
-                  border-slate-200
-                  shadow-sm
-                  hover:shadow-xl
-                  hover:border-amber-300/50
-                  transition-all
-                  duration-300
-                  hover:-translate-y-1
-                "
-              >
-                <h4 className="font-semibold text-slate-900 text-sm sm:text-base">
-                  {item.title}
-                </h4>
-
-                <p className="mt-1 sm:mt-2 text-xs text-slate-600 leading-relaxed">
-                  {item.desc}
-                </p>
-              </div>
-            ))}
-          </div>
+        </div>
+      </div>
+      
+      {/* Decorative corner element */}
+      <div className="absolute bottom-0 right-0 w-12 h-12 bg-gradient-to-tl from-[#741917]/5 to-transparent [clip-path:polygon(100%_100%,0_100%,100%_0)] group-hover:from-[#741917]/10 transition-all duration-300" />
+    </div>
+  ))}
+</div>
 
           {/* Success Story */}
           <div className="rounded-2xl sm:rounded-3xl bg-gradient-to-br from-slate-900 to-slate-800 p-5 sm:p-6 shadow-xl flex-1">

@@ -48,32 +48,55 @@ const useFadeInOnScroll = (threshold: number = 0.1) => {
 };
 
 // ======================================================
-// ECOSYSTEM ZIGZAG — layout constants
+// ECOSYSTEM ZIGZAG — animation timing constants
 // ======================================================
-const ICON_SIZE = 104;
-const RING_SCALE = 1.1;
-const COLUMN_WIDTH = 140;
-const COLUMN_GAP = 4;
-const COLUMN_HEIGHT = 260;
-
-// Reduced blink animation - only subtle pulse
-const BLINK_SEGMENT = 700;
 const LINE_STAGGER = 90;
 const LINE_DRAW_DURATION = 600;
 const RAIL_DRAW_DURATION = 1400;
+const PULSE_SEGMENT = 700;
 
+// pos: "top" = circle sits high, "bottom" = circle sits low (zigzag)
 const services = [
-  { icon: "🏨", name: "PMS", subtitle: "CORE OPS", color: "from-emerald-400 to-emerald-600", ring: "border-emerald-300", offset: 26 },
-  { icon: "📅", name: "Booking", subtitle: "REVENUE", color: "from-sky-400 to-sky-600", ring: "border-sky-300", offset: 96 },
-  { icon: "🔍", name: "Google Hotels", subtitle: "VISIBILITY", color: "from-violet-400 to-violet-600", ring: "border-violet-300", offset: 26 },
-  { icon: "🧹", name: "HouseKeeping", subtitle: "AUTOMATION", color: "from-fuchsia-400 to-fuchsia-600", ring: "border-fuchsia-300", offset: 96 },
-  { icon: "🤖", name: "AI Pricing", subtitle: "SMART RATES", color: "from-rose-400 to-rose-600", ring: "border-rose-300", offset: 26 },
-  { icon: "📊", name: "Dashboards", subtitle: "ANALYTICS", color: "from-amber-400 to-amber-600", ring: "border-amber-300", offset: 96 },
-  { icon: "📈", name: "SEO Websites", subtitle: "GROWTH", color: "from-cyan-400 to-cyan-600", ring: "border-cyan-300", offset: 26 },
-  { icon: "🔄", name: "OTA Sync", subtitle: "CHANNELS", color: "from-indigo-400 to-indigo-600", ring: "border-indigo-300", offset: 96 },
+  { name: "PMS", subtitle: "CORE OPS", color: "from-emerald-400 to-emerald-600", ring: "border-emerald-300", pos: "top" },
+  { name: "Booking", subtitle: "REVENUE", color: "from-sky-400 to-sky-600", ring: "border-sky-300", pos: "bottom" },
+  { name: "Google Hotels", subtitle: "VISIBILITY", color: "from-violet-400 to-violet-600", ring: "border-violet-300", pos: "top" },
+  { name: "Housekeeping", subtitle: "AUTOMATION", color: "from-fuchsia-400 to-fuchsia-600", ring: "border-fuchsia-300", pos: "bottom" },
+  { name: "AI Pricing", subtitle: "SMART RATES", color: "from-rose-400 to-rose-600", ring: "border-rose-300", pos: "top" },
+  { name: "Dashboards", subtitle: "ANALYTICS", color: "from-amber-400 to-amber-600", ring: "border-amber-300", pos: "bottom" },
+  { name: "SEO Websites", subtitle: "GROWTH", color: "from-cyan-400 to-cyan-600", ring: "border-cyan-300", pos: "top" },
+  { name: "OTA Sync", subtitle: "CHANNELS", color: "from-indigo-400 to-indigo-600", ring: "border-indigo-300", pos: "bottom" },
 ];
 
-const BLINK_TOTAL = services.length * BLINK_SEGMENT;
+type Service = (typeof services)[number];
+
+const PULSE_TOTAL = services.length * PULSE_SEGMENT;
+
+// Size configs — every class here is a static string so Tailwind picks it up.
+// Compact (mobile / tablet): two rows of 4, fluid columns, no scroll.
+const compactCfg = {
+  colHeight: "h-[142px] sm:h-[172px]",
+  lineTop: "h-[12px] sm:h-[16px]",
+  lineBottom: "h-[52px] sm:h-[66px]",
+  offTop: "top-[12px] sm:top-[16px]",
+  offBottom: "top-[52px] sm:top-[66px]",
+  circle: "w-[76px] h-[76px] sm:w-[92px] sm:h-[92px]",
+  name: "max-w-[64px] sm:max-w-[78px] text-[9px] sm:text-[10.5px]",
+  sub: "text-[6px] sm:text-[7px]",
+};
+
+// Wide (desktop lg+): single zigzag row of 8, fluid columns, no scroll.
+const wideCfg = {
+  colHeight: "h-[206px]",
+  lineTop: "h-[20px]",
+  lineBottom: "h-[84px]",
+  offTop: "top-[20px]",
+  offBottom: "top-[84px]",
+  circle: "w-[104px] h-[104px]",
+  name: "max-w-[90px] text-[13px]",
+  sub: "text-[8px]",
+};
+
+type SizeCfg = typeof compactCfg;
 
 const HeroBanner = () => {
   const [activeBadges, setActiveBadges] = useState<string[]>([]);
@@ -316,57 +339,179 @@ const HeroBanner = () => {
   const centerX = dimensions.width / 2;
   const centerY = dimensions.height / 2;
 
+  // ======================================================
+  // ZIGZAG ROW RENDERER — rail + branch lines + circles.
+  // Fluid columns (flex-1) so the row ALWAYS fits the frame
+  // width with no horizontal scroll.
+  // ======================================================
+  const renderZigzagRow = (items: Service[], baseIndex: number, cfg: SizeCfg) => (
+    <div className="relative flex justify-center gap-1 sm:gap-1.5 md:gap-2 px-1">
+      {/* shared top rail — draws in, then a glowing pulse travels along it */}
+      <div className="absolute left-1 right-1 top-0">
+        <svg className="w-full h-[3px] overflow-visible" preserveAspectRatio="none">
+          <line
+            x1="0"
+            y1="1.5"
+            x2="100%"
+            y2="1.5"
+            stroke="rgba(255,255,255,0.28)"
+            strokeWidth="2"
+            pathLength={100}
+            strokeDasharray={100}
+            strokeDashoffset={ecosystemZigzagVisible ? 0 : 100}
+            style={{
+              transition: `stroke-dashoffset ${RAIL_DRAW_DURATION}ms ease-out`,
+            }}
+          />
+          {linesDrawn && (
+            <line
+              x1="0"
+              y1="1.5"
+              x2="100%"
+              y2="1.5"
+              stroke="#bfdbfe"
+              strokeWidth="2.5"
+              strokeLinecap="round"
+              pathLength={100}
+              className="rail-flow"
+            />
+          )}
+        </svg>
+      </div>
+
+      {items.map((s, i) => {
+        const gi = baseIndex + i; // global index for staggered delays
+        const lineDelay = RAIL_DRAW_DURATION * 0.3 + gi * LINE_STAGGER;
+        const isTop = s.pos === "top";
+        return (
+          <div
+            key={s.name}
+            className={`relative flex flex-col items-center flex-1 min-w-0 max-w-[150px] transition-all duration-700 ease-out ${cfg.colHeight}`}
+            style={{
+              transitionDelay: ecosystemZigzagVisible ? `${gi * 70}ms` : "0ms",
+              opacity: ecosystemZigzagVisible ? 1 : 0,
+              transform: ecosystemZigzagVisible ? "translateY(0)" : "translateY(20px)",
+            }}
+          >
+            {/* branch line: rail down to the top edge of the badge.
+                Draws in, then carries a flowing light pulse along the line. */}
+            <div
+              className={`absolute left-1/2 top-0 -translate-x-1/2 ${
+                isTop ? cfg.lineTop : cfg.lineBottom
+              }`}
+            >
+              <svg className="w-[3px] h-full overflow-visible">
+                <line
+                  x1="1.5"
+                  y1="0"
+                  x2="1.5"
+                  y2="100%"
+                  stroke="rgba(255,255,255,0.38)"
+                  strokeWidth="2"
+                  pathLength={100}
+                  strokeDasharray={100}
+                  strokeDashoffset={ecosystemZigzagVisible ? 0 : 100}
+                  style={{
+                    transition: `stroke-dashoffset ${LINE_DRAW_DURATION}ms ease-out ${lineDelay}ms`,
+                  }}
+                />
+                {linesDrawn && (
+                  <line
+                    x1="1.5"
+                    y1="0"
+                    x2="1.5"
+                    y2="100%"
+                    stroke="#ffffff"
+                    strokeWidth="2.5"
+                    strokeLinecap="round"
+                    pathLength={100}
+                    className="branch-flow"
+                    style={{ animationDelay: `${gi * 200}ms` }}
+                  />
+                )}
+              </svg>
+            </div>
+
+            {/* badge circle — text only, bright type, whole words only */}
+            <div
+              className={`absolute left-1/2 -translate-x-1/2 ${
+                isTop ? cfg.offTop : cfg.offBottom
+              }`}
+            >
+              <div className="relative rounded-full p-[3px] bg-white shadow-[0_8px_20px_rgba(0,0,0,0.35)]">
+                <div
+                  className={`absolute inset-0 rounded-full border-2 border-dashed ${s.ring} scale-105`}
+                />
+                <div
+                  className={`flex flex-col items-center justify-center text-center gap-0.5 rounded-full bg-gradient-to-br ${s.color} text-white shadow-inner px-1.5 ${cfg.circle} ${
+                    ecosystemZigzagVisible ? "icon-subtle-pulse" : ""
+                  }`}
+                  style={
+                    ecosystemZigzagVisible
+                      ? ({
+                          animationDelay: `${lineDelay + LINE_DRAW_DURATION + gi * 200}ms`,
+                          "--blink-total": `${PULSE_TOTAL + 2000}ms`,
+                        } as React.CSSProperties)
+                      : undefined
+                  }
+                >
+                  <div
+                    className={`${cfg.name} font-extrabold leading-[1.15] break-normal [overflow-wrap:normal] [hyphens:none] drop-shadow-[0_1px_2px_rgba(0,0,0,0.4)]`}
+                  >
+                    {s.name}
+                  </div>
+                  <span
+                    className={`${cfg.sub} font-bold tracking-wider uppercase text-white/95 leading-tight drop-shadow-[0_1px_1px_rgba(0,0,0,0.35)]`}
+                  >
+                    {s.subtitle}
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  );
+
   return (
     <section className="relative overflow-hidden bg-[#FEFFF3]">
       <style>{`
-        @keyframes dashFlow {
-          to {
-            stroke-dashoffset: 0;
+        /* ============================================
+           LIGHT FLOW — a glowing segment travels along
+           the connector lines themselves (no dots)
+           ============================================ */
+        @keyframes lineFlow {
+          from { stroke-dashoffset: 100; }
+          to   { stroke-dashoffset: 0; }
+        }
+        .rail-flow {
+          stroke-dasharray: 12 88; /* 12% glowing segment, 88% gap (pathLength=100) */
+          animation: lineFlow 3.2s linear infinite;
+          filter: drop-shadow(0 0 5px rgba(147, 197, 253, 0.95))
+                  drop-shadow(0 0 12px rgba(147, 197, 253, 0.55));
+        }
+        .branch-flow {
+          stroke-dasharray: 35 65; /* short pulse running down each branch */
+          animation: lineFlow 1.6s linear infinite;
+          filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.9))
+                  drop-shadow(0 0 9px rgba(147, 197, 253, 0.6));
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          .rail-flow, .branch-flow, .icon-subtle-pulse {
+            animation: none !important;
           }
         }
-        .connector-line {
-          stroke-dasharray: 8 6;
-          animation: dashFlow 0.8s linear infinite;
-        }
-        .connector-line-static {
-          stroke-dasharray: 8 6;
-        }
-        .scrollbar-hide {
-          -ms-overflow-style: none;
-          scrollbar-width: none;
-        }
-        .scrollbar-hide::-webkit-scrollbar {
-          display: none;
-        }
 
-        @keyframes dotFlowH {
-          0%   { left: 0%;   opacity: 0; }
-          8%   { opacity: 1; }
-          92%  { opacity: 1; }
-          100% { left: 100%; opacity: 0; }
-        }
-        .dot-flow-h {
-          animation: dotFlowH 2.4s linear infinite;
-        }
-
-        @keyframes dotFlowV {
-          0%   { top: 0%;   opacity: 0; }
-          10%  { opacity: 1; }
-          90%  { opacity: 1; }
-          100% { top: 100%; opacity: 0; }
-        }
-        .dot-flow-v {
-          animation: dotFlowV 1s linear infinite;
-        }
-
-        // MINIMAL PULSE EFFECT - subtle and elegant
+        /* MINIMAL PULSE EFFECT - subtle and elegant */
         @keyframes subtlePulse {
           0% {
             transform: scale(1);
             filter: brightness(1);
           }
           50% {
-            transform: scale(1.03);
+            transform: scale(1.02);
             filter: brightness(1.08);
           }
           100% {
@@ -404,14 +549,14 @@ const HeroBanner = () => {
           {/* Badge - Reduced margin */}
           <div className="mt-2 sm:mt-6 md:mt-10">
             <div className="inline-block mb-1 sm:mb-1.5 md:mb-2 relative">
-              <span className="inline-block text-[7px] sm:text-[9px] md:text-[10px] font-bold tracking-[0.15em] sm:tracking-[0.2em] md:tracking-[0.3em] uppercase text-white px-2.5 sm:px-4 md:px-6 py-1 sm:py-1.5 md:py-2 bg-[#741917] rounded-lg relative">
-                Core Services
+              <span className="inline-block text-[7px] sm:text-[9px] md:text-[10px] font-bold tracking-[0.15em] sm:tracking-[0.2em] md:tracking-[0.3em] uppercase text-white px-2.5 sm:px-4 md:px-6 py-1 sm:py-1.5 md:py-2 bg-[#741917] shadow-amber-500/25 rounded-lg relative">
+                 All-in-One Platform
                 <span className="absolute -top-1 -right-1 w-2.5 h-2.5 sm:w-3 sm:h-3 md:w-4 md:h-4 bg-white/20 backdrop-blur-sm rounded-tr-lg rounded-bl-lg" />
                 <span className="absolute -bottom-1 -left-1 w-2.5 h-2.5 sm:w-3 sm:h-3 md:w-4 md:h-4 bg-white/20 backdrop-blur-sm rounded-bl-lg rounded-tr-lg" />
               </span>
             </div>
           </div>
-          
+
           {/* Heading - With cycling words */}
           <h1 className="mt-1 font-onest sm:mt-2 md:mt-3 text-[1.5rem] sm:text-[2.5rem] md:text-[4rem] lg:text-[5.5rem] leading-[1.05] md:leading-[1.30] font-semibold tracking-[-0.03em] text-[#2b3433]">
             The Operating System
@@ -441,26 +586,32 @@ const HeroBanner = () => {
           {/* Platform Connector - Reduced gap */}
           <div className="relative flex flex-col items-center mt-2 sm:mt-5 md:mt-7 mb-1 sm:mb-3 md:mb-4">
             <div className="relative flex items-center justify-center w-full">
-              <div className="absolute left-[15%] sm:left-[20%] md:left-[30%] w-[12%] sm:w-[15%] h-px bg-gradient-to-r from-transparent to-[#75c6f2]" />
-              <div className="absolute right-[15%] sm:right-[20%] md:right-[30%] w-[12%] sm:w-[15%] h-px bg-gradient-to-l from-transparent to-[#75c6f2]" />
-              <div className="relative px-2.5 sm:px-3 md:px-4 py-0.5 sm:py-1 md:py-1.5 rounded-full bg-white/95 backdrop-blur-xl border border-white shadow-lg">
-                <span className="uppercase tracking-[0.12em] sm:tracking-[0.15em] md:tracking-[0.25em] text-[7px] sm:text-[9px] md:text-[10px] text-gray-600">
-                  View Platform
-                </span>
-              </div>
+              <div className="absolute left-[15%] sm:left-[20%] md:left-[30%] w-[12%] sm:w-[15%] h-px bg-[#741917]" />
+              <div className="absolute right-[15%] sm:right-[20%] md:right-[30%] w-[12%] sm:w-[15%] h-px bg-[#741917]" />
+              <div className="relative px-2.5 sm:px-3 md:px-4 py-0.5 sm:py-1 md:py-1.5 rounded-full bg-[#741917]/10 backdrop-blur-xl border border-[#741917]/20 shadow-lg shadow-[#741917]/10 group-hover:shadow-[#741917]/20 transition-all duration-300">
+  <span className="uppercase tracking-[0.12em] sm:tracking-[0.15em] md:tracking-[0.25em] text-[7px] sm:text-[9px] md:text-[10px] text-[#741917] font-semibold">
+    View Platform
+  </span>
+
+  
+  {/* Hover shine effect */}
+  <span className="absolute inset-0 rounded-full bg-gradient-to-r from-transparent via-[#741917]/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 -skew-x-12" />
+</div>
             </div>
             <div className="relative flex flex-col items-center">
-              <div className="w-px h-1 sm:h-1.5 md:h-2 bg-gradient-to-b from-[#75c6f2] to-transparent" />
+              <div className="w-px h-1 sm:h-1.5 md:h-2 bg-[#741917]" />
             </div>
           </div>
         </div>
 
         {/* ================================================== */}
-        {/* ECOSYSTEM — background image + zigzag services row */}
+        {/* ECOSYSTEM — background image + zigzag services      */}
+        {/* Everything stays INSIDE the rounded frame:          */}
+        {/* fluid columns, no fixed widths, no side scroll.     */}
         {/* ================================================== */}
         <div
           ref={ecosystemSectionRef}
-          className="relative w-full overflow-hidden rounded-2xl sm:rounded-3xl py-8 sm:py-10 md:py-12 px-4 sm:px-8 mt-2 sm:mt-4"
+          className="relative w-full overflow-hidden rounded-2xl sm:rounded-3xl py-6 sm:py-8 md:py-10 px-3 sm:px-5 md:px-8 mt-2 sm:mt-4"
         >
           {/* Background image field */}
           <div className="absolute inset-0 -z-10">
@@ -486,128 +637,20 @@ const HeroBanner = () => {
             <h2 className="mt-2 text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-extrabold text-white leading-tight">
               One Platform. Complete Ops.
             </h2>
-            <p className="mt-2 text-base sm:text-lg md:text-xl text-white/70 max-w-xl">
+            <p className="mt-2 text-base sm:text-lg md:text-xl text-white/80 max-w-xl">
               Every core service, connected to a single hotel operations hub.
             </p>
           </div>
 
-          {/* Zigzag row - with animated connector lines */}
-          <div className="mt-6 sm:mt-8 md:mt-10 overflow-x-auto scrollbar-hide">
-            <div
-              className="relative flex justify-center mx-auto"
-              style={{ gap: COLUMN_GAP, minWidth: "max-content", paddingLeft: 10, paddingRight: 10 }}
-            >
-              {/* shared top rail connecting every column - draws in left→right, then a dot flows along it */}
-              <div className="absolute left-[10px] right-[10px] top-0">
-                <svg className="w-full h-[2px]" preserveAspectRatio="none">
-                  <line
-                    x1="0"
-                    y1="1"
-                    x2="100%"
-                    y2="1"
-                    stroke="rgba(255,255,255,0.3)"
-                    strokeWidth="2"
-                    pathLength={100}
-                    strokeDasharray={100}
-                    strokeDashoffset={ecosystemZigzagVisible ? 0 : 100}
-                    style={{
-                      transition: `stroke-dashoffset ${RAIL_DRAW_DURATION}ms ease-out`,
-                    }}
-                  />
-                </svg>
-                {linesDrawn && (
-                  <span
-                    className="dot-flow-h absolute top-1/2 -translate-y-1/2 w-1.5 h-1.5 rounded-full bg-white"
-                    style={{ boxShadow: "0 0 8px 2px rgba(255,255,255,0.85)" }}
-                  />
-                )}
-              </div>
+          {/* COMPACT VIEW (mobile / tablet): two zigzag rows of 4 — fits any width */}
+          <div className="lg:hidden mt-6 sm:mt-8 flex flex-col gap-2 sm:gap-3">
+            {renderZigzagRow(services.slice(0, 4), 0, compactCfg)}
+            {renderZigzagRow(services.slice(4, 8), 4, compactCfg)}
+          </div>
 
-              {services.map((s, i) => {
-                const lineDelay = RAIL_DRAW_DURATION * 0.3 + i * LINE_STAGGER;
-                return (
-                  <div
-                    key={s.name}
-                    className="relative flex flex-col items-center flex-shrink-0 transition-all duration-700 ease-out"
-                    style={{
-                      width: COLUMN_WIDTH,
-                      height: COLUMN_HEIGHT,
-                      transitionDelay: ecosystemZigzagVisible ? `${i * 70}ms` : "0ms",
-                      opacity: ecosystemZigzagVisible ? 1 : 0,
-                      transform: ecosystemZigzagVisible ? "translateY(0)" : "translateY(20px)",
-                    }}
-                  >
-                    {/* connector line: rail down to the TOP edge of the badge - draws in one column at a time */}
-                    <div
-                      className="absolute left-1/2 top-0 -translate-x-1/2"
-                      style={{ height: s.offset }}
-                    >
-                      <svg className="w-[2px] h-full">
-                        <line
-                          x1="0"
-                          y1="0"
-                          x2="0"
-                          y2="100%"
-                          stroke="rgba(255,255,255,0.4)"
-                          strokeWidth="2"
-                          pathLength={100}
-                          strokeDasharray={100}
-                          strokeDashoffset={ecosystemZigzagVisible ? 0 : 100}
-                          style={{
-                            transition: `stroke-dashoffset ${LINE_DRAW_DURATION}ms ease-out ${lineDelay}ms`,
-                          }}
-                        />
-                      </svg>
-                      {linesDrawn && s.offset > 0 && (
-                        <span
-                          className="dot-flow-v absolute left-1/2 -translate-x-1/2 w-1.5 h-1.5 rounded-full bg-white"
-                          style={{
-                            boxShadow: "0 0 8px 2px rgba(255,255,255,0.85)",
-                            animationDelay: `${i * 130}ms`,
-                          }}
-                        />
-                      )}
-                    </div>
-
-                    {/* icon + text, all inside one big circle — positioned per its zigzag offset, subtle pulse one-by-one */}
-                    <div
-                      className="absolute left-1/2 -translate-x-1/2"
-                      style={{ top: s.offset }}
-                    >
-                      <div className="relative rounded-full p-[3px] bg-white shadow-[0_8px_20px_rgba(0,0,0,0.35)]">
-                        <div
-                          className={`absolute inset-0 rounded-full border-2 border-dashed ${s.ring}`}
-                          style={{ transform: `scale(${RING_SCALE})` }}
-                        />
-                        <div
-                          className={`flex flex-col items-center justify-center text-center gap-0.5 rounded-full bg-gradient-to-br ${s.color} text-white shadow-inner px-2 ${
-                            ecosystemZigzagVisible ? "icon-subtle-pulse" : ""
-                          }`}
-                          style={{
-                            width: ICON_SIZE,
-                            height: ICON_SIZE,
-                            ...(ecosystemZigzagVisible
-                              ? {
-                                  animationDelay: `${lineDelay + LINE_DRAW_DURATION + i * 200}ms`, // Increased stagger for smoother feel
-                                  ["--blink-total" as any]: `${BLINK_TOTAL + 2000}ms`, // Slower, more subtle
-                                }
-                              : {}),
-                          }}
-                        >
-                          <span className="text-lg sm:text-xl md:text-2xl leading-none">{s.icon}</span>
-                          <div className="max-w-[76px] text-[11px] sm:text-xs md:text-sm font-extrabold leading-[1.1] break-words">
-                            {s.name}
-                          </div>
-                          <span className="text-[6px] sm:text-[7px] md:text-[8px] font-bold tracking-wider uppercase text-white/70 leading-tight">
-                            {s.subtitle}
-                          </span>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
+          {/* WIDE VIEW (desktop lg+): single zigzag row of 8 — fluid, fits the frame */}
+          <div className="hidden lg:block mt-10">
+            {renderZigzagRow(services, 0, wideCfg)}
           </div>
         </div>
 

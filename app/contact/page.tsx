@@ -85,14 +85,14 @@ export default function ContactPage() {
             }}
           >
             <div className="inline-block mb-4 sm:mb-6 md:mb-8 relative">
-              <span className="inline-block text-[10px] sm:text-[8px] md:text-[10px] font-bold tracking-[0.2em] uppercase text-white px-4 sm:px-4 md:px-6 py-1.5 sm:py-1.5 md:py-2 bg-[#741917] rounded-lg shadow-lg shadow-[#741917]/25 relative">
+              <span className="inline-block text-[10px] sm:text-[8px] md:text-[10px] font-bold tracking-[0.2em] uppercase text-white px-4 sm:px-4 md:px-6 py-1.5 sm:py-1.5 md:py-2 bg-[#741917] rounded-lg shadow-lg shadow-amber-500/25 relative">
                 Contact Us
                 <span className="absolute -top-1 -right-1 w-3 h-3 sm:w-3 sm:h-3 md:w-4 md:h-4 bg-white/20 backdrop-blur-sm rounded-tr-lg rounded-bl-lg" />
                 <span className="absolute -bottom-1 -left-1 w-3 h-3 sm:w-3 sm:h-3 md:w-4 md:h-4 bg-white/20 backdrop-blur-sm rounded-bl-lg rounded-tr-lg" />
               </span>
             </div>
             
-            <h1 className="text-3xl md:text-5xl lg:text-6xl font-bold text-[#2D241D] leading-[1.1] tracking-[-0.02em] mb-4">
+            <h1 className="text-2xl sm:text-3xl lg:text-4xl xl:text-5xl font-black leading-[1.1] tracking-tight text-slate-900">
               Let's Start a
               <br />
               <span className="text-[#741917]">
@@ -100,7 +100,7 @@ export default function ContactPage() {
               </span>
             </h1>
             
-            <p className="text-sm md:text-base text-[#8C8178] max-w-2xl mx-auto">
+            <p className="mt-2 sm:mt-4 md:mt-6 text-sm sm:text-md md:text-xl text-slate-700 leading-relaxed max-w-5xl mx-auto">
               Ready to transform your hospitality business? Reach out to our team and
               discover how Blackstone AI can help you grow.
             </p>
@@ -126,7 +126,7 @@ export default function ContactPage() {
 
               <div className="relative z-10">
                 {/* New Layout: Form Left, Map & Address Right */}
-                <div className="grid lg:grid-cols-[1fr_1fr] gap-6 sm:gap-8 lg:gap-10">
+                <div className="grid lg:grid-cols-2 gap-6 sm:gap-8 lg:gap-10">
 
                   {/* LEFT SIDE - Dark Shaded Form with Maroon Gradient */}
                   <div
@@ -141,6 +141,7 @@ export default function ContactPage() {
                       to-slate-800
                       border border-slate-700/50
                       shadow-[0_30px_80px_rgba(15,23,42,0.30)] sm:shadow-[0_40px_120px_rgba(15,23,42,0.35)]
+                      flex flex-col
                     "
                     style={{
                       opacity: isVisible ? 1 : 0,
@@ -153,10 +154,10 @@ export default function ContactPage() {
                     <div className="absolute -bottom-32 -left-24 w-48 sm:w-72 h-48 sm:h-72 bg-[#741917]/20 rounded-full blur-[80px] sm:blur-[120px]" />
                     <div className="absolute inset-0 bg-gradient-to-br from-[#741917]/10 via-transparent to-transparent" />
 
-                    <div className="relative z-10">
+                    <div className="relative z-10 flex flex-col h-full">
                       {/* Trust Badge */}
                       <div className="mb-3 sm:mb-5 flex items-center gap-2 sm:gap-3">
-                        <div className="h-2 sm:h-3 w-2 sm:w-3 rounded-full bg-[#741917] animate-pulse" />
+                        <div className="h-1.5 sm:h-2 w-1.5 sm:w-2 rounded-full bg-emerald-400 animate-pulse" />
                         <span className="text-xs sm:text-sm font-medium text-slate-300">
                           Trusted by 500+ Hotels & Resorts
                         </span>
@@ -171,104 +172,106 @@ export default function ContactPage() {
                         automate operations, and deliver exceptional guest experiences.
                       </p>
 
-                      <form onSubmit={handleSubmit} className="mt-5 sm:mt-6 space-y-3 sm:space-y-4">
+                      <form onSubmit={handleSubmit} className="mt-5 sm:mt-6 flex-1 flex flex-col">
 
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div className="space-y-3 sm:space-y-4 flex-1">
+                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <input
+                              name="firstName"
+                              value={formData.firstName}
+                              onChange={handleChange}
+                              placeholder="First Name"
+                              className="h-10 sm:h-11 px-3 sm:px-4 rounded-lg sm:rounded-xl bg-white/5 border border-white/10 text-white placeholder:text-slate-400 outline-none focus:border-[#741917] focus:bg-white/10 text-xs sm:text-sm transition-all duration-300"
+                            />
+                            <input
+                              name="lastName"
+                              value={formData.lastName}
+                              onChange={handleChange}
+                              placeholder="Last Name"
+                              className="h-10 sm:h-11 px-3 sm:px-4 rounded-lg sm:rounded-xl bg-white/5 border border-white/10 text-white placeholder:text-slate-400 outline-none focus:border-[#741917] focus:bg-white/10 text-xs sm:text-sm transition-all duration-300"
+                            />
+                          </div>
+
                           <input
-                            name="firstName"
-                            value={formData.firstName}
+                            name="email"
+                            value={formData.email}
                             onChange={handleChange}
-                            placeholder="First Name"
-                            className="h-10 sm:h-11 px-3 sm:px-4 rounded-lg sm:rounded-xl bg-white/5 border border-white/10 text-white placeholder:text-slate-400 outline-none focus:border-[#741917] focus:bg-white/10 text-xs sm:text-sm transition-all duration-300"
+                            placeholder="Business Email"
+                            className="w-full h-10 sm:h-11 px-3 sm:px-4 rounded-lg sm:rounded-xl bg-white/5 border border-white/10 text-white placeholder:text-slate-400 outline-none focus:border-[#741917] focus:bg-white/10 text-xs sm:text-sm transition-all duration-300"
                           />
-                          <input
-                            name="lastName"
-                            value={formData.lastName}
+
+                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <input
+                              name="phone"
+                              value={formData.phone}
+                              onChange={handleChange}
+                              placeholder="Phone Number"
+                              className="h-10 sm:h-11 px-3 sm:px-4 rounded-lg sm:rounded-xl bg-white/5 border border-white/10 text-white placeholder:text-slate-400 outline-none focus:border-[#741917] focus:bg-white/10 text-xs sm:text-sm transition-all duration-300"
+                            />
+                            <input
+                              name="property"
+                              value={formData.property}
+                              onChange={handleChange}
+                              placeholder="Property Name"
+                              className="h-10 sm:h-11 px-3 sm:px-4 rounded-lg sm:rounded-xl bg-white/5 border border-white/10 text-white placeholder:text-slate-400 outline-none focus:border-[#741917] focus:bg-white/10 text-xs sm:text-sm transition-all duration-300"
+                            />
+                          </div>
+
+                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <select
+                              name="propertyType"
+                              value={formData.propertyType}
+                              onChange={handleChange}
+                              className="h-10 sm:h-11 px-3 sm:px-4 rounded-lg sm:rounded-xl bg-white/5 border border-white/10 text-slate-300 outline-none focus:border-[#741917] focus:bg-white/10 text-xs sm:text-sm transition-all duration-300"
+                            >
+                              <option className="bg-slate-900 text-white" value="">Property Type</option>
+                              <option className="bg-slate-900 text-white" value="hotel">Hotel</option>
+                              <option className="bg-slate-900 text-white" value="resort">Resort</option>
+                              <option className="bg-slate-900 text-white" value="villa">Villa</option>
+                              <option className="bg-slate-900 text-white" value="homestay">Homestay</option>
+                            </select>
+
+                            <select
+                              name="rooms"
+                              value={formData.rooms}
+                              onChange={handleChange}
+                              className="h-10 sm:h-11 px-3 sm:px-4 rounded-lg sm:rounded-xl bg-white/5 border border-white/10 text-slate-300 outline-none focus:border-[#741917] focus:bg-white/10 text-xs sm:text-sm transition-all duration-300"
+                            >
+                              <option className="bg-slate-900 text-white" value="">Number of Rooms</option>
+                              <option className="bg-slate-900 text-white" value="1-20">1-20</option>
+                              <option className="bg-slate-900 text-white" value="21-50">21-50</option>
+                              <option className="bg-slate-900 text-white" value="51-100">51-100</option>
+                              <option className="bg-slate-900 text-white" value="100+">100+</option>
+                            </select>
+                          </div>
+
+                          <textarea
+                            name="message"
+                            value={formData.message}
                             onChange={handleChange}
-                            placeholder="Last Name"
-                            className="h-10 sm:h-11 px-3 sm:px-4 rounded-lg sm:rounded-xl bg-white/5 border border-white/10 text-white placeholder:text-slate-400 outline-none focus:border-[#741917] focus:bg-white/10 text-xs sm:text-sm transition-all duration-300"
+                            rows={3}
+                            placeholder="Tell us your biggest operational challenge..."
+                            className="
+                              w-full
+                              p-3 sm:p-4
+                              rounded-lg sm:rounded-xl
+                              bg-white/5
+                              border border-white/10
+                              text-white
+                              placeholder:text-slate-400
+                              resize-none
+                              outline-none
+                              focus:border-[#741917]
+                              focus:bg-white/10
+                              text-xs sm:text-sm
+                              transition-all
+                              duration-300
+                            "
                           />
                         </div>
-
-                        <input
-                          name="email"
-                          value={formData.email}
-                          onChange={handleChange}
-                          placeholder="Business Email"
-                          className="w-full h-10 sm:h-11 px-3 sm:px-4 rounded-lg sm:rounded-xl bg-white/5 border border-white/10 text-white placeholder:text-slate-400 outline-none focus:border-[#741917] focus:bg-white/10 text-xs sm:text-sm transition-all duration-300"
-                        />
-
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                          <input
-                            name="phone"
-                            value={formData.phone}
-                            onChange={handleChange}
-                            placeholder="Phone Number"
-                            className="h-10 sm:h-11 px-3 sm:px-4 rounded-lg sm:rounded-xl bg-white/5 border border-white/10 text-white placeholder:text-slate-400 outline-none focus:border-[#741917] focus:bg-white/10 text-xs sm:text-sm transition-all duration-300"
-                          />
-                          <input
-                            name="property"
-                            value={formData.property}
-                            onChange={handleChange}
-                            placeholder="Property Name"
-                            className="h-10 sm:h-11 px-3 sm:px-4 rounded-lg sm:rounded-xl bg-white/5 border border-white/10 text-white placeholder:text-slate-400 outline-none focus:border-[#741917] focus:bg-white/10 text-xs sm:text-sm transition-all duration-300"
-                          />
-                        </div>
-
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                          <select
-                            name="propertyType"
-                            value={formData.propertyType}
-                            onChange={handleChange}
-                            className="h-10 sm:h-11 px-3 sm:px-4 rounded-lg sm:rounded-xl bg-white/5 border border-white/10 text-slate-300 outline-none focus:border-[#741917] focus:bg-white/10 text-xs sm:text-sm transition-all duration-300"
-                          >
-                            <option className="bg-slate-900 text-white" value="">Property Type</option>
-                            <option className="bg-slate-900 text-white" value="hotel">Hotel</option>
-                            <option className="bg-slate-900 text-white" value="resort">Resort</option>
-                            <option className="bg-slate-900 text-white" value="villa">Villa</option>
-                            <option className="bg-slate-900 text-white" value="homestay">Homestay</option>
-                          </select>
-
-                          <select
-                            name="rooms"
-                            value={formData.rooms}
-                            onChange={handleChange}
-                            className="h-10 sm:h-11 px-3 sm:px-4 rounded-lg sm:rounded-xl bg-white/5 border border-white/10 text-slate-300 outline-none focus:border-[#741917] focus:bg-white/10 text-xs sm:text-sm transition-all duration-300"
-                          >
-                            <option className="bg-slate-900 text-white" value="">Number of Rooms</option>
-                            <option className="bg-slate-900 text-white" value="1-20">1-20</option>
-                            <option className="bg-slate-900 text-white" value="21-50">21-50</option>
-                            <option className="bg-slate-900 text-white" value="51-100">51-100</option>
-                            <option className="bg-slate-900 text-white" value="100+">100+</option>
-                          </select>
-                        </div>
-
-                        <textarea
-                          name="message"
-                          value={formData.message}
-                          onChange={handleChange}
-                          rows={3}
-                          placeholder="Tell us your biggest operational challenge..."
-                          className="
-                            w-full
-                            p-3 sm:p-4
-                            rounded-lg sm:rounded-xl
-                            bg-white/5
-                            border border-white/10
-                            text-white
-                            placeholder:text-slate-400
-                            resize-none
-                            outline-none
-                            focus:border-[#741917]
-                            focus:bg-white/10
-                            text-xs sm:text-sm
-                            transition-all
-                            duration-300
-                          "
-                        />
 
                         {/* Benefits */}
-                        <div className="grid grid-cols-2 gap-2">
+                        <div className="grid grid-cols-2 gap-2 mt-3">
                           {[
                             "✓ Free Consultation",
                             "✓ Custom Walkthrough",
@@ -302,28 +305,27 @@ export default function ContactPage() {
                             relative
                             overflow-hidden
                             group
+                            mt-3
                           "
                         >
                           <span className="relative z-10">Schedule My Demo</span>
                           <span className="absolute inset-0 bg-gradient-to-r from-[#5f1412] to-[#4a0f0e] opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                         </button>
 
-                        <p className="text-center text-[8px] sm:text-[10px] text-slate-400">
+                        <p className="text-center text-[8px] sm:text-[10px] text-slate-400 mt-2">
                           By submitting this form, you agree to receive communications
                           about Blackstone AI products and services.
                         </p>
 
                       </form>
-
-                      
                     </div>
                   </div>
 
                   {/* RIGHT SIDE - Map & Address Info */}
-                  <div className="space-y-4 sm:space-y-5">
+                  <div className="flex flex-col space-y-4 sm:space-y-5">
                     {/* Map Section */}
                     <div
-                      className="relative rounded-[24px] sm:rounded-[28px] lg:rounded-[32px] overflow-hidden h-[250px] sm:h-[300px] border border-[#F2E8DE] shadow-sm"
+                      className="relative rounded-[24px] sm:rounded-[28px] lg:rounded-[32px] overflow-hidden h-[250px] sm:h-[280px] lg:h-[300px] border border-[#F2E8DE] shadow-sm flex-shrink-0"
                       style={{
                         opacity: isVisible ? 1 : 0,
                         transform: isVisible ? 'translateY(0)' : 'translateY(30px)',
@@ -347,7 +349,7 @@ export default function ContactPage() {
                     </div>
 
                     {/* Address & Contact Info Cards */}
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 flex-shrink-0">
                       {/* Address Card */}
                       <div
                         className="bg-white rounded-[20px] sm:rounded-[24px] p-4 sm:p-5 border border-[#F2E8DE] shadow-sm hover:shadow-md transition-all duration-300 hover:border-[#741917]/30"
@@ -433,33 +435,34 @@ export default function ContactPage() {
                       </div>
                     </div>
 
-                    {/* Quick Contact Feature Cards */}
-                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    {/* Quick Contact Feature Cards - BIGGER */}
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 flex-1">
                       {[
-                        { icon: Headphones, label: "24/7 Support", desc: "Always here to help" },
-                        { icon: Zap, label: "Fast Response", desc: "Under 2 hours" },
-                        { icon: Users, label: "Expert Team", desc: "Hospitality pros" },
+                        { icon: Headphones, label: "24/7 Support", desc: "Always here to help", bg: "from-[#741917]/10 to-[#741917]/5" },
+                        { icon: Zap, label: "Fast Response", desc: "Under 2 hours", bg: "from-[#741917]/10 to-[#741917]/5" },
+                        { icon: Users, label: "Expert Team", desc: "Hospitality pros", bg: "from-[#741917]/10 to-[#741917]/5" },
                       ].map((item, index) => {
                         const Icon = item.icon;
                         return (
                           <div
                             key={item.label}
-                            className="bg-white rounded-[16px] p-3 sm:p-4 border border-[#F2E8DE] text-center hover:border-[#741917]/30 transition-all duration-300 hover:shadow-md"
+                            className="bg-white rounded-[16px] sm:rounded-[20px] p-4 sm:p-5 lg:p-6 border border-[#F2E8DE] text-center hover:border-[#741917]/30 transition-all duration-300 hover:shadow-lg hover:-translate-y-1 flex flex-col items-center justify-center"
                             style={{
                               opacity: isVisible ? 1 : 0,
                               transform: isVisible ? 'translateY(0)' : 'translateY(20px)',
                               transition: `opacity 0.5s ease ${0.4 + index * 0.1}s, transform 0.5s ease ${0.4 + index * 0.1}s`,
                             }}
                           >
-                            <div className="w-8 h-8 rounded-full bg-[#741917]/10 flex items-center justify-center mx-auto mb-2">
-                              <Icon size={15} className="text-[#741917]" />
+                            <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-gradient-to-br from-[#741917]/15 to-[#741917]/5 flex items-center justify-center mb-3">
+                              <Icon size={22} className="text-[#741917]" />
                             </div>
-                            <h4 className="font-semibold text-[#2D241D] text-xs sm:text-sm">
+                            <h4 className="font-semibold text-[#2D241D] text-sm sm:text-base">
                               {item.label}
                             </h4>
-                            <p className="text-[10px] sm:text-xs text-[#8C8178] mt-0.5">
+                            <p className="text-[11px] sm:text-sm text-[#8C8178] mt-1">
                               {item.desc}
                             </p>
+                            <div className="mt-2 w-8 h-0.5 rounded-full bg-[#741917]/20" />
                           </div>
                         );
                       })}
@@ -471,7 +474,6 @@ export default function ContactPage() {
           </div>
         </section>
       </div>
-
 
       <Footer />
     </main>

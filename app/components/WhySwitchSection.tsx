@@ -660,16 +660,16 @@ export default function PlatformAdvantage() {
         }`}
       >
         <div className="inline-block mb-6 sm:mb-8 relative">
-          <span className="inline-block text-[8px] sm:text-[10px] font-bold tracking-[0.2em] uppercase text-white px-3 sm:px-6 py-1.5 sm:py-2 bg-[#741917] rounded-lg shadow-lg shadow-indigo-500/25 relative">
+          <span className="inline-block text-[8px] sm:text-[10px] font-bold tracking-[0.2em] uppercase text-white px-3 sm:px-6 py-1.5 sm:py-2 bg-[#741917] rounded-lg shadow-lg shadow-amber-500/25 relative">
             The Blackstone AI Advantage
             <span className="absolute -top-1 -right-1 w-3 h-3 sm:w-4 sm:h-4 bg-white/20 backdrop-blur-sm rounded-tr-lg rounded-bl-lg" />
             <span className="absolute -bottom-1 -left-1 w-3 h-3 sm:w-4 sm:h-4 bg-white/20 backdrop-blur-sm rounded-bl-lg rounded-tr-lg" />
           </span>
         </div>
-        <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 tracking-tight">
-          Built for What's Next
+        <h2 className="text-2xl sm:text-3xl lg:text-4xl xl:text-5xl font-black leading-[1.1] tracking-tight text-slate-900">
+          Built For What's Next
         </h2>
-        <p className="text-md sm:text-md text-gray-500 max-w-3xl mx-auto mt-2 sm:mt-3 px-2">
+        <p className="text-sm sm:text-md md:text-xl text-slate-700 leading-relaxed px-3 sm:px-4 max-w-5xl mx-auto mt-2 sm:mt-3">
           Most platforms are built for the past. Blackstone AI is your intelligent growth engine for the future.
         </p>
       </div>

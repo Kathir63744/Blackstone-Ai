@@ -65,6 +65,8 @@ const metrics = [
   },
 ];
 
+// Updated sequence to start from left top (index 0) and go clockwise
+// 0 (left top) -> 1 (right top) -> 2 (right bottom) -> 3 (left bottom)
 const CLOCKWISE_SEQUENCE = [0, 1, 3, 2];
 
 // More reliable logo sources
@@ -319,7 +321,7 @@ export default function ImpactResults() {
 
         {/* Header */}
         <div className="text-center mt-10 sm:mt-14 py-4 sm:py-6">
-          <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-extrabold text-slate-900 leading-tight">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-extrabold text-slate-900 ">
             Real Impact.
             <span
               className="block bg-clip-text text-transparent"
@@ -328,11 +330,8 @@ export default function ImpactResults() {
               Measurable Results.
             </span>
           </h2>
-          <div
-            className="mx-auto mt-4 h-[3px] w-16 rounded-full"
-            style={{ background: `linear-gradient(to right, ${BRAND}, ${BRAND_LIGHT})` }}
-          />
-          <p className="mt-4 text-sm sm:text-base text-slate-600 max-w-2xl mx-auto">
+          
+          <p className="mt-4 text-sm sm:text-md md:text-xl text-slate-700 leading-relaxed px-3 sm:px-4 max-w-3xl mx-auto">
             See how Zotal AI transforms hotel operations with measurable outcomes
           </p>
         </div>
@@ -438,8 +437,9 @@ export default function ImpactResults() {
                   cy={RING_CY}
                   r={RING_RADIUS}
                   fill="none"
-                  stroke="#e2e8f0"
+                  stroke="#000000" // Changed from #e2e8f0 to black
                   strokeWidth="4"
+                  opacity="0.3" // Added opacity for subtle look
                 />
                 <circle
                   cx={RING_CX}

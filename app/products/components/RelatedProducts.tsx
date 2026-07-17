@@ -22,7 +22,7 @@ export default function RelatedProducts({
   }
 
   return (
-    <section className="py-24 bg-slate-50">
+    <section className="py-14 bg-slate-50">
       <div className="max-w-7xl mx-auto px-6 lg:px-10">
         <div className="flex items-center justify-between mb-12">
           <div>

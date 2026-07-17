@@ -98,8 +98,10 @@ export default function ProductKeyPoints({ product }: ProductKeyPointsProps) {
     const ry = 46;
     const x = HUB.x + rx * Math.cos(rad);
     const y = HUB.y - ry * Math.sin(rad);
-    const tailDeg =
-      (Math.atan2((HUB.y - y) * 1.4, HUB.x - x) * 180) / Math.PI;
+    // Round to 2 decimal places to prevent hydration mismatches
+    const tailDeg = Math.round(
+      (Math.atan2((HUB.y - y) * 1.4, HUB.x - x) * 180) / Math.PI * 100
+    ) / 100;
 
     const words = point.split(" ");
     const title = words.slice(0, 3).join(" ");
@@ -128,6 +130,27 @@ export default function ProductKeyPoints({ product }: ProductKeyPointsProps) {
 
   const activeTabItem = suitableForItems[activeTab] ?? suitableForItems[0];
   const ActiveIcon = icons[activeTab % icons.length];
+
+  // ─── Badge component with theme color ────────────────────────────
+  const ThemeBadge = ({ text }: { text: string }) => (
+    <div className="inline-block mb-3 sm:mb-4 md:mb-5 relative">
+      <span
+        className="inline-block text-[10px] sm:text-[8px] md:text-[10px] font-bold tracking-[0.2em] uppercase text-white px-4 sm:px-4 md:px-6 py-1.5 sm:py-1.5 md:py-2 rounded-lg shadow-lg relative"
+        style={{
+          backgroundColor: primaryColor,
+          boxShadow: `0 8px 20px -8px ${primaryColor}60`,
+        }}
+      >
+        {text}
+        <span
+          className="absolute -top-1 -right-1 w-3 h-3 sm:w-3 sm:h-3 md:w-4 md:h-4 bg-white/20 backdrop-blur-sm rounded-tr-lg rounded-bl-lg"
+        />
+        <span
+          className="absolute -bottom-1 -left-1 w-3 h-3 sm:w-3 sm:h-3 md:w-4 md:h-4 bg-white/20 backdrop-blur-sm rounded-bl-lg rounded-tr-lg"
+        />
+      </span>
+    </div>
+  );
 
   return (
     <section
@@ -170,16 +193,8 @@ export default function ProductKeyPoints({ product }: ProductKeyPointsProps) {
           className="text-center mb-10 md:mb-16"
         >
           <motion.div variants={itemVariants}>
-            <span
-              className="inline-block text-xs font-semibold uppercase tracking-[0.2em] px-4 py-2 rounded-full"
-              style={{
-                color: primaryColor,
-                background: `${primaryColor}08`,
-                border: `1px solid ${primaryColor}12`,
-              }}
-            >
-              Why Choose This
-            </span>
+            {/* Theme-based badge */}
+            <ThemeBadge text="Why Choose This" />
           </motion.div>
           <motion.h2
             variants={itemVariants}
@@ -274,15 +289,10 @@ export default function ProductKeyPoints({ product }: ProductKeyPointsProps) {
               const isHovered = hoveredStep === b.index;
               
               // Determine where to place the description based on position
-              // Top bubbles: description above
-              // Bottom bubbles: description below
-              // Left bubbles: description to the left
-              // Right bubbles: description to the right
               const getDescriptionStyle = () => {
                 const x = b.x;
                 const y = b.y;
                 
-                // Determine position relative to center
                 const isTop = y < 50;
                 const isBottom = y > 70;
                 const isLeft = x < 35;
@@ -297,7 +307,6 @@ export default function ProductKeyPoints({ product }: ProductKeyPointsProps) {
                 } else if (isRight) {
                   return { left: "calc(100% + 30px)", top: "50%", transform: "translateY(-50%)" };
                 } else {
-                  // Default to right for middle positions
                   return { left: "calc(100% + 30px)", top: "50%", transform: "translateY(-50%)" };
                 }
               };
@@ -340,11 +349,11 @@ export default function ProductKeyPoints({ product }: ProductKeyPointsProps) {
                         delay: b.index * 0.45,
                       }}
                     >
-                      {/* Gray tail pointing to the hub */}
+                      {/* Gray tail pointing to the hub - using string interpolation for fixed precision */}
                       <div
                         className="absolute left-1/2 top-1/2 w-0 h-0 pointer-events-none"
                         style={{
-                          transform: `translate(-50%, -50%) rotate(${b.tailDeg}deg) translateX(74px)`,
+                          transform: `translate(-50%, -50%) rotate(${b.tailDeg.toFixed(2)}deg) translateX(74px)`,
                           borderTop: "11px solid transparent",
                           borderBottom: "11px solid transparent",
                           borderLeft: "26px solid #C7C9CF",
@@ -408,7 +417,6 @@ export default function ProductKeyPoints({ product }: ProductKeyPointsProps) {
                               <div
                                 className="absolute w-0 h-0"
                                 style={{
-                                  // Position arrow based on where the description is
                                   ...(descriptionStyle.left && {
                                     left: "-8px",
                                     top: "50%",
@@ -531,37 +539,30 @@ export default function ProductKeyPoints({ product }: ProductKeyPointsProps) {
         </div>
 
         {/* ══════════════════════════════════════════════════════════
-            "PERFECT FOR" — BIG CARD-TAB DESIGN
+            "PERFECT FOR" — BIGGER, BRIGHTER CARDS
         ══════════════════════════════════════════════════════════ */}
         <motion.div
           initial={{ opacity: 0, y: 40 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6, delay: 0.5 }}
-          className="mt-24 max-w-5xl mx-auto"
+          className="mt-4 max-w-6xl mx-auto"
         >
-          {/* Panel header — big and centered */}
-          <div className="text-center mb-10">
-            <div className="inline-flex items-center gap-3">
-              <div
-                className="p-2.5 rounded-xl"
-                style={{ background: `${primaryColor}10` }}
-              >
-                <Gem size={22} style={{ color: primaryColor }} />
-              </div>
-              <h3 className="text-3xl md:text-4xl font-bold text-[#1a1a1a] tracking-[-0.02em]">
-                Perfect For
-              </h3>
-            </div>
-            <p className="mt-3 text-base md:text-lg text-[#5a5248] font-light">
+          {/* Panel header — bigger and more prominent */}
+          <div className="text-center mb-12">
+            <ThemeBadge text="Perfect For" />
+            <h3 className="text-4xl md:text-5xl font-bold text-[#1a1a1a] tracking-[-0.02em] mt-2">
+              Choose Your Solution
+            </h3>
+            <p className="mt-4 text-lg md:text-xl text-[#5a5248] font-light">
               Pick a use case to see how it fits
             </p>
           </div>
 
-          {/* ── Big numbered TAB CARDS ── */}
+          {/* ── Bigger, Brighter TAB CARDS ── */}
           <div
-            className="grid gap-4"
+            className="grid gap-5"
             style={{
-              gridTemplateColumns: `repeat(auto-fit, minmax(160px, 1fr))`,
+              gridTemplateColumns: `repeat(auto-fit, minmax(200px, 1fr))`,
             }}
           >
             {suitableForItems.map((item, index) => {
@@ -574,33 +575,47 @@ export default function ProductKeyPoints({ product }: ProductKeyPointsProps) {
                   initial={{ opacity: 0, y: 24 }}
                   animate={isInView ? { opacity: 1, y: 0 } : {}}
                   transition={{ duration: 0.45, delay: 0.6 + index * 0.08 }}
-                  whileHover={{ y: -5 }}
-                  whileTap={{ scale: 0.98 }}
-                  className="relative text-left p-5 md:p-6 rounded-2xl border transition-all duration-300 overflow-hidden"
+                  whileHover={{ 
+                    y: -8, 
+                    scale: 1.03,
+                    transition: { duration: 0.2 } 
+                  }}
+                  whileTap={{ scale: 0.97 }}
+                  className="relative text-left p-6 md:p-8 rounded-2xl border-2 transition-all duration-300 overflow-hidden"
                   style={{
                     background: isActive
-                      ? `linear-gradient(140deg, ${primaryColor}, ${primaryColor}D0)`
-                      : "rgba(255,255,255,0.75)",
+                      ? `linear-gradient(145deg, ${primaryColor}, ${primaryColor}E0)`
+                      : "rgba(255,255,255,0.8)",
                     borderColor: isActive
                       ? "transparent"
-                      : `${primaryColor}15`,
+                      : `${primaryColor}20`,
                     boxShadow: isActive
-                      ? `0 20px 45px -14px ${primaryColor}65`
-                      : `0 6px 20px -10px ${primaryColor}20`,
+                      ? `0 24px 60px -16px ${primaryColor}70, inset 0 1px 0 rgba(255,255,255,0.2)`
+                      : `0 8px 30px -12px ${primaryColor}20`,
                   }}
                 >
-                  {/* Big index number */}
-                  <div className="flex items-start justify-between mb-4">
-                    <span
-                      className="text-4xl md:text-5xl font-bold leading-none tracking-[-0.03em]"
+                  {/* Glow effect for active card */}
+                  {isActive && (
+                    <div
+                      className="absolute inset-0 pointer-events-none"
                       style={{
-                        color: isActive ? "rgba(255,255,255,0.95)" : `${primaryColor}30`,
+                        background: `radial-gradient(circle at 30% 20%, rgba(255,255,255,0.25), transparent 70%)`,
+                      }}
+                    />
+                  )}
+
+                  {/* Big index number */}
+                  <div className="flex items-start justify-between mb-5">
+                    <span
+                      className="text-5xl md:text-6xl font-bold leading-none tracking-[-0.03em]"
+                      style={{
+                        color: isActive ? "rgba(255,255,255,0.95)" : `${primaryColor}25`,
                       }}
                     >
                       {String(index + 1).padStart(2, "0")}
                     </span>
                     <div
-                      className="p-2 rounded-xl"
+                      className="p-3 rounded-xl"
                       style={{
                         background: isActive
                           ? "rgba(255,255,255,0.2)"
@@ -608,28 +623,47 @@ export default function ProductKeyPoints({ product }: ProductKeyPointsProps) {
                       }}
                     >
                       <TabIcon
-                        size={18}
+                        size={22}
                         style={{
                           color: isActive ? "#ffffff" : primaryColor,
                         }}
+                        strokeWidth={isActive ? 2 : 1.75}
                       />
                     </div>
                   </div>
 
-                  {/* Big clear label */}
+                  {/* Bigger, brighter label */}
                   <span
-                    className="block text-lg md:text-xl font-bold leading-snug tracking-[-0.01em]"
-                    style={{ color: isActive ? "#ffffff" : "#1a1a1a" }}
+                    className="block text-2xl md:text-3xl font-bold leading-snug tracking-[-0.01em]"
+                    style={{ 
+                      color: isActive ? "#ffffff" : "#1a1a1a",
+                      textShadow: isActive ? "0 2px 20px rgba(0,0,0,0.1)" : "none"
+                    }}
                   >
                     {item}
                   </span>
 
-                  {/* Active underline indicator */}
+                  {/* Subtitle for active card */}
+                  {isActive && (
+                    <motion.div
+                      initial={{ opacity: 0, y: 10 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.3, delay: 0.1 }}
+                      className="mt-3"
+                    >
+                      <span className="inline-flex items-center gap-2 text-white/85 text-sm font-medium">
+                        <CircleCheck size={16} />
+                        Active Selection
+                      </span>
+                    </motion.div>
+                  )}
+
+                  {/* Active indicator bar */}
                   {isActive && (
                     <motion.div
                       layoutId="perfectForActiveBar"
-                      className="absolute bottom-0 left-0 right-0 h-1.5"
-                      style={{ background: "rgba(255,255,255,0.85)" }}
+                      className="absolute bottom-0 left-0 right-0 h-2"
+                      style={{ background: "rgba(255,255,255,0.3)" }}
                       transition={{
                         type: "spring",
                         stiffness: 300,
@@ -642,101 +676,107 @@ export default function ProductKeyPoints({ product }: ProductKeyPointsProps) {
             })}
           </div>
 
-          {/* ── Detail panel with BIG typography ── */}
-          <div className="mt-8">
+          {/* ── BIGGER Detail panel with bright typography ── */}
+          <div className="mt-10">
             <AnimatePresence mode="wait">
               <motion.div
                 key={activeTab}
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: 24 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -14 }}
-                transition={{ duration: 0.3, ease: "easeOut" }}
+                exit={{ opacity: 0, y: -16 }}
+                transition={{ duration: 0.35, ease: "easeOut" }}
               >
                 <div
-                  className="relative p-8 md:p-12 rounded-[2rem] bg-white/75 backdrop-blur-xl border shadow-2xl overflow-hidden"
+                  className="relative p-10 md:p-14 rounded-[2.5rem] bg-white/80 backdrop-blur-xl border-2 shadow-2xl overflow-hidden"
                   style={{
-                    borderColor: `${primaryColor}12`,
-                    boxShadow: `0 24px 70px -22px ${primaryColor}25`,
-                    background: `linear-gradient(135deg, rgba(255,255,255,0.9), ${primaryColor}05)`,
+                    borderColor: `${primaryColor}15`,
+                    boxShadow: `0 32px 80px -24px ${primaryColor}30`,
+                    background: `linear-gradient(145deg, rgba(255,255,255,0.95), ${primaryColor}06)`,
                   }}
                 >
+                  {/* Top accent bar - brighter */}
                   <div
-                    className="absolute top-0 left-0 right-0 h-1.5"
+                    className="absolute top-0 left-0 right-0 h-2"
                     style={{
-                      background: `linear-gradient(90deg, ${primaryColor}, ${primaryColor}40, transparent)`,
+                      background: `linear-gradient(90deg, ${primaryColor}, ${primaryColor}60, ${primaryColor}20, transparent)`,
                     }}
                   />
-                  {/* Giant watermark number */}
+                  
+                  {/* Giant watermark number - more prominent */}
                   <span
-                    className="absolute -top-6 right-6 text-[120px] md:text-[160px] font-bold leading-none pointer-events-none select-none"
+                    className="absolute -top-8 right-8 text-[140px] md:text-[180px] font-bold leading-none pointer-events-none select-none"
                     style={{ color: `${primaryColor}08` }}
                   >
                     {String(activeTab + 1).padStart(2, "0")}
                   </span>
 
-                  <div className="relative grid md:grid-cols-2 gap-10 items-center">
-                    {/* Left: active use case — big fonts */}
+                  <div className="relative grid md:grid-cols-2 gap-12 items-center">
+                    {/* Left: active use case — bigger fonts */}
                     <div>
-                      <div className="flex items-center gap-4 mb-5">
+                      <div className="flex items-center gap-5 mb-6">
                         <div
-                          className="w-16 h-16 rounded-2xl flex items-center justify-center"
+                          className="w-20 h-20 rounded-2xl flex items-center justify-center shadow-lg"
                           style={{
-                            background: `${primaryColor}10`,
-                            color: primaryColor,
+                            background: `linear-gradient(145deg, ${primaryColor}, ${primaryColor}E0)`,
+                            color: "white",
+                            boxShadow: `0 12px 40px -12px ${primaryColor}50`,
                           }}
                         >
-                          <ActiveIcon size={30} strokeWidth={1.75} />
+                          <ActiveIcon size={36} strokeWidth={1.75} />
                         </div>
                         <div>
-                          <h4 className="text-2xl md:text-3xl font-bold text-[#1a1a1a] tracking-[-0.02em] leading-tight">
+                          <h4 className="text-3xl md:text-4xl font-bold text-[#1a1a1a] tracking-[-0.02em] leading-tight">
                             {activeTabItem}
                           </h4>
-                          <div className="flex items-center gap-2 mt-1.5">
+                          <div className="flex items-center gap-2 mt-2">
                             <CircleCheck
-                              size={16}
+                              size={18}
                               style={{ color: primaryColor }}
                             />
-                            <span className="text-sm font-medium text-[#5a5248]">
-                              Verified ideal fit
+                            <span className="text-base font-semibold text-[#5a5248]">
+                              Verified Perfect Fit
                             </span>
                           </div>
                         </div>
                       </div>
-                      <p className="text-base md:text-lg text-[#5a5248] leading-relaxed">
+                      
+                      <p className="text-lg md:text-xl text-[#5a5248] leading-relaxed font-light">
                         {product.title} is purpose-built for{" "}
-                        {String(activeTabItem).toLowerCase()} — every step of
-                        the growth path above applies directly to this use
-                        case.
+                        <span className="font-semibold text-[#1a1a1a]">
+                          {String(activeTabItem).toLowerCase()}
+                        </span> 
+                        — every step of the growth path above applies directly 
+                        to this use case with maximum efficiency.
                       </p>
 
                       <div
-                        className="mt-6 inline-flex items-center gap-3 px-4 py-3 rounded-xl bg-white/70 backdrop-blur-sm border"
-                        style={{ borderColor: `${primaryColor}10` }}
+                        className="mt-8 inline-flex items-center gap-4 px-6 py-4 rounded-xl bg-white/80 backdrop-blur-sm border-2"
+                        style={{ borderColor: `${primaryColor}15` }}
                       >
                         <div
-                          className="w-2.5 h-2.5 rounded-full animate-pulse"
+                          className="w-3 h-3 rounded-full animate-pulse"
                           style={{ background: primaryColor }}
                         />
-                        <span className="text-sm font-semibold text-[#1a1a1a]">
+                        <span className="text-base font-bold text-[#1a1a1a]">
                           Active
                         </span>
-                        <Activity size={15} style={{ color: primaryColor }} />
-                        <span className="text-sm text-[#5a5248]">Live</span>
+                        <Activity size={18} style={{ color: primaryColor }} />
+                        <span className="text-base text-[#5a5248] font-medium">Live</span>
                         <ArrowRight
-                          size={16}
+                          size={20}
                           style={{ color: primaryColor }}
                         />
                       </div>
                     </div>
 
-                    {/* Right: stats + progress — big numbers */}
+                    {/* Right: stats + progress — bigger numbers */}
                     <div>
-                      <div className="grid grid-cols-3 gap-4 mb-8">
+                      <div className="grid grid-cols-3 gap-5 mb-10">
                         {stats.map((stat, index) => (
                           <motion.div
                             key={index}
-                            className="text-center p-4 rounded-2xl bg-white/70 backdrop-blur-sm border"
-                            style={{ borderColor: `${primaryColor}0A` }}
+                            className="text-center p-5 rounded-2xl bg-white/80 backdrop-blur-sm border-2"
+                            style={{ borderColor: `${primaryColor}10` }}
                             initial={{ opacity: 0, scale: 0.9 }}
                             animate={{ opacity: 1, scale: 1 }}
                             transition={{
@@ -745,31 +785,31 @@ export default function ProductKeyPoints({ product }: ProductKeyPointsProps) {
                             }}
                           >
                             <div
-                              className="text-2xl md:text-[28px] font-bold tracking-[-0.02em]"
+                              className="text-3xl md:text-4xl font-extrabold tracking-[-0.02em]"
                               style={{ color: primaryColor }}
                             >
                               {stat.value}
                             </div>
-                            <div className="text-xs text-[#5a5248] mt-1">
+                            <div className="text-sm font-medium text-[#5a5248] mt-1.5">
                               {stat.label}
                             </div>
                           </motion.div>
                         ))}
                       </div>
 
-                      <div className="space-y-3">
-                        <div className="flex justify-between text-sm md:text-base">
-                          <span className="text-[#5a5248] font-medium">
+                      <div className="space-y-4">
+                        <div className="flex justify-between text-base md:text-lg">
+                          <span className="text-[#5a5248] font-semibold">
                             Adoption Rate
                           </span>
                           <span
-                            className="font-bold"
+                            className="font-extrabold text-xl"
                             style={{ color: primaryColor }}
                           >
                             87%
                           </span>
                         </div>
-                        <div className="w-full h-2.5 rounded-full bg-gray-100 overflow-hidden">
+                        <div className="w-full h-3 rounded-full bg-gray-100 overflow-hidden">
                           <motion.div
                             className="h-full rounded-full"
                             style={{
@@ -780,18 +820,19 @@ export default function ProductKeyPoints({ product }: ProductKeyPointsProps) {
                             transition={{ duration: 0.9, delay: 0.2 }}
                           />
                         </div>
-                        <div className="flex justify-between text-sm md:text-base pt-2">
-                          <span className="text-[#5a5248] font-medium">
+                        
+                        <div className="flex justify-between text-base md:text-lg pt-3">
+                          <span className="text-[#5a5248] font-semibold">
                             Satisfaction
                           </span>
                           <span
-                            className="font-bold"
+                            className="font-extrabold text-xl"
                             style={{ color: primaryColor }}
                           >
                             94%
                           </span>
                         </div>
-                        <div className="w-full h-2.5 rounded-full bg-gray-100 overflow-hidden">
+                        <div className="w-full h-3 rounded-full bg-gray-100 overflow-hidden">
                           <motion.div
                             className="h-full rounded-full"
                             style={{
@@ -816,7 +857,7 @@ export default function ProductKeyPoints({ product }: ProductKeyPointsProps) {
           variants={containerVariants}
           initial="hidden"
           animate={isInView ? "visible" : "hidden"}
-          className="mt-16 grid grid-cols-1 md:grid-cols-3 gap-4 max-w-3xl mx-auto"
+          className="mt-16 grid grid-cols-1 md:grid-cols-3 gap-5 max-w-4xl mx-auto"
         >
           {[
             { label: "99.9%", sub: "Uptime Guaranteed", icon: Award },
@@ -826,30 +867,63 @@ export default function ProductKeyPoints({ product }: ProductKeyPointsProps) {
             <motion.div
               key={index}
               variants={itemVariants}
-              whileHover={{ y: -4, scale: 1.02, transition: { duration: 0.2 } }}
+              whileHover={{ 
+                y: -6, 
+                scale: 1.03, 
+                transition: { duration: 0.2 } 
+              }}
               className="group"
             >
               <div
-                className="relative p-5 rounded-2xl bg-white/60 backdrop-blur-sm border shadow-sm hover:shadow-xl transition-all duration-300 text-center"
+                className="relative p-6 md:p-7 rounded-2xl border shadow-md hover:shadow-xl transition-all duration-300 text-center"
                 style={{
-                  borderColor: `${primaryColor}10`,
-                  background: `${primaryColor}02`,
+                  borderColor: `${primaryColor}15`,
+                  background: `linear-gradient(145deg, rgba(255,255,255,0.85), ${primaryColor}03)`,
+                  backdropFilter: "blur(8px)",
                 }}
               >
-                <div className="flex items-center justify-center gap-2 mb-1">
+                {/* Subtle hover glow */}
+                <div
+                  className="absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"
+                  style={{
+                    background: `radial-gradient(circle at center, ${primaryColor}06, transparent 70%)`,
+                  }}
+                />
+                
+                {/* Icon with background */}
+                <div
+                  className="flex items-center justify-center w-12 h-12 mx-auto mb-3 rounded-xl"
+                  style={{
+                    background: `${primaryColor}08`,
+                  }}
+                >
                   <item.icon
-                    size={16}
+                    size={24}
                     style={{ color: primaryColor }}
-                    className="opacity-60"
+                    strokeWidth={2}
                   />
-                  <div
-                    className="text-xl font-bold"
-                    style={{ color: primaryColor }}
-                  >
-                    {item.label}
-                  </div>
                 </div>
-                <div className="text-xs text-[#5a5248]">{item.sub}</div>
+                
+                {/* Label - medium size */}
+                <div
+                  className="text-3xl md:text-4xl font-bold tracking-[-0.02em]"
+                  style={{ color: primaryColor }}
+                >
+                  {item.label}
+                </div>
+                
+                {/* Subtitle - medium size */}
+                <div className="text-sm md:text-base font-medium text-[#5a5248] mt-1.5">
+                  {item.sub}
+                </div>
+                
+                {/* Decorative bottom line on hover */}
+                <div
+                  className="absolute bottom-0 left-1/2 -translate-x-1/2 w-0 group-hover:w-3/4 h-0.5 rounded-full transition-all duration-300"
+                  style={{
+                    background: primaryColor,
+                  }}
+                />
               </div>
             </motion.div>
           ))}

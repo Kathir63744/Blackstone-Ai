@@ -198,30 +198,7 @@ export default function PlatformSolutions() {
     image: s.image,
   }));
 
-  const renderNavbar = () => (
-    <nav className="flex items-center justify-between px-5 sm:px-10 py-5">
-      <div className="flex items-center gap-2">
-        <Sparkles size={20} className="text-slate-900" strokeWidth={2.5} />
-        <span className="text-[17px] font-extrabold text-slate-900 tracking-tight">Blackstone</span>
-      </div>
 
-      <div className="hidden md:flex items-center gap-9 text-[13.5px] font-semibold text-slate-700">
-        <a href="#" className="hover:text-slate-900 transition-colors">Solutions</a>
-        <a href="#" className="hover:text-slate-900 transition-colors">Pricing</a>
-        <a href="#" className="hover:text-slate-900 transition-colors">Use Cases</a>
-        <a href="#" className="hover:text-slate-900 transition-colors">Contact</a>
-      </div>
-
-      <div className="flex items-center gap-2">
-        <button className="px-4 py-2 rounded-full bg-white text-[13px] font-bold text-slate-800 shadow-sm border border-slate-200">
-          Log in
-        </button>
-        <button className="px-4 py-2 rounded-full bg-slate-800 text-white text-[13px] font-bold hover:bg-slate-900 transition-colors">
-          Sign up
-        </button>
-      </div>
-    </nav>
-  );
 
   // ============================================
   // PLATFORM SHOWCASE — replaces the six hero cards.
@@ -334,8 +311,7 @@ export default function PlatformSolutions() {
   );
 
   // ============================================
-  // STICKY SCROLL SHOWCASE - FIXED VERSION
-  // Each section now properly fills the viewport
+  // STICKY SCROLL SHOWCASE - FULLY RESPONSIVE
   // ============================================
   const StickyPropertyShowcase = () => {
     const trackRef = useRef<HTMLDivElement>(null);
@@ -348,7 +324,6 @@ export default function PlatformSolutions() {
 
     useEffect(() => {
       const unsubscribe = scrollYProgress.on("change", (v) => {
-        // More precise calculation with rounding
         const rawIdx = v * platformSections.length;
         const idx = Math.min(
           platformSections.length - 1,
@@ -392,7 +367,7 @@ export default function PlatformSolutions() {
                       </span>
                     </div>
 
-                    <h2 className="text-[40px] md:text-[52px] font-black text-slate-900 leading-[1.05] tracking-tight">
+                    <h2 className="text-[32px] sm:text-[40px] md:text-[46px] lg:text-[52px] font-black text-slate-900 leading-[1.05] tracking-tight">
                       {section.title}
                     </h2>
 
@@ -419,7 +394,7 @@ export default function PlatformSolutions() {
                         return (
                           <div key={idx} className="text-left">
                             <StatIcon size={17} className="mb-1.5 text-[#741917]" strokeWidth={2} />
-                            <div className="text-[22px] font-extrabold text-slate-900 leading-none">{stat.value}</div>
+                            <div className="text-[18px] sm:text-[20px] md:text-[22px] font-extrabold text-slate-900 leading-none">{stat.value}</div>
                             <div className="text-[11px] font-semibold text-slate-400 mt-1 uppercase tracking-wide">{stat.label}</div>
                           </div>
                         );
@@ -429,7 +404,7 @@ export default function PlatformSolutions() {
 
                   {/* Right Image */}
                   <div className="flex-1 w-full lg:w-1/2">
-                    <div className="relative w-full aspect-[4/3] lg:aspect-auto lg:h-[420px] rounded-[22px] overflow-hidden bg-slate-100 shadow-lg">
+                    <div className="relative w-full aspect-[4/3] lg:aspect-auto lg:h-[380px] xl:h-[420px] rounded-[22px] overflow-hidden bg-slate-100 shadow-lg">
                       <img
                         src={section.image}
                         alt={section.title}
@@ -465,11 +440,12 @@ export default function PlatformSolutions() {
 
   return (
     <main className="w-full">
+
       {renderHeroSection()}
 
       <section className="relative bg-[#FAF7F0]">
         <div className="max-w-3xl mx-auto px-5 sm:px-8 pt-12 sm:pt-16 pb-8 sm:pb-10 text-center">
-          <h2 className="text-[34px] sm:text-[44px] font-black text-slate-900 tracking-tight leading-[1.05]">
+          <h2 className="text-[28px] sm:text-[34px] md:text-[40px] lg:text-[44px] font-black text-slate-900 tracking-tight leading-[1.05]">
             Built for Every Property Type
           </h2>
 
