@@ -83,13 +83,17 @@ const useFadeInOnScroll = (threshold: number = 0.1) => {
 
 // ======================================================
 // DATA
+// NOTE: slugs here MUST match products/data/products.ts —
+// the card links are built from these. The first card was
+// "google-hotel-ads-booking" but the real product slug is
+// "google-hotel-ads", which is why its page 404'd.
 // ======================================================
 
 const products: Product[] = [
   {
     title: "Google Hotel Ads & Booking",
     subtitle: "INCREASE DIRECT BOOKINGS",
-    slug: "google-hotel-ads-booking",
+    slug: "google-hotel-ads",
     features: [
       "Commission-free reservations",
       "Google Hotel Ads visibility",
@@ -296,11 +300,11 @@ const trustItems: TrustItem[] = [
 ];
 
 // ======================================================
-// ICON MAP
+// ICON MAP — keys must match the slugs above
 // ======================================================
 
 const iconMap: Record<string, React.ElementType> = {
-  "google-hotel-ads-booking": Megaphone,
+  "google-hotel-ads": Megaphone,
   "hotel-website-development": Globe2,
   "channel-management-platform": Share2,
   "ai-dynamic-pricing-engine": TrendingUp,
@@ -463,6 +467,40 @@ const ServiceCell = ({ product, index, isDark }: {
   );
 };
 
+// Trust bar cell — extracted so the fade-in hook isn't called
+// inside a .map() callback (a React hooks-rules violation)
+const TrustCell = ({ item, index }: { item: TrustItem; index: number }) => {
+  const Icon = item.icon;
+  const { ref, isVisible } = useFadeInOnScroll(0.1);
+
+  return (
+    <div
+      ref={ref}
+      className={`group relative px-4 sm:px-5 md:px-6 py-5 sm:py-6 md:py-7 transition-all duration-700 ease-out hover:bg-white/5 ${
+        index > 0 ? 'border-l border-white/10' : ''
+      } ${index === 2 ? 'border-l md:border-l' : ''} ${
+        isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
+      }`}
+      style={{ transitionDelay: `${index * 100 + 50}ms` }}
+    >
+      <div className={`w-10 h-10 sm:w-12 sm:h-12 md:w-14 md:h-14 rounded-xl bg-gradient-to-br ${item.gradient} flex items-center justify-center shadow-lg mb-3 transition-transform duration-300 group-hover:scale-110`}>
+        <Icon className="w-5 h-5 sm:w-6 sm:h-6 md:w-7 md:h-7 text-white" strokeWidth={1.75} />
+      </div>
+      <h4 className="text-sm sm:text-base md:text-lg font-extrabold text-white mb-1">
+        {item.title}
+      </h4>
+      <p className="text-xs sm:text-sm text-gray-400 mb-2">
+        {item.description}
+      </p>
+      {item.highlight && (
+        <span className="inline-block text-[10px] sm:text-xs font-bold text-amber-400 tracking-wide">
+          {item.highlight}
+        </span>
+      )}
+    </div>
+  );
+};
+
 // ======================================================
 // MAIN COMPONENT
 // ======================================================
@@ -561,7 +599,7 @@ export default function CoreServicesShowcase() {
           <br />
           <span className="text-[#741917]">One Intelligent Platform.</span>
         </h2>
-        <p className="text-sm sm:text-md md:text-xl text-slate-700 leading-relaxed px-3 sm:px-4 py-3 sm:py-4 max-w-3xl mx-auto px-2">
+        <p className="text-sm sm:text-md md:text-xl text-slate-700 leading-relaxed px-3 sm:px-4 py-3 sm:py-4 max-w-3xl mx-auto">
           Discover the complete ecosystem powering modern hotels with Blackstone AI.
         </p>
       </div>
@@ -614,10 +652,11 @@ export default function CoreServicesShowcase() {
             </button>
           </div>
 
-          {/* Module cards */}
+          {/* Module cards — native Tailwind breakpoints (the old
+              styled-jsx xs: class was scoped and never applied) */}
           <div className={`transition-colors duration-300 ${isDark ? 'bg-gray-900' : 'bg-gray-50/60'}`}>
             <div className="p-4 sm:p-6 md:p-8">
-              <div className="grid grid-cols-1 xs:grid-cols-2 lg:grid-cols-4 gap-x-5 gap-y-8 md:gap-x-6 md:gap-y-9">
+              <div className="grid grid-cols-1 min-[480px]:grid-cols-2 lg:grid-cols-4 gap-x-5 gap-y-8 md:gap-x-6 md:gap-y-9">
                 {products.map((product, index) => (
                   <ServiceCell
                     key={product.slug ?? index}
@@ -635,49 +674,14 @@ export default function CoreServicesShowcase() {
       {/* Trust Bar */}
       <div className="mt-6 sm:mt-8 md:mt-10 rounded-2xl overflow-hidden shadow-xl shadow-amber-900/10">
         <div className="grid grid-cols-2 md:grid-cols-4 bg-gradient-to-br from-gray-900 to-gray-800">
-          {trustItems.map((item, index) => {
-            const Icon = item.icon;
-            const { ref, isVisible } = useFadeInOnScroll(0.1);
-
-            return (
-              <div
-                ref={ref}
-                key={index}
-                className={`group relative px-4 sm:px-5 md:px-6 py-5 sm:py-6 md:py-7 transition-all duration-700 ease-out hover:bg-white/5 ${
-                  index > 0 ? 'border-l border-white/10' : ''
-                } ${index === 2 ? 'border-l md:border-l' : ''} ${
-                  isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
-                }`}
-                style={{ transitionDelay: `${index * 100 + 50}ms` }}
-              >
-                <div className={`w-10 h-10 sm:w-12 sm:h-12 md:w-14 md:h-14 rounded-xl bg-gradient-to-br ${item.gradient} flex items-center justify-center shadow-lg mb-3 transition-transform duration-300 group-hover:scale-110`}>
-                  <Icon className="w-5 h-5 sm:w-6 sm:h-6 md:w-7 md:h-7 text-white" strokeWidth={1.75} />
-                </div>
-                <h4 className="text-sm sm:text-base md:text-lg font-extrabold text-white mb-1">
-                  {item.title}
-                </h4>
-                <p className="text-xs sm:text-sm text-gray-400 mb-2">
-                  {item.description}
-                </p>
-                {item.highlight && (
-                  <span className="inline-block text-[10px] sm:text-xs font-bold text-amber-400 tracking-wide">
-                    {item.highlight}
-                  </span>
-                )}
-              </div>
-            );
-          })}
+          {trustItems.map((item, index) => (
+            <TrustCell key={item.title} item={item} index={index} />
+          ))}
         </div>
         <div className="h-1 w-full bg-gradient-to-r from-amber-500 via-orange-500 to-amber-500" />
       </div>
 
       <style jsx>{`
-        @media (min-width: 480px) {
-          .xs\\:grid-cols-2 {
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-          }
-        }
-
         /* Line-clamp fallback */
         .line-clamp-2 {
           display: -webkit-box;
