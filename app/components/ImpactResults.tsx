@@ -71,45 +71,45 @@ const CLOCKWISE_SEQUENCE = [0, 1, 3, 2];
 
 // More reliable logo sources
 const brands = [
-  { 
-    name: "Google", 
+  {
+    name: "Google",
     logo: "https://upload.wikimedia.org/wikipedia/commons/2/2f/Google_2015_logo.svg",
-    color: "#4285F4" 
+    color: "#4285F4",
   },
-  { 
-    name: "Amazon", 
+  {
+    name: "Amazon",
     logo: "https://upload.wikimedia.org/wikipedia/commons/a/a9/Amazon_logo.svg",
-    color: "#FF9900" 
+    color: "#FF9900",
   },
-  { 
-    name: "Microsoft", 
+  {
+    name: "Microsoft",
     logo: "https://upload.wikimedia.org/wikipedia/commons/4/44/Microsoft_logo.svg",
-    color: "#00A4EF" 
+    color: "#00A4EF",
   },
-  { 
-    name: "Apple", 
+  {
+    name: "Apple",
     logo: "https://upload.wikimedia.org/wikipedia/commons/f/fa/Apple_logo_black.svg",
-    color: "#555555" 
+    color: "#555555",
   },
-  { 
-    name: "React", 
+  {
+    name: "React",
     logo: "https://upload.wikimedia.org/wikipedia/commons/a/a7/React-icon.svg",
-    color: "#61DAFB" 
+    color: "#61DAFB",
   },
-  { 
-    name: "Shopify", 
+  {
+    name: "Shopify",
     logo: "https://upload.wikimedia.org/wikipedia/commons/0/0e/Shopify_logo_2018.svg",
-    color: "#7AB55C" 
+    color: "#7AB55C",
   },
-  { 
-    name: "Stripe", 
+  {
+    name: "Stripe",
     logo: "https://upload.wikimedia.org/wikipedia/commons/b/ba/Stripe_Logo%2C_revised_2016.svg",
-    color: "#635BFF" 
+    color: "#635BFF",
   },
-  { 
-    name: "Slack", 
+  {
+    name: "Slack",
     logo: "https://upload.wikimedia.org/wikipedia/commons/d/d5/Slack_icon_2019.svg",
-    color: "#4A154B" 
+    color: "#4A154B",
   },
 ];
 
@@ -145,12 +145,15 @@ export default function ImpactResults() {
     };
   }, []);
 
-  const mobileRefs = metrics.map(() => useRef<HTMLDivElement>(null));
+  // Single ref array (avoids calling useRef inside a loop)
+  const mobileRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const [mobileVisible, setMobileVisible] = useState(metrics.map(() => false));
 
   useEffect(() => {
     const observers: IntersectionObserver[] = [];
     metrics.forEach((_, index) => {
+      const el = mobileRefs.current[index];
+      if (!el) return;
       const observer = new IntersectionObserver(
         ([entry]) => {
           if (entry.isIntersecting) {
@@ -164,14 +167,11 @@ export default function ImpactResults() {
         },
         { threshold: 0.1, rootMargin: "0px 0px -50px 0px" }
       );
-      if (mobileRefs[index].current) observer.observe(mobileRefs[index].current);
+      observer.observe(el);
       observers.push(observer);
     });
     return () => {
-      observers.forEach((observer, index) => {
-        if (mobileRefs[index].current) observer.unobserve(mobileRefs[index].current);
-        observer.disconnect();
-      });
+      observers.forEach((observer) => observer.disconnect());
     };
   }, []);
 
@@ -207,7 +207,7 @@ export default function ImpactResults() {
   const dashOffset = CIRCUMFERENCE * (1 - progressFraction);
 
   // Logo component with fallback
-  const Logo = ({ brand }: { brand: typeof brands[0] }) => {
+  const Logo = ({ brand }: { brand: (typeof brands)[0] }) => {
     const [hasError, setHasError] = useState(false);
 
     if (hasError) {
@@ -222,8 +222,8 @@ export default function ImpactResults() {
       <img
         src={brand.logo}
         alt={brand.name}
-        className="w-auto h-8 sm:h-12 object-contain transition-all duration-300"
-        style={{ filter: 'none' }}
+        className="w-auto h-7 sm:h-12 object-contain transition-all duration-300"
+        style={{ filter: "none" }}
         onError={() => setHasError(true)}
       />
     );
@@ -232,7 +232,7 @@ export default function ImpactResults() {
   return (
     <section
       ref={sectionRef}
-      className={`relative min-h-screen overflow-hidden bg-[#fdefdc] transition-all duration-700 ease-out ${
+      className={`relative overflow-hidden bg-[#fdefdc] pb-10 sm:pb-14 lg:pb-16 transition-all duration-700 ease-out ${
         sectionVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-12"
       }`}
     >
@@ -257,53 +257,64 @@ export default function ImpactResults() {
         .logo-container:hover {
           transform: scale(1.1);
         }
+        @media (prefers-reduced-motion: reduce) {
+          .ring-blink, .logo-float { animation: none !important; }
+        }
       `}</style>
 
-      <div className="absolute inset-0 bg-[#fdefdc] bg-[size:30px_30px] sm:bg-[size:60px_60px] opacity-20" />
+      {/* Subtle grid backdrop — needs an actual background-image for
+          bg-[size:...] to have any effect */}
+      <div
+        className="absolute inset-0 opacity-20 bg-[size:30px_30px] sm:bg-[size:60px_60px]"
+        style={{
+          backgroundImage:
+            "linear-gradient(to right, rgba(116,25,23,0.08) 1px, transparent 1px), linear-gradient(to bottom, rgba(116,25,23,0.08) 1px, transparent 1px)",
+        }}
+      />
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Trusted By Section */}
-        <div className="relative w-full overflow-hidden bg-[#fdefdc] border-y border-slate-200/50 py-6 sm:py-8">
+        <div className="relative w-full overflow-hidden bg-[#fdefdc] border-y border-slate-200/50 py-5 sm:py-8">
           <div
             className="absolute top-0 left-0 w-full h-[2px]"
             style={{ background: `linear-gradient(to right, transparent, ${BRAND}, transparent)` }}
           />
-          
+
           {/* Header */}
-          <div className="flex items-center justify-center gap-4 sm:gap-6 mb-5 sm:mb-6">
-            <div className="h-px flex-1 max-w-[60px] sm:max-w-[120px] bg-gradient-to-r from-transparent to-slate-300" />
-            <span className="text-[10px] sm:text-[13px] uppercase tracking-[0.3em] sm:tracking-[0.5em] text-slate-600 font-semibold whitespace-nowrap">
+          <div className="flex items-center justify-center gap-3 sm:gap-6 mb-4 sm:mb-6 px-1">
+            <div className="h-px flex-1 max-w-[40px] sm:max-w-[120px] bg-gradient-to-r from-transparent to-slate-300" />
+            <span className="text-[9px] sm:text-[13px] uppercase tracking-[0.2em] sm:tracking-[0.5em] text-slate-600 font-semibold whitespace-nowrap">
               Trusted By Leading Brands
             </span>
-            <div className="h-px flex-1 max-w-[60px] sm:max-w-[120px] bg-gradient-to-l from-transparent to-slate-300" />
+            <div className="h-px flex-1 max-w-[40px] sm:max-w-[120px] bg-gradient-to-l from-transparent to-slate-300" />
           </div>
 
           {/* Logo Carousel - Colorful */}
-          <div className="relative overflow-hidden py-3">
-            <div className="absolute left-0 top-0 z-20 h-full w-16 sm:w-32 bg-gradient-to-r from-[#fdefdc] to-transparent" />
-            <div className="absolute right-0 top-0 z-20 h-full w-16 sm:w-32 bg-gradient-to-l from-[#fdefdc] to-transparent" />
-            
+          <div className="relative overflow-hidden py-2 sm:py-3">
+            <div className="absolute left-0 top-0 z-20 h-full w-10 sm:w-32 bg-gradient-to-r from-[#fdefdc] to-transparent" />
+            <div className="absolute right-0 top-0 z-20 h-full w-10 sm:w-32 bg-gradient-to-l from-[#fdefdc] to-transparent" />
+
             <motion.div
-              className="flex items-center gap-16 sm:gap-24 md:gap-32 whitespace-nowrap"
+              className="flex items-center gap-10 sm:gap-24 md:gap-32 whitespace-nowrap"
               animate={{ x: ["0%", "-50%"] }}
               transition={{ duration: 40, repeat: Infinity, ease: "linear" }}
             >
               {[...brands, ...brands].map((brand, i) => (
-                <div 
-                  key={i} 
+                <div
+                  key={i}
                   className="flex-shrink-0 flex items-center justify-center logo-float"
                   style={{ animationDelay: `${(i % brands.length) * 0.2}s` }}
                 >
                   <div className="logo-container relative group flex items-center justify-center">
-                    <div className="relative w-24 h-12 sm:w-32 sm:h-16 flex items-center justify-center">
+                    <div className="relative w-20 h-10 sm:w-32 sm:h-16 flex items-center justify-center">
                       <Logo brand={brand} />
                     </div>
                     {/* Glow effect on hover */}
-                    <div 
+                    <div
                       className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"
-                      style={{ 
+                      style={{
                         background: `radial-gradient(circle at center, ${brand.color}33, transparent 70%)`,
-                        filter: 'blur(20px)'
+                        filter: "blur(20px)",
                       }}
                     />
                   </div>
@@ -320,8 +331,8 @@ export default function ImpactResults() {
         </div>
 
         {/* Header */}
-        <div className="text-center mt-10 sm:mt-14 py-4 sm:py-6">
-          <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-extrabold text-slate-900 ">
+        <div className="text-center mt-8 sm:mt-14 py-3 sm:py-6">
+          <h2 className="text-[26px] sm:text-3xl md:text-4xl lg:text-5xl font-extrabold text-slate-900 leading-tight">
             Real Impact.
             <span
               className="block bg-clip-text text-transparent"
@@ -330,8 +341,8 @@ export default function ImpactResults() {
               Measurable Results.
             </span>
           </h2>
-          
-          <p className="mt-4 text-sm sm:text-md md:text-xl text-slate-700 leading-relaxed px-3 sm:px-4 max-w-3xl mx-auto">
+
+          <p className="mt-3 sm:mt-4 text-sm sm:text-md md:text-xl text-slate-700 leading-relaxed px-3 sm:px-4 max-w-3xl mx-auto">
             See how Zotal AI transforms hotel operations with measurable outcomes
           </p>
         </div>
@@ -437,9 +448,9 @@ export default function ImpactResults() {
                   cy={RING_CY}
                   r={RING_RADIUS}
                   fill="none"
-                  stroke="#000000" // Changed from #e2e8f0 to black
+                  stroke="#000000"
                   strokeWidth="4"
-                  opacity="0.3" // Added opacity for subtle look
+                  opacity="0.3"
                 />
                 <circle
                   cx={RING_CX}
@@ -512,65 +523,111 @@ export default function ImpactResults() {
           </div>
         </div>
 
-        {/* Mobile Layout */}
-        <div className="grid lg:hidden gap-2 mt-4">
-          {metrics.map((item, i) => {
-            const Icon = item.icon;
-            const isActive = i === activeIndex;
-            const cap = CAP_COLORS[i % CAP_COLORS.length];
-            return (
-              <button
-                key={i}
-                ref={mobileRefs[i] as unknown as React.RefObject<HTMLButtonElement>}
-                onClick={() => goToCard(i)}
-                className={`flex items-stretch gap-2 transition-all duration-500 ${
-                  mobileVisible[i] ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
-                }`}
-                style={{
-                  transitionDelay: `${i * 60 + 40}ms`,
-                  transform: isActive ? "scale(1.02)" : "scale(1)",
-                }}
+        {/* ============================================
+            MOBILE / TABLET LAYOUT
+            Same pill design, plus the rotating hub
+            message so nothing from desktop is lost.
+        ============================================ */}
+        <div className="lg:hidden mt-2 sm:mt-4 max-w-xl mx-auto">
+          {/* Rotating hub message (the desktop ring's text) */}
+          <div
+            className="relative mx-auto mb-4 sm:mb-5 max-w-sm text-center rounded-2xl border-2 border-black bg-white px-4 py-3 sm:px-5 sm:py-4"
+            style={{ boxShadow: `0 8px 20px -12px ${BRAND}55` }}
+          >
+            <div
+              className="absolute top-0 left-0 right-0 h-1 rounded-t-2xl"
+              style={{ background: `linear-gradient(90deg, ${BRAND}, ${BRAND_LIGHT})` }}
+            />
+            <AnimatePresence mode="wait">
+              <motion.p
+                key={activeIndex}
+                initial={{ opacity: 0, y: 6 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -6 }}
+                transition={{ duration: 0.35 }}
+                className="text-[13px] sm:text-[15px] leading-snug font-semibold text-slate-900"
               >
-                <div
-                  className="flex items-center gap-2 py-2 pl-3 pr-3 flex-1 min-w-0 rounded-full border border-black bg-white transition-all duration-400"
+                Zotal AI helps hotels streamline operations.
+              </motion.p>
+            </AnimatePresence>
+          </div>
+
+          <div className="grid gap-2 sm:gap-2.5">
+            {metrics.map((item, i) => {
+              const Icon = item.icon;
+              const isActive = i === activeIndex;
+              const cap = CAP_COLORS[i % CAP_COLORS.length];
+              return (
+                <button
+                  key={i}
+                  ref={(el) => {
+                    mobileRefs.current[i] = el;
+                  }}
+                  onClick={() => goToCard(i)}
+                  className={`flex items-stretch gap-2 transition-all duration-500 ${
+                    mobileVisible[i] ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
+                  }`}
                   style={{
-                    boxShadow: isActive
-                      ? `0 6px 14px -6px ${cap}66, inset 0 0 0 1.5px ${cap}33`
-                      : "0 3px 8px -6px rgba(15,23,42,0.12), 0 1px 2px rgba(15,23,42,0.04)",
+                    transitionDelay: `${i * 60 + 40}ms`,
+                    transform: isActive ? "scale(1.02)" : "scale(1)",
                   }}
                 >
                   <div
-                    className="w-9 h-9 rounded-full border-2 flex items-center justify-center flex-shrink-0 transition-colors duration-400"
-                    style={{ borderColor: isActive ? cap : "#191a1c" }}
+                    className="flex items-center gap-2 py-2 pl-2.5 pr-3 sm:pl-3 flex-1 min-w-0 rounded-full border border-black bg-white transition-all duration-400"
+                    style={{
+                      boxShadow: isActive
+                        ? `0 6px 14px -6px ${cap}66, inset 0 0 0 1.5px ${cap}33`
+                        : "0 3px 8px -6px rgba(15,23,42,0.12), 0 1px 2px rgba(15,23,42,0.04)",
+                    }}
                   >
-                    <Icon className="w-4 h-4 transition-colors duration-400" style={{ color: isActive ? cap : "#475569" }} />
+                    <div
+                      className="w-8 h-8 sm:w-9 sm:h-9 rounded-full border-2 flex items-center justify-center flex-shrink-0 transition-colors duration-400"
+                      style={{ borderColor: isActive ? cap : "#191a1c" }}
+                    >
+                      <Icon
+                        className="w-3.5 h-3.5 sm:w-4 sm:h-4 transition-colors duration-400"
+                        style={{ color: isActive ? cap : "#475569" }}
+                      />
+                    </div>
+                    <div className="min-w-0 text-left">
+                      <p className="text-xs sm:text-sm font-semibold text-slate-800 leading-tight truncate">
+                        {item.title}
+                      </p>
+                      <p className="text-[10px] sm:text-xs text-slate-500 leading-snug truncate">
+                        {item.description}
+                      </p>
+                    </div>
                   </div>
-                  <div className="min-w-0 text-left">
-                    <p className="text-xs sm:text-sm font-semibold text-slate-800 leading-tight">{item.title}</p>
-                    <p className="text-[10px] sm:text-xs text-slate-500 leading-snug">{item.description}</p>
+                  <div
+                    className="flex items-center justify-center px-3 sm:px-4 min-w-[64px] sm:min-w-[76px] flex-shrink-0 rounded-full border border-black transition-all duration-400"
+                    style={{
+                      background: isActive ? lighten(cap, 0.16) : cap,
+                      boxShadow: isActive
+                        ? `0 6px 14px -4px ${cap}99`
+                        : "0 3px 6px -3px rgba(15,23,42,0.25)",
+                    }}
+                  >
+                    <span className="text-[13px] sm:text-base font-extrabold text-white whitespace-nowrap">
+                      {item.metric}
+                    </span>
                   </div>
-                </div>
-                <div
-                  className="flex items-center justify-center px-4 flex-shrink-0 rounded-full border border-black transition-all duration-400"
-                  style={{
-                    background: isActive ? lighten(cap, 0.16) : cap,
-                    boxShadow: isActive ? `0 6px 14px -4px ${cap}99` : "0 3px 6px -3px rgba(15,23,42,0.25)",
-                  }}
-                >
-                  <span className="text-sm sm:text-base font-extrabold text-white whitespace-nowrap">{item.metric}</span>
-                </div>
-              </button>
-            );
-          })}
+                </button>
+              );
+            })}
+          </div>
 
-          <div className="flex items-center justify-center gap-2 mt-3">
+          <div className="flex items-center justify-center gap-2 mt-4">
             {CLOCKWISE_SEQUENCE.map((cardIndex, pos) => (
               <button
                 key={cardIndex}
                 aria-label={`Go to ${metrics[cardIndex].title}`}
                 onClick={() => setSeqPos(pos)}
                 className="rounded-full transition-all duration-300"
-                style={{ width: pos === seqPos ? 20 : 6, height: 6, background: pos === seqPos ? BRAND : "#cbd5e1" }}
+                style={{
+                  width: pos === seqPos ? 20 : 6,
+                  height: 6,
+                  background: pos === seqPos ? BRAND : "#cbd5e1",
+                }}
               />
             ))}
           </div>

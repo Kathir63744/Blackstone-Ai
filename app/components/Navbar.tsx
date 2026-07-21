@@ -31,6 +31,7 @@ const exploreItems = [
 export default function Navbar() {
   const pathname = usePathname();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [isMobileProductsOpen, setIsMobileProductsOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [isProductsOpen, setIsProductsOpen] = useState(false);
   const [isVisible, setIsVisible] = useState(false);
@@ -68,6 +69,23 @@ export default function Navbar() {
     };
     window.addEventListener("resize", handleResize);
     return () => window.removeEventListener("resize", handleResize);
+  }, []);
+
+  // Reset the products accordion whenever the mobile menu closes
+  useEffect(() => {
+    if (!isMobileMenuOpen) setIsMobileProductsOpen(false);
+  }, [isMobileMenuOpen]);
+
+  // Close menus on Escape
+  useEffect(() => {
+    const handleKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setIsMobileMenuOpen(false);
+        setIsProductsOpen(false);
+      }
+    };
+    document.addEventListener("keydown", handleKey);
+    return () => document.removeEventListener("keydown", handleKey);
   }, []);
 
   // Fade in animation
@@ -185,18 +203,18 @@ export default function Navbar() {
           : 'bg-[#faf7f0]/90 backdrop-blur-sm border-b border-[#741917]/10'
       }`}
     >
-      <div className="max-w-7xl mx-auto h-[60px] sm:h-[68px] px-4 sm:px-6 lg:px-8 flex items-center justify-between">
+      <div className="max-w-7xl mx-auto h-[60px] sm:h-[68px] px-3 min-[380px]:px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-2">
 
         {/* Logo */}
-        <Link href="/" className="flex items-center gap-2 sm:gap-3 flex-shrink-0">
-          <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-white border border-[#741917]/25 flex items-center justify-center">
+        <Link href="/" className="flex items-center gap-2 sm:gap-3 flex-shrink min-w-0">
+          <div className="w-8 h-8 sm:w-9 sm:h-9 flex-shrink-0 rounded-xl bg-white border border-[#741917]/25 flex items-center justify-center">
             <span className="text-[#741917] text-[14px] sm:text-lg font-bold">B</span>
           </div>
-          <div className="flex flex-col">
-          <h2 className="text-[13px] sm:text-[15px] text-[#741917] font-semibold leading-none">
+          <div className="flex flex-col min-w-0">
+            <h2 className="text-[13px] sm:text-[15px] text-[#741917] font-semibold leading-none whitespace-nowrap">
               Blackstone AI
             </h2>
-            <p className="text-[8px] sm:text-[10px] text-neutral-500 uppercase tracking-[0.12em] sm:tracking-[0.15em] mt-0.5 sm:mt-1">
+            <p className="text-[7px] min-[380px]:text-[8px] sm:text-[10px] text-neutral-500 uppercase tracking-[0.1em] min-[380px]:tracking-[0.12em] sm:tracking-[0.15em] mt-0.5 sm:mt-1 whitespace-nowrap">
               Hospitality Intelligence
             </p>
           </div>
@@ -237,12 +255,14 @@ export default function Navbar() {
                 />
               </button>
 
-              {/* Dropdown Menu - product list + explore panel, in site theme */}
+              {/* Dropdown Menu - product list + explore panel, in site theme.
+                  Width is clamped to the viewport so the panel never
+                  overflows on smaller laptop screens. */}
               {isProductsOpen && (
-                <div className="absolute top-full left-1/2 -translate-x-1/2 mt-2 w-[860px] bg-white rounded-2xl shadow-2xl border border-[#741917]/10 overflow-hidden animate-in fade-in slide-in-from-top-2 duration-200">
+                <div className="absolute top-full left-1/2 -translate-x-1/2 mt-2 w-[min(860px,calc(100vw-32px))] bg-white rounded-2xl shadow-2xl border border-[#741917]/10 overflow-hidden animate-in fade-in slide-in-from-top-2 duration-200">
                   <div className="flex">
                     {/* Left: Products list */}
-                    <div className="flex-1 p-5 max-h-[440px] overflow-y-auto scrollbar-hide">
+                    <div className="flex-1 p-5 max-h-[min(440px,calc(100vh-160px))] overflow-y-auto scrollbar-hide">
                       <p className="text-[11px] font-semibold text-neutral-400 uppercase tracking-[0.14em] mb-3 px-2">
                         Products
                       </p>
@@ -288,7 +308,7 @@ export default function Navbar() {
                     </div>
 
                     {/* Right: Explore panel */}
-                    <div className="w-[268px] flex-shrink-0 bg-[#faf7f0] border-l border-[#741917]/10 p-5 flex flex-col max-h-[440px]">
+                    <div className="w-[268px] flex-shrink-0 bg-[#faf7f0] border-l border-[#741917]/10 p-5 flex flex-col max-h-[min(440px,calc(100vh-160px))]">
                       <p className="text-[11px] font-semibold text-[#741917] uppercase tracking-[0.14em] mb-3 px-1">
                         Explore
                       </p>
@@ -327,7 +347,7 @@ export default function Navbar() {
                   </div>
 
                   {/* Bottom bar */}
-                  <div className="flex items-center justify-between px-5 py-3.5 border-t border-[#741917]/10 bg-white">
+                  <div className="flex items-center justify-between gap-4 px-5 py-3.5 border-t border-[#741917]/10 bg-white">
                     <p className="text-[13px] text-neutral-600">
                       <span className="font-semibold text-neutral-900">Product tour?</span>{" "}
                       See Blackstone AI in action with an interactive demo
@@ -370,10 +390,10 @@ export default function Navbar() {
         </nav>
 
         {/* Right Side */}
-        <div className="flex items-center gap-2 sm:gap-4">
+        <div className="flex items-center gap-1.5 min-[380px]:gap-2 sm:gap-4 flex-shrink-0">
           <Link
             href="/get-started"
-            className="h-8 sm:h-9 px-3 sm:px-4 rounded-lg text-[12px] sm:text-[13px] font-medium transition-all hover:scale-105 duration-300 whitespace-nowrap flex items-center bg-[#741917] text-white hover:bg-[#5a1310]"
+            className="h-8 sm:h-9 px-2.5 min-[380px]:px-3 sm:px-4 rounded-lg text-[11px] min-[380px]:text-[12px] sm:text-[13px] font-medium transition-all hover:scale-105 duration-300 whitespace-nowrap flex items-center bg-[#741917] text-white hover:bg-[#5a1310]"
           >
             Book Demo
           </Link>
@@ -383,6 +403,7 @@ export default function Navbar() {
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
             className="lg:hidden p-1.5 sm:p-2 rounded-lg hover:bg-[#741917]/10 transition-colors"
             aria-label="Toggle menu"
+            aria-expanded={isMobileMenuOpen}
           >
             {isMobileMenuOpen ? (
               <X className="w-5 h-5 sm:w-6 sm:h-6 text-neutral-700" />
@@ -403,15 +424,17 @@ export default function Navbar() {
         onClick={() => setIsMobileMenuOpen(false)}
       />
 
-      {/* Mobile Menu */}
+      {/* Mobile Menu — dvh-based height so iOS/Android browser chrome
+          never hides the bottom of the menu; overscroll contained so
+          scrolling the menu doesn't scroll the page behind it */}
       <div
-        className={`lg:hidden fixed top-[60px] sm:top-[68px] left-0 right-0 bg-[#faf7f0] border-b border-[#741917]/10 shadow-xl transition-all duration-300 ease-in-out overflow-y-auto max-h-[calc(100vh-68px)] ${
+        className={`lg:hidden fixed top-[60px] sm:top-[68px] left-0 right-0 bg-[#faf7f0] border-b border-[#741917]/10 shadow-xl transition-all duration-300 ease-in-out overflow-y-auto overscroll-contain max-h-[calc(100vh-60px)] max-h-[calc(100dvh-60px)] sm:max-h-[calc(100vh-68px)] sm:max-h-[calc(100dvh-68px)] ${
           isMobileMenuOpen
             ? 'opacity-100 translate-y-0 pointer-events-auto'
             : 'opacity-0 -translate-y-4 pointer-events-none'
         }`}
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-4 sm:py-6 space-y-3 sm:space-y-4">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-4 sm:py-6 pb-[max(1rem,env(safe-area-inset-bottom))] space-y-2.5 sm:space-y-4">
           <Link
             href="/platform"
             className={`block py-2.5 sm:py-3 px-3 sm:px-4 rounded-lg transition-colors text-[14px] sm:text-[15px] font-medium ${
@@ -424,46 +447,70 @@ export default function Navbar() {
             Platform
           </Link>
 
-          {/* Products Section in Mobile */}
-          <div className="space-y-2">
-            <div className={`py-2.5 sm:py-3 px-3 sm:px-4 text-[14px] sm:text-[15px] font-semibold ${
-              isActive('/products') ? 'text-[#741917]' : 'text-black'
-            }`}>
+          {/* Products Section in Mobile — collapsible accordion so the
+              16-product grid doesn't bury the rest of the menu */}
+          <div>
+            <button
+              onClick={() => setIsMobileProductsOpen((v) => !v)}
+              aria-expanded={isMobileProductsOpen}
+              className={`w-full flex items-center justify-between py-2.5 sm:py-3 px-3 sm:px-4 rounded-lg transition-colors text-[14px] sm:text-[15px] font-semibold ${
+                isActive('/products') || isMobileProductsOpen
+                  ? 'bg-white text-[#741917] shadow-sm'
+                  : 'text-black hover:bg-white/70'
+              }`}
+            >
               Products
-            </div>
-            <div className="grid grid-cols-2 gap-2 pl-2">
-              {products.map((product: Product) => {
-                const Icon = getProductIcon(product.title);
-                const subtitle = getProductSubtitle(product.title);
-                const isProductActive = isActive(`/products/${product.slug}`);
+              <ChevronDown
+                size={16}
+                className={`transition-transform duration-200 ${
+                  isMobileProductsOpen ? 'rotate-180' : ''
+                }`}
+              />
+            </button>
 
-                return (
-                  <Link
-                    key={product.slug}
-                    href={`/products/${product.slug}`}
-                    className={`flex flex-col items-center text-center gap-1.5 p-3 rounded-lg transition-colors border ${
-                      isProductActive
-                        ? 'bg-white border-[#741917]/15 shadow-sm'
-                        : 'border-transparent hover:border-[#741917]/15 hover:bg-white/70'
-                    }`}
-                    onClick={() => setIsMobileMenuOpen(false)}
-                  >
-                    <div className={`flex-shrink-0 w-10 h-10 rounded-lg flex items-center justify-center ${
-                      isProductActive ? 'bg-[#741917]' : 'bg-white'
-                    }`}>
-                      <Icon className={`w-5 h-5 ${isProductActive ? 'text-white' : 'text-[#741917]'}`} strokeWidth={1.75} />
-                    </div>
-                    <div className="w-full">
-                      <div className="text-xs font-semibold text-neutral-900 leading-tight">
-                        {product.title}
-                      </div>
-                      <div className="text-[10px] text-neutral-500 mt-0.5 leading-tight line-clamp-1">
-                        {subtitle}
-                      </div>
-                    </div>
-                  </Link>
-                );
-              })}
+            <div
+              className={`grid transition-all duration-300 ease-in-out ${
+                isMobileProductsOpen
+                  ? 'grid-rows-[1fr] opacity-100 mt-2'
+                  : 'grid-rows-[0fr] opacity-0 mt-0'
+              }`}
+            >
+              <div className="overflow-hidden">
+                <div className="grid grid-cols-2 min-[420px]:grid-cols-2 sm:grid-cols-3 gap-2 pl-1 pr-1 pb-1">
+                  {products.map((product: Product) => {
+                    const Icon = getProductIcon(product.title);
+                    const subtitle = getProductSubtitle(product.title);
+                    const isProductActive = isActive(`/products/${product.slug}`);
+
+                    return (
+                      <Link
+                        key={product.slug}
+                        href={`/products/${product.slug}`}
+                        className={`flex flex-col items-center text-center gap-1.5 p-2.5 sm:p-3 rounded-lg transition-colors border ${
+                          isProductActive
+                            ? 'bg-white border-[#741917]/15 shadow-sm'
+                            : 'border-transparent hover:border-[#741917]/15 hover:bg-white/70'
+                        }`}
+                        onClick={() => setIsMobileMenuOpen(false)}
+                      >
+                        <div className={`flex-shrink-0 w-9 h-9 sm:w-10 sm:h-10 rounded-lg flex items-center justify-center ${
+                          isProductActive ? 'bg-[#741917]' : 'bg-white'
+                        }`}>
+                          <Icon className={`w-4.5 h-4.5 sm:w-5 sm:h-5 ${isProductActive ? 'text-white' : 'text-[#741917]'}`} strokeWidth={1.75} />
+                        </div>
+                        <div className="w-full">
+                          <div className="text-[11px] sm:text-xs font-semibold text-neutral-900 leading-tight">
+                            {product.title}
+                          </div>
+                          <div className="text-[9px] sm:text-[10px] text-neutral-500 mt-0.5 leading-tight line-clamp-1">
+                            {subtitle}
+                          </div>
+                        </div>
+                      </Link>
+                    );
+                  })}
+                </div>
+              </div>
             </div>
           </div>
 

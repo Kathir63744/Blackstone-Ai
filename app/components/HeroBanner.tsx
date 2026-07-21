@@ -29,7 +29,7 @@ const useFadeInOnScroll = (threshold: number = 0.1) => {
           observer.unobserve(entry.target);
         }
       },
-      { threshold, rootMargin: '0px 0px -50px 0px' }
+      { threshold, rootMargin: "0px 0px -50px 0px" }
     );
 
     const currentRef = ref.current;
@@ -73,15 +73,17 @@ const PULSE_TOTAL = services.length * PULSE_SEGMENT;
 
 // Size configs — every class here is a static string so Tailwind picks it up.
 // Compact (mobile / tablet): two rows of 4, fluid columns, no scroll.
+// Extra-small phones (<360px) get slightly smaller circles via min-[380px] step.
 const compactCfg = {
-  colHeight: "h-[142px] sm:h-[172px]",
-  lineTop: "h-[12px] sm:h-[16px]",
-  lineBottom: "h-[52px] sm:h-[66px]",
-  offTop: "top-[12px] sm:top-[16px]",
-  offBottom: "top-[52px] sm:top-[66px]",
-  circle: "w-[76px] h-[76px] sm:w-[92px] sm:h-[92px]",
-  name: "max-w-[64px] sm:max-w-[78px] text-[9px] sm:text-[10.5px]",
-  sub: "text-[6px] sm:text-[7px]",
+  colHeight: "h-[128px] min-[380px]:h-[142px] sm:h-[172px]",
+  lineTop: "h-[10px] min-[380px]:h-[12px] sm:h-[16px]",
+  lineBottom: "h-[46px] min-[380px]:h-[52px] sm:h-[66px]",
+  offTop: "top-[10px] min-[380px]:top-[12px] sm:top-[16px]",
+  offBottom: "top-[46px] min-[380px]:top-[52px] sm:top-[66px]",
+  circle:
+    "w-[66px] h-[66px] min-[380px]:w-[76px] min-[380px]:h-[76px] sm:w-[92px] sm:h-[92px]",
+  name: "max-w-[56px] min-[380px]:max-w-[64px] sm:max-w-[78px] text-[8px] min-[380px]:text-[9px] sm:text-[10.5px]",
+  sub: "text-[5.5px] min-[380px]:text-[6px] sm:text-[7px]",
 };
 
 // Wide (desktop lg+): single zigzag row of 8, fluid columns, no scroll.
@@ -135,7 +137,7 @@ const HeroBanner = () => {
     "Hostels",
     "Vacation Rentals",
     "Groups & Chains",
-    "Revenue Teams"
+    "Revenue Teams",
   ];
 
   const [wordIndex, setWordIndex] = useState(0);
@@ -271,7 +273,7 @@ const HeroBanner = () => {
       });
       setBadgePositions(initialPositions);
 
-      setActiveBadges(badgeData.map(b => b.id));
+      setActiveBadges(badgeData.map((b) => b.id));
 
       const startTime = Date.now();
       const duration = 2000;
@@ -280,9 +282,10 @@ const HeroBanner = () => {
         const elapsed = Date.now() - startTime;
         const progress = Math.min(elapsed / duration, 1);
 
-        const ease = progress < 0.5
-          ? 4 * progress * progress * progress
-          : 1 - Math.pow(-2 * progress + 2, 3) / 2;
+        const ease =
+          progress < 0.5
+            ? 4 * progress * progress * progress
+            : 1 - Math.pow(-2 * progress + 2, 3) / 2;
 
         const newPositions: Record<string, { x: number; y: number }> = {};
 
@@ -305,7 +308,7 @@ const HeroBanner = () => {
           badgeData.forEach((badge) => {
             finalPositions[badge.id] = {
               x: (badge.x / 100) * dimensions.width,
-              y: (badge.y / 100) * dimensions.height
+              y: (badge.y / 100) * dimensions.height,
             };
           });
           setBadgePositions(finalPositions);
@@ -527,79 +530,82 @@ const HeroBanner = () => {
         }
       `}</style>
 
-      {/* Grid Background */}
+      {/* Grid Background — responsive tile size (the old
+          bg-[size:30px_30px sm:50px_50px] syntax is invalid Tailwind) */}
       <div
         className="
         absolute inset-0
         bg-[#fdefdc]
-        bg-[size:30px_30px sm:50px_50px md:70px_70px]
+        bg-[size:30px_30px]
+        sm:bg-[size:50px_50px]
+        md:bg-[size:70px_70px]
       "
       />
 
-      <div className="relative z-10 max-w-7xl mx-auto px-3 sm:px-4 md:px-6 pt-3 sm:pt-8 md:pt-10 pb-6 sm:pb-10 md:pb-12">
+      {/* pt values include clearance for a fixed navbar so the badge +
+          heading are never hidden behind it — tune to your navbar height */}
+      <div className="relative z-10 max-w-7xl mx-auto px-3 sm:px-4 md:px-6 pt-20 sm:pt-24 md:pt-28 pb-6 sm:pb-10 md:pb-12">
         {/* TOP CONTENT - Reduced gaps */}
         <div
           ref={topContentRef}
           className={`max-w-5xl mx-auto text-center transition-all duration-700 ease-out ${
             topContentVisible
-              ? 'opacity-100 translate-y-0'
-              : 'opacity-0 translate-y-8'
+              ? "opacity-100 translate-y-0"
+              : "opacity-0 translate-y-8"
           }`}
         >
-          {/* Badge - Reduced margin */}
-          <div className="mt-2 sm:mt-6 md:mt-10">
+          {/* Badge — section padding now provides navbar clearance,
+              so the badge itself needs only a small margin */}
+          <div className="mt-0 sm:mt-1 md:mt-2">
             <div className="inline-block mb-1 sm:mb-1.5 md:mb-2 relative">
-             <span 
-  className="inline-block text-[7px] sm:text-[9px] md:text-[10px] font-bold tracking-[0.15em] sm:tracking-[0.2em] md:tracking-[0.3em] uppercase text-white px-2.5 sm:px-4 md:px-6 py-1 sm:py-1.5 md:py-2 bg-[#741917] shadow-amber-500/25 rounded-lg relative"
-  suppressHydrationWarning
->
-  All-in-One Platform
-  <span className="absolute -top-1 -right-1 w-2.5 h-2.5 sm:w-3 sm:h-3 md:w-4 md:h-4 bg-white/20 backdrop-blur-sm rounded-tr-lg rounded-bl-lg" />
-  <span className="absolute -bottom-1 -left-1 w-2.5 h-2.5 sm:w-3 sm:h-3 md:w-4 md:h-4 bg-white/20 backdrop-blur-sm rounded-bl-lg rounded-tr-lg" />
-</span>
+              <span
+                className="inline-block text-[7px] sm:text-[9px] md:text-[10px] font-bold tracking-[0.15em] sm:tracking-[0.2em] md:tracking-[0.3em] uppercase text-white px-2.5 sm:px-4 md:px-6 py-1 sm:py-1.5 md:py-2 bg-[#741917] shadow-amber-500/25 rounded-lg relative"
+                suppressHydrationWarning
+              >
+                All-in-One Platform
+                <span className="absolute -top-1 -right-1 w-2.5 h-2.5 sm:w-3 sm:h-3 md:w-4 md:h-4 bg-white/20 backdrop-blur-sm rounded-tr-lg rounded-bl-lg" />
+                <span className="absolute -bottom-1 -left-1 w-2.5 h-2.5 sm:w-3 sm:h-3 md:w-4 md:h-4 bg-white/20 backdrop-blur-sm rounded-bl-lg rounded-tr-lg" />
+              </span>
             </div>
           </div>
 
-          {/* Heading - With cycling words */}
-          <h1 className="mt-1 font-onest sm:mt-2 md:mt-3 text-[1.5rem] sm:text-[2.5rem] md:text-[4rem] lg:text-[5.5rem] leading-[1.05] md:leading-[1.30] font-semibold tracking-[-0.03em] text-[#2b3433]">
+          {/* Heading - With cycling words.
+              Fluid clamp() sizing keeps the longest cycling word
+              ("Independent Hotels") on one line on any phone. */}
+          <h1 className="mt-1 font-onest sm:mt-2 md:mt-3 text-[clamp(1.35rem,6.5vw,1.6rem)] sm:text-[2.5rem] md:text-[4rem] lg:text-[5.5rem] leading-[1.12] md:leading-[1.30] font-semibold tracking-[-0.03em] text-[#2b3433] px-1">
             The Operating System
             <br />
             for{" "}
-            <span className="relative mx-1.5 sm:mx-2 md:mx-3 inline-flex rounded-xl bg-[#741917] px-2 sm:px-3 md:px-4 py-0.5 sm:py-1">
-              <span className="font-onest text-white text-[1.2rem] sm:text-[2.5rem] md:text-[4rem] lg:text-[5rem] font-semibold whitespace-nowrap">
-                <TypingText
-                  key={currentWord}
-                  text={currentWord}
-                  speed={150}
-                />
+            <span className="relative mx-1 sm:mx-2 md:mx-3 inline-flex max-w-full rounded-lg sm:rounded-xl bg-[#741917] px-1.5 sm:px-3 md:px-4 py-0.5 sm:py-1 align-middle">
+              <span className="font-onest text-white text-[clamp(1.05rem,5.5vw,1.35rem)] sm:text-[2.5rem] md:text-[4rem] lg:text-[5rem] font-semibold whitespace-nowrap">
+                <TypingText key={currentWord} text={currentWord} speed={150} />
               </span>
             </span>
           </h1>
 
           {/* Description - Reduced gap */}
-          <p className="mt-2 sm:mt-4 md:mt-6 max-w-2xl mx-auto text-sm sm:text-md md:text-xl text-slate-900 leading-relaxed px-3 sm:px-4 font-onest">
-            Powerful hospitality technology that unifies bookings,
-            operations, guest experiences, and revenue management into{" "}
+          <p className="mt-2 sm:mt-4 md:mt-6 max-w-2xl mx-auto text-[13px] leading-snug sm:leading-relaxed sm:text-md md:text-xl text-slate-900 px-3 sm:px-4 font-onest">
+            Powerful hospitality technology that unifies bookings, operations,
+            guest experiences, and revenue management into{" "}
             <span className="relative inline-block font-extrabold text-black">
               one intelligent ecosystem
-              <span className="absolute left-0 bottom-0 h-[8px] md:h-[8px] w-full bg-amber-300/60 -z-10 origin-left animate-highlight rounded-sm"></span>
+              <span className="absolute left-0 bottom-0 h-[6px] md:h-[8px] w-full bg-amber-300/60 -z-10 origin-left animate-highlight rounded-sm"></span>
             </span>
           </p>
 
           {/* Platform Connector - Reduced gap */}
           <div className="relative flex flex-col items-center mt-2 sm:mt-5 md:mt-7 mb-1 sm:mb-3 md:mb-4">
             <div className="relative flex items-center justify-center w-full">
-              <div className="absolute left-[15%] sm:left-[20%] md:left-[30%] w-[12%] sm:w-[15%] h-px bg-[#741917]" />
-              <div className="absolute right-[15%] sm:right-[20%] md:right-[30%] w-[12%] sm:w-[15%] h-px bg-[#741917]" />
+              <div className="absolute left-[8%] sm:left-[20%] md:left-[30%] w-[14%] sm:w-[15%] h-px bg-[#741917]" />
+              <div className="absolute right-[8%] sm:right-[20%] md:right-[30%] w-[14%] sm:w-[15%] h-px bg-[#741917]" />
               <div className="relative px-2.5 sm:px-3 md:px-4 py-0.5 sm:py-1 md:py-1.5 rounded-full bg-[#741917]/10 backdrop-blur-xl border border-[#741917]/20 shadow-lg shadow-[#741917]/10 group-hover:shadow-[#741917]/20 transition-all duration-300">
-  <span className="uppercase tracking-[0.12em] sm:tracking-[0.15em] md:tracking-[0.25em] text-[7px] sm:text-[9px] md:text-[10px] text-[#741917] font-semibold">
-    View Platform
-  </span>
+                <span className="uppercase tracking-[0.12em] sm:tracking-[0.15em] md:tracking-[0.25em] text-[7px] sm:text-[9px] md:text-[10px] text-[#741917] font-semibold">
+                  View Platform
+                </span>
 
-  
-  {/* Hover shine effect */}
-  <span className="absolute inset-0 rounded-full bg-gradient-to-r from-transparent via-[#741917]/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 -skew-x-12" />
-</div>
+                {/* Hover shine effect */}
+                <span className="absolute inset-0 rounded-full bg-gradient-to-r from-transparent via-[#741917]/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 -skew-x-12" />
+              </div>
             </div>
             <div className="relative flex flex-col items-center">
               <div className="w-px h-1 sm:h-1.5 md:h-2 bg-[#741917]" />
@@ -614,7 +620,7 @@ const HeroBanner = () => {
         {/* ================================================== */}
         <div
           ref={ecosystemSectionRef}
-          className="relative w-full overflow-hidden rounded-2xl sm:rounded-3xl py-6 sm:py-8 md:py-10 px-3 sm:px-5 md:px-8 mt-2 sm:mt-4"
+          className="relative w-full overflow-hidden rounded-2xl sm:rounded-3xl py-5 sm:py-8 md:py-10 px-2.5 sm:px-5 md:px-8 mt-2 sm:mt-4"
         >
           {/* Background image field */}
           <div className="absolute inset-0 -z-10">
@@ -634,19 +640,19 @@ const HeroBanner = () => {
               ecosystemZigzagVisible ? "opacity-100 translate-y-0" : "opacity-0 -translate-y-6"
             }`}
           >
-            <span className="text-xs sm:text-sm font-semibold tracking-[0.25em] text-blue-200 uppercase">
+            <span className="text-[10px] sm:text-sm font-semibold tracking-[0.2em] sm:tracking-[0.25em] text-blue-200 uppercase">
               Blackstone AI
             </span>
-            <h2 className="mt-2 text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-extrabold text-white leading-tight">
+            <h2 className="mt-1.5 sm:mt-2 text-xl sm:text-3xl md:text-4xl lg:text-5xl font-extrabold text-white leading-tight px-2">
               One Platform. Complete Ops.
             </h2>
-            <p className="mt-2 text-base sm:text-lg md:text-xl text-white/80 max-w-xl">
+            <p className="mt-1.5 sm:mt-2 text-sm sm:text-lg md:text-xl text-white/80 max-w-xl px-3">
               Every core service, connected to a single hotel operations hub.
             </p>
           </div>
 
           {/* COMPACT VIEW (mobile / tablet): two zigzag rows of 4 — fits any width */}
-          <div className="lg:hidden mt-6 sm:mt-8 flex flex-col gap-2 sm:gap-3">
+          <div className="lg:hidden mt-5 sm:mt-8 flex flex-col gap-2 sm:gap-3">
             {renderZigzagRow(services.slice(0, 4), 0, compactCfg)}
             {renderZigzagRow(services.slice(4, 8), 4, compactCfg)}
           </div>
@@ -661,21 +667,19 @@ const HeroBanner = () => {
         <div
           ref={ctaRef}
           className={`text-center mt-3 sm:mt-5 md:mt-7 transition-all duration-700 ease-out ${
-            ctaVisible
-              ? 'opacity-100 translate-y-0'
-              : 'opacity-0 translate-y-8'
+            ctaVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
           }`}
         >
-          <div className="flex flex-wrap justify-center gap-2 sm:gap-3 md:gap-4">
+          <div className="flex flex-wrap justify-center gap-2 sm:gap-3 md:gap-4 px-2">
             <Link
               href="#"
-              className="px-3 sm:px-4 md:px-6 py-1.5 sm:py-2 md:py-2.5 rounded-lg sm:rounded-xl bg-[#741917] text-white font-semibold hover:scale-105 transition-all duration-300 text-[10px] sm:text-xs md:text-sm"
+              className="px-4 sm:px-4 md:px-6 py-2 sm:py-2 md:py-2.5 rounded-lg sm:rounded-xl bg-[#741917] text-white font-semibold hover:scale-105 transition-all duration-300 text-[11px] sm:text-xs md:text-sm"
             >
               Schedule a Demo
             </Link>
             <Link
               href="#"
-              className="px-3.5 sm:px-4 md:px-7 py-1.5 sm:py-2 md:py-2.5 rounded-lg sm:rounded-xl bg-white border border-gray-300 font-semibold text-gray-900 hover:bg-gray-50 transition-all duration-300 text-[10px] sm:text-xs md:text-sm"
+              className="px-4 sm:px-4 md:px-7 py-2 sm:py-2 md:py-2.5 rounded-lg sm:rounded-xl bg-white border border-gray-300 font-semibold text-gray-900 hover:bg-gray-50 transition-all duration-300 text-[11px] sm:text-xs md:text-sm"
             >
               Explore Platform
             </Link>
